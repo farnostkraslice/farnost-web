@@ -244,6 +244,36 @@ KRONIKA = {
             "Sokolovsko – umění, památky, Vladimír Prokop, Lukáš Smola, 2014",
         ],
     },
+    "snezna": {
+        "nazev": "Kostel sv. Jakuba ve Sněžné",
+        "nadpis": "Sněžná – kostel sv. Jakuba",
+        "odstavce": [
+            "Poutní sněženský kostel je filiálním kostelem ke kraslickému kostelu. První písemná zpráva je z roku 1508, v té době patřil pod diecézi v Regensburku. Původní stavba byla dřevěná, nebo spíše hrázděná.",
+            "Už v kraslické matrice z roku 1611 je uvedeno, že je kostel filiální. Stavba dochovaná do současnosti je z první poloviny 17. století a kolem roku 1720 byla rozšířena o dlouhý presbytář. Nyní je kostel dlouhý 36 metrů a široký 15 metrů. Zařízení bylo barokní, v 90. letech bylo z velké části vykradeno.",
+        ],
+        "podpis": "M. Bechyně",
+        "prameny": ["Vlastní archiv"],
+    },
+    "kostelni": {
+        "nazev": "Kostel sv. Jiljí v Kostelní a Kameni",
+        "nadpis": "Kostelní a Kámen – kostel sv. Jiljí",
+        "odstavce": [
+            "Kostel v Kostelní je jedním z nejstarších kostelů na Sokolovském okrese. Zatím je historickým otazníkem. Historická vlastivěda ho připisuje klášteru ve Waldsassenu, což je ale dokonce i podle německých pramenů nepravděpodobné, protože tento kostel je staršího založení než klášter ve Waldsassenu. To snad jednou potvrdí archeologický průzkum.",
+            "Při přestavbě kostela v roce 1692 byly do jižní zdi kostela zazděny románské figurální reliéfy. Jsou to snad zbytky portálu původního vchodu.",
+            "Kostel se do současnosti dochoval v barokním hávu. Zařízení je smíšené: hlavní oltář je barokní, boční oltáře a kazatelna jsou neobarokní až neoklasicistní.",
+        ],
+        "podpis": "M. Bechyně",
+        "prameny": ["Vlastní archiv"],
+    },
+    "krasna-lipa": {
+        "nazev": "Kostel sv. Josefa v Krásné Lípě",
+        "nadpis": "Krásná Lípa – kostel sv. Josefa",
+        "odstavce": [
+            "Původní kaple sv. Trojice byla roku 1731 přestavěna a dostavěna na kostelík. Byla nahrazena současným kostelem sv. Josefa, který vznikl mezi roky 1811 až 1813.",
+            "Kostel je v empírovém stylu. Zařízení je částečně empírové (hlavní oltář je spíše pozdně barokní), boční oltáře jsou novorománské. Zajímavé jsou barokní varhany, které údajně pocházejí z kostela v Kynšperku nad Ohří. Oltářní obraz namaloval Johann Albert z Teplé.",
+        ],
+        "podpis": "M. Bechyně",
+    },
     "olovi": {
         "nazev": "Kostel sv. Michaela archanděla v Oloví",
         "nadpis": "Oloví – kostel sv. archanděla Michaela",
@@ -302,6 +332,11 @@ rows = "".join(f'''<article class="church-row" id="{cid}">
     <div class="reveal"><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
     {svitek(cid)}
   </article>''' for cid, img, name, motto, year, text in CHURCHES)
+
+_ids = {c[0] for c in CHURCHES} | {"kraslice"}
+rows += "".join(f'''<article class="church-row" id="{cid}">
+    {svitek(cid)}
+  </article>''' for cid in KRONIKA if cid not in _ids)
 
 BULB = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 44c0-6-8-10-8-20a16 16 0 0 1 32 0c0 10-8 14-8 20z"/><path d="M25 50h14M27 56h10"/><line x1="32" y1="2" x2="32" y2="-4"/><path d="M10 10l-4-4M54 10l4-4M4 26H-2M60 26h6"/></svg>'
 
