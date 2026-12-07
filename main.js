@@ -159,6 +159,9 @@
   document.querySelectorAll('img').forEach(i=>i.addEventListener('load',relayout));
   buildShapes();onScrollHeader();
 
+  // ---------- odkazy z e-mailů administrace (pozvánka, obnova hesla) vedou na úvodní stránku → předat je do /admin ----------
+  if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)&&!location.pathname.startsWith('/admin')){location.replace('/admin/'+location.hash)}
+
   // ---------- akce (content/akce.json) – proběhlé se skryjí samy ----------
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const lists=document.querySelectorAll('[data-akce]');

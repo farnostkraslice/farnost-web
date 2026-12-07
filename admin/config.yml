@@ -1,7 +1,7 @@
 # Administrace webu Římskokatolické farnosti Kraslice (Decap CMS) – otevírá se na farnostkraslice.cz/admin
+# Přihlášení e-mailem a heslem (Netlify „Users and sign-in“ + Git Gateway). Nový správce: Netlify → Users and sign-in → People → Invite.
 backend:
-  name: github
-  repo: farnostkraslice/farnost-web
+  name: git-gateway
   branch: main
   commit_messages:
     update: "Úprava: {{collection}} – {{slug}}"
