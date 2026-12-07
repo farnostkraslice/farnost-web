@@ -606,7 +606,8 @@ header.scrolled .brand-mark svg{width:62px}
 .svitek .perg{margin:0;transition:grid-template-rows 1.6s cubic-bezier(.6,.05,.25,1),margin .4s}
 .svitek.open .perg{margin:-24px 0}
 .svitek-btn{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;position:relative}
-.svitek-btn:focus-visible{outline:3px solid var(--navy);outline-offset:6px;border-radius:24px}
+.svitek-btn,.svitek-btn:focus,.svitek-btn:focus-visible{outline:none;-webkit-tap-highlight-color:transparent}
+.svitek-btn:focus-visible .svitek-pecet span:last-child{text-decoration:underline;text-underline-offset:4px}
 .svitek-pecet{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 130px);transition:opacity .4s,transform .3s}
 .svitek-btn:hover .svitek-pecet{transform:translate(-50%,-50%) scale(1.04)}
 .svitek-pecet span:first-child{flex:none;width:40px;height:40px;border-radius:47% 53% 50% 48%/52% 46% 54% 48%;
