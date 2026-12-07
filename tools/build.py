@@ -725,7 +725,7 @@ notfound_body = f'''<section class="page-hero" style="min-height:70vh"><div clas
 D = "Římskokatolická farnost Kraslice – společenství věřících v Kraslicích a okolí: bohoslužby, aktuality, historie kostelů, dětský tábor a kontakty."
 page("index.html", "uvod", "Římskokatolická farnost Kraslice", D, index_body, line=False)
 page("o-nas.html", "onas", "O nás – Římskokatolická farnost Kraslice", "Život v naší farnosti: duchovní správa, svátosti, společenství a podpora farnosti.", onas_body)
-page("historie.html", "historie", "Historie – Římskokatolická farnost Kraslice", "Příběhy kostelů na Kraslicku: Kraslice, Rotava, Jindřichovice, Oloví, Bublava, Stříbrná, Šindelová.", historie_body)
+page("historie.html", "historie", "Historie – Římskokatolická farnost Kraslice", "Z farní kroniky: historie kostelů na Kraslicku – Kraslice, Jindřichovice, Oloví, Bublava, Stříbrná, Sněžná, Kostelní a Kámen, Krásná Lípa, Přebuz a Rotava.", historie_body)
 page("kontakty.html", "kontakty", "Kontakty – Římskokatolická farnost Kraslice", "Kontakt na farnost Kraslice a duchovního správce P. Bystríka Ferance.", kontakty_body)
 page("detsky-tabor.html", "tabor", "Dětský tábor – Římskokatolická farnost Kraslice", "Dětský tábor 17.–24. 7. 2027, kapacita 50 míst: cena, platba, přihlášky a dokumenty ke stažení.", tabor_body)
 page("aktuality.html", "aktuality", "Aktuality – Římskokatolická farnost Kraslice", "Nadcházející akce a události farnosti Kraslice.", aktuality_body)
