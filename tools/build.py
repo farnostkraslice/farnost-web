@@ -321,7 +321,7 @@ def svitek(cid):
     if not k:
         return ""
     odst = "".join(f"<p>{t}</p>" for t in k["odstavce"])
-    podpis = f'<p class="podpis">{k["podpis"]}</p>' if k.get("podpis") else ""
+    podpis = f'<p class="podpis">Sepsal: {k["podpis"]}</p>' if k.get("podpis") else ""
     prameny = ('<div class="prameny">Prameny:<ol>' + "".join(f"<li>{t}</li>" for t in k["prameny"]) + "</ol></div>") if k.get("prameny") else ""
     return f'''<div class="svitek" data-svitek>
     <button class="svitek-btn" type="button" aria-expanded="false" aria-controls="kronika-{cid}">
@@ -336,17 +336,15 @@ def svitek(cid):
     <button class="svitek-zavrit" type="button" tabindex="-1">Svinout svitek ↑</button>
   </div>'''
 
-SVITEK_FILTR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="perg-okraj"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>'
+SVITEK_FILTR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="perg-okraj"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="20"/></filter></svg>'
 
+# kostely, ke kterým kronika zatím není: zůstávají s původním textem
 rows = "".join(f'''<article class="church-row" id="{cid}">
     <div class="reveal"><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
-    {svitek(cid)}
-  </article>''' for cid, img, name, motto, year, text in CHURCHES)
-
-_ids = {c[0] for c in CHURCHES} | {"kraslice"}
-rows += "".join(f'''<article class="church-row" id="{cid}">
-    {svitek(cid)}
-  </article>''' for cid in KRONIKA if cid not in _ids)
+  </article>''' for cid, img, name, motto, year, text in CHURCHES if cid not in KRONIKA)
+# pořadí svitků: Kraslice, pak podle CHURCHES, pak ostatní
+_poradi = ["kraslice"] + [c[0] for c in CHURCHES if c[0] in KRONIKA] + [k for k in KRONIKA if k != "kraslice" and k not in {c[0] for c in CHURCHES}]
+svitky = "\n  ".join(f'<div id="{cid}">{svitek(cid)}</div>' for cid in _poradi)
 
 BULB = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 44c0-6-8-10-8-20a16 16 0 0 1 32 0c0 10-8 14-8 20z"/><path d="M25 50h14M27 56h10"/><line x1="32" y1="2" x2="32" y2="-4"/><path d="M10 10l-4-4M54 10l4-4M4 26H-2M60 26h6"/></svg>'
 
@@ -361,41 +359,21 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
   <div class="page-hero-img"><img src="assets/img/kraslice-kostel.jpg" alt="Děkanský kostel Nejsvětějšího Těla v Kraslicích"></div>
 </div></section>
 
-<section data-line="left"><div class="wrap">{SVITEK_FILTR}
-  <div class="reveal kraslice-text">
-    <span class="eyebrow">Kraslice · 1893–1896</span>
-    <h2>Děkanský kostel Nejsvětějšího Těla v Kraslicích</h2>
-    <p class="lead"><em>Chrám, který povstal z hrozící katastrofy.</em></p>
-    <p>Když dnes stojíte před kraslickým kostelem, vidíte majestátní, 63 metrů vysokou novorománskou baziliku, která působí, jako by tu stála odjakživa. Jenže na konci 19. století chybělo málo a Kraslice zůstaly úplně bez kostela.</p>
-    <div class="facts">
-      <div class="fact"><b>Kostel podepřený stromy</b><p>Původní starý kostel ze 17. století byl na konci 19. století v tak katastrofálním stavu, že se stal pro lidi nebezpečným. Když v roce 1885 odhalili obrovské trhliny ve stropě, úřady v něm okamžitě zakázaly bohoslužby. Aby se stavba nezřítila, musel být strop zevnitř podepřen mohutnými kmeny stromů.</p></div>
-      <div class="fact"><b>Městská vzpoura proti slavnému architektovi</b><p>Slavný architekt pražské katedrály sv. Víta, Josef Mocker, tehdy navrhl, aby se starý kostel nezbořil, ale jen rozšířil. Vedení města to ale rázně odmítlo – Mockerův plán by totiž zablokoval a nebezpečně zúžil tehdejší hlavní silnici, která vedla šikmo kolem kostela.</p></div>
-      <div class="fact"><b>Stavební rekord</b><p>Díky štědré podpoře patrona, hraběte Nostitze, a neústupnosti kraslických občanů se nakonec rozhodlo pro úplnou novostavbu. Současný kostel byl postaven v neuvěřitelném rekordu mezi lety 1893–1896.</p></div>
-    </div>
+<section class="kronika" data-line="left"><div class="wrap">{SVITEK_FILTR}
+  <div class="center reveal" style="margin-bottom:clamp(24px,3vw,40px)">
+    <span class="eyebrow">Z farní kroniky</span>
+    <h2>Historie našich kostelů</h2>
+    <p class="lead">Klikněte na svitek a rozbalí se.</p>
   </div>
-  {svitek("kraslice")}
+  {svitky}
 </div></section>
 
-<section data-line="right" style="padding-top:0"><div class="wrap">
-  <div class="know reveal">{BULB}<div><h3>Víte, že…?</h3><p>Uvnitř kostela se nachází opravdový král hudebních nástrojů. Jde o vzácné romantické varhany z roku 1895 z legendární krnovské dílny Rieger. Jejich mohutný zvuk dodnes provází nejen bohoslužby, ale i pravidelné koncerty, které lákají milovníky hudby z širokého okolí.</p></div></div>
-</div></section>
-
-<section class="bg-mist" data-line="left"><div class="wrap">
-  <div class="center reveal" style="margin-bottom:clamp(20px,3vw,40px)">
-    <span class="eyebrow">Horské klenoty</span>
-    <h2>A zaniklá místa v okolí</h2>
-    <p class="lead">Kraslická farnost historicky spravuje duchovní srdce celého okolního kraje. Každé z těchto míst vypráví svůj vlastní, hluboký příběh, který stojí za to prozkoumat během víkendového výletu.</p>
-  </div>
+<section class="bg-mist" data-line="right"><div class="wrap">
   {rows}
 </div></section>
 
-<section data-line="right"><div class="wrap">
-  <div class="know reveal">{BULB}<div><h3>Víte, že…?</h3><p>Naše farnost pamatuje i na místa, která musela ustoupit pohnutým dějinám 20. století. V Krásné Lípě (Schönlind) stával od roku 1813 zděný kostel sv. Josefa. Dnes nám tyto zaniklé osady a příběhy lidí, kteří odtud kdysi odcházeli za chlebem až do daleké Ameriky, připomínají už jen obnovené kříže a pietní místa skrytá v lesích.</p></div></div>
-</div></section>
-
-<section data-line="end"><div class="wrap split">
-  <div class="photo wide reveal"><img src="assets/img/poutnici.jpg" alt="Kostel při západu slunce" loading="lazy"></div>
-  <div class="reveal d1">
+<section data-line="end"><div class="wrap center">
+  <div class="reveal">
     <span class="eyebrow">Tip pro poutníky a turisty</span>
     <h2>Naše kostely pro veřejnost</h2>
     <p>Nejen během bohoslužeb, ale i při akcích, jako je „Noc kostelů“ nebo adventní koncerty. Chcete nahlédnout dovnitř mimo běžný čas? Ozvěte se nám.</p>
