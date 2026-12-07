@@ -487,6 +487,7 @@ DOCS = [("assets/docs/prihlaska-tabor-2027.pdf", "Přihláška"),
         ("assets/docs/souhlas-foto.pdf", "Souhlas se zveřejněním fotografií")]
 # dokumenty, které se vyplňují a posílají zvlášť (papírovou přihlášku nahrazuje online formulář)
 docs = "".join(f'<a class="doc" href="{h}" target="_blank" rel="noopener"><i>PDF</i>{t}</a>' for h, t in DOCS[1:])
+TABOR_MAPA = "https://www.google.com/maps/place//data=!4m2!3m1!1s0x47a0eb6c52d8dda5:0x4c5296151d5499b3"
 MAIL = '<a href="mailto:detskytaborslunicko@gmail.com">detskytaborslunicko@gmail.com</a>'
 tabor_body = f'''<section class="page-hero photo-hero" data-line="hero"><div class="wrap page-hero-grid">
   <div>
@@ -497,6 +498,7 @@ tabor_body = f'''<section class="page-hero photo-hero" data-line="hero"><div cla
       <div><dt>Kapacita</dt><dd>50 míst</dd></div>
       <div><dt>Cena</dt><dd><a href="#platba">{TABOR_CENA_TXT} Kč</a><small>platba do 31. 5. 2027</small></dd></div>
     </dl>
+    <p class="misto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><b>Tábor Sluníčko</b> · <a href="{TABOR_MAPA}" target="_blank" rel="noopener">Samota 6, 357 01 Rotava</a></span></p>
     <p class="lead">Připravujeme další ročník našeho dětského tábora! Těšit se můžete na společně strávené dny plné her, zábavy, výletů, dobrodružství a nezapomenutelných zážitků.</p>
   </div>
   <div class="page-hero-img"><img src="assets/img/tabor.jpg" alt="Děti na táboře"></div>
@@ -521,7 +523,7 @@ tabor_body = f'''<section class="page-hero photo-hero" data-line="hero"><div cla
   <div class="center reveal" style="margin-bottom:clamp(30px,4vw,50px)">
     <span class="eyebrow">Online přihláška</span>
     <h2>Přihláška na tábor 2027</h2>
-    <p class="lead">Termín 17.–24. 7. 2027 · Tábor Sluníčko. Pole označená hvězdičkou jsou povinná.</p>
+    <p class="lead">Termín 17.–24. 7. 2027 · Tábor Sluníčko, Samota 6, Rotava. Pole označená hvězdičkou jsou povinná.</p>
   </div>
   <form class="prihlaska reveal" name="prihlaska-tabor" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/detsky-tabor.html?odeslano=1#prihlaska" novalidate>
     <input type="hidden" name="form-name" value="prihlaska-tabor">
@@ -727,7 +729,7 @@ page("index.html", "uvod", "Římskokatolická farnost Kraslice", D, index_body,
 page("o-nas.html", "onas", "O nás – Římskokatolická farnost Kraslice", "Život v naší farnosti: duchovní správa, svátosti, společenství a podpora farnosti.", onas_body)
 page("historie.html", "historie", "Historie – Římskokatolická farnost Kraslice", "Z farní kroniky: historie kostelů na Kraslicku – Kraslice, Jindřichovice, Oloví, Bublava, Stříbrná, Sněžná, Kostelní a Kámen, Krásná Lípa, Přebuz a Rotava.", historie_body)
 page("kontakty.html", "kontakty", "Kontakty – Římskokatolická farnost Kraslice", "Kontakt na farnost Kraslice a duchovního správce P. Bystríka Ferance.", kontakty_body)
-page("detsky-tabor.html", "tabor", "Dětský tábor – Římskokatolická farnost Kraslice", "Dětský tábor 17.–24. 7. 2027, kapacita 50 míst: cena, platba, přihlášky a dokumenty ke stažení.", tabor_body)
+page("detsky-tabor.html", "tabor", "Dětský tábor – Římskokatolická farnost Kraslice", "Dětský tábor Sluníčko v Rotavě 17.–24. 7. 2027, kapacita 50 míst: cena, platba, přihlášky a dokumenty ke stažení.", tabor_body)
 page("aktuality.html", "aktuality", "Aktuality – Římskokatolická farnost Kraslice", "Nadcházející akce a události farnosti Kraslice.", aktuality_body)
 page("porad-mesice.html", "porad", "Pořad měsíce – Římskokatolická farnost Kraslice", "Aktuální pořad bohoslužeb a farní ohlášky.", porad_body)
 page("ochrana-osobnich-udaju.html", "", "Ochrana osobních údajů – Římskokatolická farnost Kraslice", "Jak farnost Kraslice zpracovává osobní údaje, zejména z přihlášky na dětský tábor.", osobni_body)
