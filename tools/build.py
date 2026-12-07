@@ -195,7 +195,7 @@ onas_body = f'''<section class="page-hero" data-line="hero"><div class="wrap">
   <div class="reveal">
     <span class="eyebrow">Podpora našeho farního domova</span>
     <h2>Každý dar pomáhá</h2>
-    <p>Chod farnosti, vytápění kostelů v zimních měsících a finančně velmi náročné opravy historických sakrálních památek v našem regionu můžeme zajišťovat výhradně díky vaší obětavosti a dobrovolným darům.</p>
+    <p>Chod farnosti a finančně velmi náročné opravy historických sakrálních památek v našem regionu můžeme zajišťovat výhradně díky vaší obětavosti a dobrovolným darům.</p>
     <p>Pokud máte možnost a chcete provoz farnosti a záchranu našeho duchovního dědictví podpořit, můžete tak učinit při nedělní sbírce, nebo zasláním finančního daru přímo na náš bankovní účet.</p>
     <p><b>Potvrzení o daru:</b> na požádání vám rádi vystavíme potvrzení o daru pro účely daňového přiznání.</p>
     <p class="muted" style="margin-top:22px;font-style:italic">Ze srdce vám děkujeme za každou vaši pomoc, štědrost a modlitbu. Kéž vám Pán Bůh vaši dobrotu oplatí.</p>
@@ -463,7 +463,7 @@ kontakty_body = f'''<section class="page-hero" data-line="hero"><div class="wrap
   <div class="reveal">
     <span class="eyebrow">Podpořte farnost</span>
     <h2>Každý dar pomáhá</h2>
-    <p>Chod farnosti, vytápění kostelů v zimních měsících a opravy historických sakrálních památek můžeme zajišťovat díky vaší obětavosti a dobrovolným darům.</p>
+    <p>Chod farnosti a opravy historických sakrálních památek můžeme zajišťovat díky vaší obětavosti a dobrovolným darům.</p>
     <p><b>Potvrzení o daru:</b> na požádání vám rádi vystavíme potvrzení o daru pro účely daňového přiznání.</p>
     <p class="muted" style="margin-top:22px;font-style:italic">Ze srdce vám děkujeme za každou vaši pomoc, štědrost a modlitbu.</p>
   </div>
