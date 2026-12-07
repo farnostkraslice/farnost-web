@@ -325,18 +325,37 @@ def svitek(cid):
     prameny = ('<div class="prameny">Prameny:<ol>' + "".join(f"<li>{t}</li>" for t in k["prameny"]) + "</ol></div>") if k.get("prameny") else ""
     return f'''<div class="svitek" data-svitek>
     <button class="svitek-btn" type="button" aria-expanded="false" aria-controls="kronika-{cid}">
-      <span class="vale" aria-hidden="true"><i></i></span>
+      <span class="vale" aria-hidden="true"><svg class="pal l" viewBox="0 0 56 76"><use href="#palicka"/></svg><svg class="pal r" viewBox="0 0 56 76"><use href="#palicka"/></svg></span>
       <span class="svitek-pecet"><span aria-hidden="true">✠</span><span>{k["nazev"]}</span></span>
     </button>
     <div class="perg" id="kronika-{cid}"><div><div class="list">
       <h3>{k["nadpis"]}</h3><span class="orn" aria-hidden="true">✦ ✦ ✦</span>
       {odst}{podpis}{prameny}
     </div></div></div>
-    <span class="vale" aria-hidden="true"><i></i></span>
+    <span class="vale" aria-hidden="true"><svg class="pal l" viewBox="0 0 56 76"><use href="#palicka"/></svg><svg class="pal r" viewBox="0 0 56 76"><use href="#palicka"/></svg></span>
     <button class="svitek-zavrit" type="button" tabindex="-1">Svinout svitek ↑</button>
   </div>'''
 
-SVITEK_FILTR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="perg-okraj"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="20"/></filter></svg>'
+SVITEK_FILTR = (
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
+    '<filter id="perg-okraj"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="20"/></filter>'
+    '<linearGradient id="dr-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f210b"/><stop offset=".18" stop-color="#7a4520"/><stop offset=".36" stop-color="#b87a43"/><stop offset=".46" stop-color="#d9a066"/><stop offset=".58" stop-color="#a7682f"/><stop offset=".82" stop-color="#673715"/><stop offset="1" stop-color="#341a07"/></linearGradient>'
+    '<radialGradient id="dr-k" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#e8b47a"/><stop offset=".35" stop-color="#b47640"/><stop offset=".75" stop-color="#6e3b16"/><stop offset="1" stop-color="#3a1d08"/></radialGradient>'
+    '<pattern id="dr-l" width="56" height="3" patternUnits="userSpaceOnUse"><rect width="56" height="1" fill="rgba(40,18,4,.18)"/></pattern>'
+    '<symbol id="palicka" viewBox="0 0 56 76">'
+    # kulička
+    '<ellipse cx="11" cy="38" rx="10.5" ry="11.5" fill="url(#dr-k)"/>'
+    # krček a korálek
+    '<path d="M18 33h10v10H18z" fill="url(#dr-v)"/>'
+    '<ellipse cx="27" cy="38" rx="4" ry="9" fill="url(#dr-v)"/>'
+    '<path d="M28 30q4 8 0 16h6V30z" fill="url(#dr-v)"/>'
+    # talířek (příruba) u papíru
+    '<rect x="33" y="6" width="9" height="64" rx="4.5" fill="url(#dr-v)"/>'
+    '<rect x="40" y="2" width="12" height="72" rx="6" fill="url(#dr-v)"/>'
+    '<rect x="40" y="2" width="12" height="72" rx="6" fill="url(#dr-l)" opacity=".6"/>'
+    '<rect x="41.5" y="4" width="2" height="68" rx="1" fill="rgba(255,225,180,.25)"/>'
+    '</symbol></defs></svg>'
+)
 
 # kostely, ke kterým kronika zatím není: zůstávají s původním textem
 rows = "".join(f'''<article class="church-row" id="{cid}">
