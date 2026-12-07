@@ -222,9 +222,75 @@ CHURCHES = [
     ("sindelova", "sindelova.jpg", "Kostel sv. Jiljí v Šindelové", "Barokní perla, která odmítla zaniknout", "1755",
      "Nejstarší z našich venkovských kostelů (z roku 1755) dýchá čistým barokem. Po těžkých dekádách minulého století, kdy chátral, dnes zažívá své znovuzrození. Díky nadšení dobrovolníků a spolků má novou střechu a fasádu a znovu se stává centrem kultury a setkávání na venkově."),
 ]
+
+# Kronika kostelů na pergamenu (svitek se rozbalí po kliknutí). Klíč = id kostela.
+# Přepis rukopisných textů od farnosti; nový kostel = nová položka.
+KRONIKA = {
+    "kraslice": {
+        "nazev": "Kostel Božího Těla v Kraslicích",
+        "nadpis": "Kraslice – kostel Božího Těla",
+        "odstavce": [
+            "Kostel v Kraslicích byl již ve 14. století. Byl ze dřeva, spíše hrázděný, a podle lidové historie byl zasvěcen sv. Markovi.",
+            "Na konci 16. století se zvažovalo postavit nový kostel, ale evangelický, protože se v Kraslicích usadilo mnoho horníků ze Saska a ti už vyznávali luteránskou víru. Nový kostel financovali těžaři a páni ze Šumburka. Základní kámen byl položen 10. července 1614 a roku 1619 byl kostel hotov. Kostel byl dlouhý 40 metrů a široký 14 metrů. Od roku 1643 byl předělán na katolický.",
+            "Tento kostel byl roku 1892 pro zchátralost zbořen a hned se začalo se stavbou nového kostela. První výkop byl zahájen 7. května 1893. Provizorní modlitebna byla zřízena v nové sportovní hale. Ze starého kostela byla přenesena část zařízení, například raně barokní kříž s korpusem, který se nachází v předsíni nového kostela do dnešních dnů.",
+            "Stavbu nového kostela provedla firma König z Kynžvartu a Chebu. Dne 16. ledna 1896 byla stavba zkolaudována a 2. června 1896 vysvěcena. Slohem je to pseudorománská trojlodní bazilika. Délka nového kostela je 68 metrů, šířka cca 23 metrů (přístavky, sakristie a kaple). Na délku je kostel orientován k severozápadu. Stavitelem kostela byl snad (není to jisté) Ludvík Läbler. Zařízení je kompletně neorománské, dodala ho umělecká dílna Ferdinanda Stuflessera z tyrolského Svatého Ulrichu.",
+        ],
+        "podpis": "M. Bechyně",
+        "prameny": [
+            "Vlastní archiv",
+            "Kurze Geschichte des Neubaues der Graslitzer Pfarrkirche, verfasst von A. Dick, 1892",
+            "Die Dekanalkirche in Graslitz, Böhmen, E. Hammer, 1916",
+            "Zur Geschichte der Kirchen in Graslitz, Dr. Alfred Riedl",
+            "Sokolovsko – umění, památky, Vladimír Prokop, Lukáš Smola, 2014",
+        ],
+    },
+    "bublava": {
+        "nazev": "Kostel Nanebevzetí Panny Marie na Bublavě",
+        "nadpis": "Bublava – kostel Nanebevzetí Panny Marie",
+        "odstavce": [
+            "O stavbě kostela v obci Bublava se začalo uvažovat v druhé polovině 19. století. Nejdříve se jako provizorní kaple používala jedna z místností školy, než byla v dolní Bublavě 15. srpna 1883 vysvěcena kaple sv. Anny. Poté začal spolek pro stavbu kostela, který se v průběhu doby zformoval z obyvatel obce, shromažďovat prostředky na stavbu farního kostela.",
+            "Základní kámen nového kostela byl položen 15. srpna 1886. Stavitelem byl Emanuel Gemeinhard z Kraslic. Nový kostel byl vysvěcen 15. srpna 1887. Kostel je postaven ve skromnější neorománské verzi.",
+            "Zařízení je pseudorománské. Podobně jako v Kraslicích nebo ve Stříbrné je veškeré vybavení od jedné firmy, v tomto případě se jedná o uměleckou dílnu Ferdinanda Stuflessera ve Svatém Ulrichu. Oltářní obraz Panny Marie Nanebevzaté namaloval Josef Kastner, absolvent vídeňské Akademie.",
+        ],
+        "podpis": "M. Bechyně",
+    },
+    "stribrna": {
+        "nazev": "Kostel Nejsvětějšího Srdce Páně ve Stříbrné",
+        "nadpis": "Stříbrná – kostel Nejsvětějšího Srdce Ježíšova",
+        "odstavce": [
+            "V roce 1901 byl v obci založen spolek pro stavbu nového kostela, aby nahradil starou hornickou barokní kapli. Základní kámen byl položen 31. října 1908. Kostel byl vysvěcen 15. října 1910. Projektantem byl kraslický stavitel August Hochberger. Kostel je v novogotickém stylu.",
+            "Vybavení kostela je kompletně novogotické od jedné firmy, podobně jako v Kraslicích nebo na Bublavě, akorát od uměleckého řezbáře Konráda Martinera, také z Tyrolska.",
+        ],
+        "podpis": "M. Bechyně",
+        "prameny": ["Vlastní archiv"],
+    },
+}
+
+def svitek(cid):
+    k = KRONIKA.get(cid)
+    if not k:
+        return ""
+    odst = "".join(f"<p>{t}</p>" for t in k["odstavce"])
+    podpis = f'<p class="podpis">{k["podpis"]}</p>' if k.get("podpis") else ""
+    prameny = ('<div class="prameny">Prameny:<ol>' + "".join(f"<li>{t}</li>" for t in k["prameny"]) + "</ol></div>") if k.get("prameny") else ""
+    return f'''<div class="svitek" data-svitek>
+    <button class="svitek-btn" type="button" aria-expanded="false" aria-controls="kronika-{cid}">
+      <span class="vale" aria-hidden="true"><i></i></span>
+      <span class="svitek-pecet"><span aria-hidden="true">✠</span><span>{k["nazev"]}</span></span>
+    </button>
+    <div class="perg" id="kronika-{cid}"><div><div class="list">
+      <h3>{k["nadpis"]}</h3><span class="orn" aria-hidden="true">✦ ✦ ✦</span>
+      {odst}{podpis}{prameny}
+    </div></div></div>
+    <span class="vale" aria-hidden="true"><i></i></span>
+    <button class="svitek-zavrit" type="button" tabindex="-1">Svinout svitek ↑</button>
+  </div>'''
+
+SVITEK_FILTR = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="perg-okraj"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>'
+
 rows = "".join(f'''<article class="church-row" id="{cid}">
-    <div class="photo reveal"><img src="assets/img/{img}" alt="{name}" loading="lazy"></div>
-    <div class="reveal d1"><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
+    <div class="reveal"><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
+    {svitek(cid)}
   </article>''' for cid, img, name, motto, year, text in CHURCHES)
 
 BULB = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 44c0-6-8-10-8-20a16 16 0 0 1 32 0c0 10-8 14-8 20z"/><path d="M25 50h14M27 56h10"/><line x1="32" y1="2" x2="32" y2="-4"/><path d="M10 10l-4-4M54 10l4-4M4 26H-2M60 26h6"/></svg>'
@@ -240,8 +306,8 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
   <div class="page-hero-img"><img src="assets/img/kraslice-kostel.jpg" alt="Děkanský kostel Nejsvětějšího Těla v Kraslicích"></div>
 </div></section>
 
-<section data-line="left"><div class="wrap split rev">
-  <div class="reveal">
+<section data-line="left"><div class="wrap">{SVITEK_FILTR}
+  <div class="reveal kraslice-text">
     <span class="eyebrow">Kraslice · 1893–1896</span>
     <h2>Děkanský kostel Nejsvětějšího Těla v Kraslicích</h2>
     <p class="lead"><em>Chrám, který povstal z hrozící katastrofy.</em></p>
@@ -252,7 +318,7 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
       <div class="fact"><b>Stavební rekord</b><p>Díky štědré podpoře patrona, hraběte Nostitze, a neústupnosti kraslických občanů se nakonec rozhodlo pro úplnou novostavbu. Současný kostel byl postaven v neuvěřitelném rekordu mezi lety 1893–1896.</p></div>
     </div>
   </div>
-  <div class="photo tall reveal d1"><img src="assets/img/kraslice-kresba.jpg" alt="Kresba kostela v Kraslicích" loading="lazy"></div>
+  {svitek("kraslice")}
 </div></section>
 
 <section data-line="right" style="padding-top:0"><div class="wrap">

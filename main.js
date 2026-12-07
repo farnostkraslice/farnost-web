@@ -159,6 +159,14 @@
   document.querySelectorAll('img').forEach(i=>i.addEventListener('load',relayout));
   buildShapes();onScrollHeader();
 
+  // ---------- Historie: svitky kroniky se po kliknutí rozbalí ----------
+  document.querySelectorAll('[data-svitek]').forEach(sv=>{
+    const b=sv.querySelector('.svitek-btn');
+    const set=o=>{sv.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(()=>typeof relayout==='function'&&relayout(),1700)};
+    b.addEventListener('click',()=>set(!sv.classList.contains('open')));
+    sv.querySelector('.svitek-zavrit').addEventListener('click',()=>{set(false);sv.scrollIntoView({behavior:'smooth',block:'center'})});
+  });
+
   // ---------- data z administrace: nejdřív uložená verze (/api/data/…), jinak výchozí soubor v content/ ----------
   const loadData=k=>fetch('/api/data/'+k,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('/content/'+k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)));
 
