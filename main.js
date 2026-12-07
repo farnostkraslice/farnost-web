@@ -159,14 +159,14 @@
   document.querySelectorAll('img').forEach(i=>i.addEventListener('load',relayout));
   buildShapes();onScrollHeader();
 
-  // ---------- odkazy z e-mailů administrace (pozvánka, obnova hesla) vedou na úvodní stránku → předat je do /admin ----------
-  if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)&&!location.pathname.startsWith('/admin')){location.replace('/admin/'+location.hash)}
+  // ---------- data z administrace: nejdřív uložená verze (/api/data/…), jinak výchozí soubor v content/ ----------
+  const loadData=k=>fetch('/api/data/'+k,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('/content/'+k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)));
 
   // ---------- akce (content/akce.json) – proběhlé se skryjí samy ----------
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const lists=document.querySelectorAll('[data-akce]');
   if(lists.length){
-    fetch('content/akce.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(data=>{
+    loadData('akce').then(data=>{
       const today=new Date();today.setHours(0,0,0,0);
       const items=(data.akce||[]).filter(a=>a.nazev&&a.datum&&new Date(a.datum+'T00:00')>=today).sort((a,b)=>a.datum.localeCompare(b.datum));
       const card=a=>{
@@ -219,7 +219,7 @@
       pList.innerHTML=html||`<p class="empty">${vyber?'V tomto místě teď není v pořadu žádná bohoslužba.':'Nový pořad bohoslužeb připravujeme. Sledujte nás prosím brzy znovu.'}</p>`;
       relayout();
     };
-    fetch('content/porad.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    loadData('porad').then(d=>{
       const today=new Date();today.setHours(0,0,0,0);
       dny=(d.dny||[]).filter(x=>x&&x.datum&&new Date(x.datum+'T00:00')>=today).sort((x,y)=>x.datum.localeCompare(y.datum));
       if(d.nazev)document.querySelector('[data-porad-nazev]').textContent=d.nazev;

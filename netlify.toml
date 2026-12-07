@@ -1,6 +1,13 @@
 # Nastavení hostingu Netlify pro farnostkraslice.cz
 # (přesměrování starých adres jsou v souboru _redirects)
 
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
 # Bezpečnostní hlavičky pro celý web
 [[headers]]
   for = "/*"

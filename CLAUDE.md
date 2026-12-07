@@ -5,8 +5,9 @@ Statický web bez build kroku na hostingu Netlify (projekt `farnost-web` v Netli
 ## Struktura
 - Stránky (`index.html`, `o-nas.html`, `historie.html`, `kontakty.html`, `detsky-tabor.html`, `aktuality.html`, `porad-mesice.html`, `404.html`) **generuje `tools/build.py`**. Texty měň tam a spusť `python3 tools/build.py`. HTML needituj ručně.
 - `style.css`, `main.js`: společný styl a skripty.
-- `content/akce.json`, `content/porad.json` (pořad bohoslužeb po dnech, ne PDF): data z administrace (Decap CMS na `/admin`, konfigurace `admin/config.yml`). `main.js` je načítá za běhu.
-- `_redirects`: přesměrování starých WordPress adres, na konci catch-all `/* → /`. Pracovní soubory schované 404.
+- Administrace `/admin` (vlastní stránka `admin/index.html`): přihlášení **jen heslem** z proměnné `ADMIN_PASSWORD` v Netlify (nastavuje ji majitelka sama, Claude heslo nikdy nevidí ani nezadává). API je `netlify/functions/api.mjs` (Functions v2 + Netlify Blobs: `obsah`, `soubory`, `historie`, `meta`), vzor je benefity formulář La Fresca. Žádný Decap ani Netlify Identity.
+- Data akcí a pořadu (pořad bohoslužeb po dnech, ne PDF): `main.js` čte `/api/data/akce|porad`, při 404 výchozí `content/akce.json`, `content/porad.json`. Po prvním uložení v administraci platí jen data v Blobs.
+- `_redirects`: přesměrování starých WordPress adres, na konci catch-all `/* → /`. Pracovní soubory (`tools/`, `netlify/`, `package.json`, návody) schované 404.
 - Online přihláška na tábor: Netlify Forms `prihlaska-tabor`, upozornění na detskytaborslunicko@gmail.com.
 
 ## Vzhled a pravidla od majitelky
