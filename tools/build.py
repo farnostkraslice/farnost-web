@@ -399,7 +399,7 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
     <p>Pojďte s námi sfouknout prach ze starých farních kronik a objevit historii, která vás překvapí!</p>
     <div class="btns"><a class="btn" href="aktuality.html">Aktuality {ARROW}</a><a class="btn ghost" href="kontakty.html">Adresa</a></div>
   </div>
-  <div class="page-hero-img"><img src="assets/img/kraslice-kostel.jpg" alt="Děkanský kostel Nejsvětějšího Těla v Kraslicích"></div>
+  <div class="page-hero-img"><img src="assets/img/historie-kraslice.jpg" alt="Děkanský kostel Nejsvětějšího Těla v Kraslicích"></div>
 </div></section>
 
 <section class="kronika" data-line="left"><div class="wrap">{SVITEK_FILTR}
