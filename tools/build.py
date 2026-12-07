@@ -381,10 +381,11 @@ SVITEK_FILTR = (
     '</symbol></defs></svg>'
 )
 
-# kostely, ke kterým kronika zatím není: zůstávají s původním textem
+# kostely, ke kterým kronika zatím není: zůstávají s původním textem (SKRYTE = na přání majitelky zatím nezobrazovat)
+SKRYTE = {"sindelova"}
 rows = "".join(f'''<article class="church-row" id="{cid}">
     <div><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
-  </article>''' for cid, img, name, motto, year, text in CHURCHES if cid not in KRONIKA)
+  </article>''' for cid, img, name, motto, year, text in CHURCHES if cid not in KRONIKA and cid not in SKRYTE)
 # pořadí svitků: Kraslice, pak podle CHURCHES, pak ostatní
 _poradi = ["kraslice"] + [c[0] for c in CHURCHES if c[0] in KRONIKA] + [k for k in KRONIKA if k != "kraslice" and k not in {c[0] for c in CHURCHES}]
 svitky = "\n  ".join(f'<div id="{cid}">{svitek(cid)}</div>' for cid in _poradi)
