@@ -340,7 +340,7 @@ SVITEK_FILTR = '<svg width="0" height="0" style="position:absolute" aria-hidden=
 
 # kostely, ke kterým kronika zatím není: zůstávají s původním textem
 rows = "".join(f'''<article class="church-row" id="{cid}">
-    <div class="reveal"><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
+    <div><span class="tag">{year}</span><h3>{name}</h3><q>{motto}</q><p>{text}</p></div>
   </article>''' for cid, img, name, motto, year, text in CHURCHES if cid not in KRONIKA)
 # pořadí svitků: Kraslice, pak podle CHURCHES, pak ostatní
 _poradi = ["kraslice"] + [c[0] for c in CHURCHES if c[0] in KRONIKA] + [k for k in KRONIKA if k != "kraslice" and k not in {c[0] for c in CHURCHES}]
@@ -360,7 +360,7 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
 </div></section>
 
 <section class="kronika" data-line="left"><div class="wrap">{SVITEK_FILTR}
-  <div class="center reveal" style="margin-bottom:clamp(24px,3vw,40px)">
+  <div class="center" style="margin-bottom:clamp(24px,3vw,40px)">
     <span class="eyebrow">Z farní kroniky</span>
     <h2>Historie našich kostelů</h2>
     <p class="lead">Klikněte na svitek a rozbalí se.</p>
