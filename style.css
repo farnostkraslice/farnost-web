@@ -544,3 +544,38 @@ header.scrolled .brand-mark svg{width:62px}
   .akce.has-plakat{grid-template-columns:auto 1fr}
   .akce-plakat{grid-column:1 / -1;grid-row:auto;order:10;width:min(100%,320px);margin-top:16px;justify-self:start}
 }
+
+/* ---------- pořad měsíce: přehled bohoslužeb ---------- */
+.porad-note{background:var(--cream);border-radius:16px;padding:16px 20px;margin:0 0 22px;color:var(--navy);white-space:pre-line}
+.porad-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.porad-filter .chip{font:600 13.5px var(--sans);letter-spacing:.04em;color:var(--navy);background:#fff;border:1.5px solid rgba(24,35,71,.14);border-radius:999px;padding:8px 15px;cursor:pointer;transition:background .2s,border-color .2s}
+.porad-filter .chip:hover{border-color:var(--navy)}
+.porad-filter .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.porad-list{display:grid;gap:12px}
+.porad-month{font-size:clamp(22px,2.2vw,28px);margin:22px 0 4px;text-transform:capitalize}
+.porad-month:first-child{margin-top:0}
+.pday{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 18px 36px -30px rgba(24,35,71,.35);border:1.5px solid transparent}
+.pday.feast{background:linear-gradient(180deg,#fff,var(--paper))}
+.pday.today{border-color:var(--sun)}
+.pday-date{text-align:center;background:var(--mist);border-radius:14px;padding:10px 12px;min-width:66px;color:var(--navy);line-height:1}
+.pday.feast .pday-date{background:var(--cream)}
+.pday-date strong{display:block;font-family:var(--serif);font-weight:400;font-size:32px}
+.pday-date span{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pday-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:2px 0 8px}
+.pday-head b{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.pday-head .svatek{font-family:var(--serif);font-size:19px;color:var(--navy)}
+.pday-head .badge{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--sun);color:var(--navy);border-radius:999px;padding:3px 9px}
+.pmass{list-style:none;margin:0;padding:0}
+.pmass li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:baseline;padding:7px 0;border-top:1px solid rgba(24,35,71,.08)}
+.pmass li:first-child{border-top:0}
+.pmass time{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.pm-place{color:var(--ink)}
+.pm-type{font-size:14px;color:var(--muted);text-align:right}
+.porad-sign{margin:30px 0 0;font-size:15px;color:var(--muted)}
+@media (max-width:600px){
+  .pday{gap:14px;padding:16px}
+  .pday-date{min-width:56px;padding:8px}
+  .pday-date strong{font-size:27px}
+  .pmass li{grid-template-columns:52px 1fr;gap:2px 12px}
+  .pm-type{grid-column:2;text-align:left;font-size:13.5px}
+}

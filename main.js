@@ -192,13 +192,45 @@
     }).catch(()=>{lists.forEach(l=>l.innerHTML='<p class="empty">Akce se nepodařilo načíst. Zkuste stránku obnovit.</p>')});
   }
 
-  // ---------- pořad měsíce (content/porad.json, mění administrace) ----------
-  const porad=document.querySelector('[data-porad]');
-  if(porad){
+  // ---------- pořad měsíce: přehled bohoslužeb po dnech (content/porad.json, mění administrace) ----------
+  const pList=document.querySelector('[data-porad-list]');
+  if(pList){
+    const pFilter=document.querySelector('[data-porad-filter]'), pNote=document.querySelector('[data-porad-note]');
+    const place=m=>String(m||'').split(',')[0].trim();
+    let dny=[], vyber='';
+    const draw=()=>{
+      const today=new Date();today.setHours(0,0,0,0);
+      let lastMonth='', html='';
+      dny.forEach(d=>{
+        const dt=new Date(d.datum+'T00:00');
+        const bs=(d.bohosluzby||[]).filter(b=>b&&(b.cas||b.misto)).filter(b=>!vyber||place(b.misto)===vyber).sort((x,y)=>String(x.cas).localeCompare(String(y.cas)));
+        if(!bs.length)return;
+        const mon=dt.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});
+        if(mon!==lastMonth){html+=`<h3 class="porad-month">${esc(mon)}</h3>`;lastMonth=mon}
+        const wd=dt.toLocaleDateString('cs-CZ',{weekday:'long'});
+        const isToday=+dt===+today, sun=dt.getDay()===0||!!d.svatek;
+        html+=`<article class="pday${sun?' feast':''}${isToday?' today':''}">
+          <div class="pday-date"><strong>${dt.getDate()}</strong><span>${esc(dt.toLocaleDateString('cs-CZ',{month:'short'}).replace('.',''))}</span></div>
+          <div class="pday-body">
+            <p class="pday-head"><b>${esc(wd)}</b>${isToday?'<span class="badge">dnes</span>':''}${d.svatek?`<span class="svatek">${esc(d.svatek)}</span>`:''}</p>
+            <ul class="pmass">${bs.map(b=>`<li><time>${esc(b.cas)}</time><span class="pm-place">${esc(b.misto)}</span><span class="pm-type">${esc(b.udalost||'mše svatá')}</span></li>`).join('')}</ul>
+          </div></article>`;
+      });
+      pList.innerHTML=html||`<p class="empty">${vyber?'V tomto místě teď není v pořadu žádná bohoslužba.':'Nový pořad bohoslužeb připravujeme. Sledujte nás prosím brzy znovu.'}</p>`;
+      relayout();
+    };
     fetch('content/porad.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-      if(d.soubor)porad.href=d.soubor;
-      if(d.nazev)porad.querySelector('[data-porad-nazev]').textContent=d.nazev;
-    }).catch(()=>{});
+      const today=new Date();today.setHours(0,0,0,0);
+      dny=(d.dny||[]).filter(x=>x&&x.datum&&new Date(x.datum+'T00:00')>=today).sort((x,y)=>x.datum.localeCompare(y.datum));
+      if(d.nazev)document.querySelector('[data-porad-nazev]').textContent=d.nazev;
+      if(d.poznamka&&pNote){pNote.textContent=d.poznamka;pNote.hidden=false}
+      const mista=[...new Set(dny.flatMap(x=>(x.bohosluzby||[]).map(b=>place(b.misto))).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'cs'));
+      if(pFilter&&mista.length>1){
+        pFilter.innerHTML=['',...mista].map(m=>`<button type="button" class="chip" data-m="${esc(m)}" aria-pressed="${m===''}">${m?esc(m):'Všechna místa'}</button>`).join('');
+        pFilter.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vyber=b.dataset.m;pFilter.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+      }
+      draw();
+    }).catch(()=>{pList.innerHTML='<p class="empty">Pořad bohoslužeb se nepodařilo načíst. Zkuste stránku obnovit.</p>'});
   }
 
   // ---------- dar: QR platba (formát SPD, české banky) ----------

@@ -48,8 +48,26 @@ collections:
     editor: { preview: false }
     files:
       - name: porad
-        label: Aktuální pořad měsíce (farní ohlášky)
+        label: Pořad bohoslužeb (farní ohlášky)
         file: content/porad.json
         fields:
-          - { label: "Název", name: nazev, widget: string, hint: "např. Farní ohlášky 7. 12. – 20. 12. 2026" }
-          - { label: "Soubor (PDF)", name: soubor, widget: file, hint: "Nahrajte nové PDF s ohláškami. Na webu se zobrazí místo předchozího." }
+          - { label: "Nadpis", name: nazev, widget: string, hint: "např. Pořad bohoslužeb 6. 12. 2026 – 3. 1. 2027" }
+          - { label: "Oznámení", name: poznamka, widget: text, required: false, hint: "Nepovinné. Zobrazí se nad přehledem, např. změna nebo zrušená bohoslužba." }
+          - label: Dny
+            label_singular: den
+            name: dny
+            widget: list
+            summary: "{{fields.datum}} {{fields.svatek}}"
+            hint: "Každý den s bohoslužbou zvlášť. Proběhlé dny se na webu skryjí samy, pořadí nehraje roli. Den bez bohoslužby vůbec nepřidávejte."
+            fields:
+              - { label: "Datum", name: datum, widget: datetime, format: "YYYY-MM-DD", date_format: "D. M. YYYY", time_format: false }
+              - { label: "Liturgický kalendář", name: svatek, widget: string, required: false, hint: "Nepovinné, např. 3. neděle adventní nebo Slavnost Narození Páně." }
+              - label: Bohoslužby
+                label_singular: bohoslužbu
+                name: bohosluzby
+                widget: list
+                summary: "{{fields.cas}} {{fields.misto}} – {{fields.udalost}}"
+                fields:
+                  - { label: "Čas", name: cas, widget: string, hint: "např. 09:30" }
+                  - { label: "Místo", name: misto, widget: string, hint: "např. Kraslice, kostel / Rotava, kostel / Jindřichovice / Oloví" }
+                  - { label: "Událost", name: udalost, widget: string, default: "mše svatá", hint: "např. mše svatá nebo bohoslužba slova" }

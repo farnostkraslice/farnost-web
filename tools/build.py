@@ -8,11 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---------- aktuální „Pořad měsíce“ (farní ohlášky) ----------
 # Mění se v administraci (/admin → Pořad měsíce), data jsou v content/porad.json.
-# Web si je načítá za běhu, tady jsou jen jako výchozí hodnota v HTML.
+# Web si je načítá za běhu (main.js vykreslí přehled bohoslužeb po dnech, proběhlé dny skryje).
 import json as _json
 _porad = _json.loads((ROOT / "content/porad.json").read_text(encoding="utf-8"))
-PORAD_PDF = _porad["soubor"]
-PORAD_NAZEV = _porad["nazev"]
+PORAD_NAZEV = _porad.get("nazev", "Pořad bohoslužeb")
 
 FB = "https://www.facebook.com/profile.php?id=61595670185263"
 IG = "https://www.instagram.com/farnostkraslice"
@@ -505,12 +504,12 @@ porad_body = f'''<section class="page-hero photo-hero" data-line="hero"><div cla
 </div></section>
 
 <section data-line="end"><div class="wrap">
-  <a class="porad-card reveal" href="{PORAD_PDF}" target="_blank" rel="noopener" data-porad>
-    <span class="pdf">PDF</span>
-    <span><small>Pořad měsíce</small><strong data-porad-nazev>{PORAD_NAZEV}</strong></span>
-    <span class="btn">Otevřít {DOWN}</span>
-  </a>
-  <p class="center muted reveal" style="margin:28px auto 0">Další akce najdete v <a href="aktuality.html">Aktualitách</a>.</p>
+  <div class="sec-head reveal"><div><span class="eyebrow">Farní ohlášky</span><h2 data-porad-nazev>{PORAD_NAZEV}</h2></div></div>
+  <p class="porad-note" data-porad-note hidden></p>
+  <div class="porad-filter" data-porad-filter role="group" aria-label="Vybrat místo"></div>
+  <div class="porad-list" data-porad-list><p class="empty">Načítám pořad bohoslužeb…</p></div>
+  <p class="porad-sign">Ohlášky připravuje <b>P. Bystrík Feranec</b>, administrátor farnosti · <a href="tel:+420720512641">+420 720 512 641</a> · <a href="mailto:feranec@bip.cz">feranec@bip.cz</a></p>
+  <p class="center muted" style="margin:22px auto 0">Další akce najdete v <a href="aktuality.html">Aktualitách</a>.</p>
 </div>
   <div class="church-spot" aria-hidden="true"></div>
 </section>'''

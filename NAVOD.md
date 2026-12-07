@@ -5,7 +5,7 @@ Statický web bez databáze. Stránky vyrábí skript `tools/build.py` (společn
 ## Administrace (farnostkraslice.cz/admin)
 Decap CMS, přihlášení **e-mailem a heslem** (GitHub účet není potřeba). Upravuje se v ní:
 - **Aktuality** – akce (`content/akce.json`): název, datum, čas, místo, krátký popis, podrobnosti a plakát (nepovinný; na webu se ukáže vedle akce a po kliknutí se otevře ve velkém). Proběhlé akce se skryjí samy.
-- **Pořad měsíce** – název a PDF s farními ohláškami (`content/porad.json`, PDF se nahrává do `uploads/`).
+- **Pořad měsíce** – přehled bohoslužeb po dnech (`content/porad.json`): nadpis, nepovinné oznámení a dny s bohoslužbami (čas, místo, událost, liturgický kalendář). Proběhlé dny se skryjí samy, návštěvníci si mohou vyfiltrovat místo.
 Uložení v administraci se zapíše do GitHubu a Netlify web během chvilky sám aktualizuje.
 Nastavení je v `admin/config.yml` (backend `git-gateway`). Přihlašování zajišťuje Netlify → projekt farnost-web → Manage → **Users and sign-in**: registrace je jen na pozvánku. **Nového správce přidáte** v záložce People → Invite (zadáte e-mail, přijde mu pozvánka a nastaví si heslo). Ukládání do GitHubu za ně dělá Git Gateway (Users and sign-in → Settings → Advanced). Zapomenuté heslo: na přihlašovací obrazovce „Forgot password?“. Přihlášky na tábor chodí na detskytaborslunicko@gmail.com (Netlify → Forms → Notifications).
 

@@ -5,7 +5,7 @@ Statický web bez build kroku na hostingu Netlify (projekt `farnost-web` v Netli
 ## Struktura
 - Stránky (`index.html`, `o-nas.html`, `historie.html`, `kontakty.html`, `detsky-tabor.html`, `aktuality.html`, `porad-mesice.html`, `404.html`) **generuje `tools/build.py`**. Texty měň tam a spusť `python3 tools/build.py`. HTML needituj ručně.
 - `style.css`, `main.js`: společný styl a skripty.
-- `content/akce.json`, `content/porad.json`: data z administrace (Decap CMS na `/admin`, konfigurace `admin/config.yml`). `main.js` je načítá za běhu.
+- `content/akce.json`, `content/porad.json` (pořad bohoslužeb po dnech, ne PDF): data z administrace (Decap CMS na `/admin`, konfigurace `admin/config.yml`). `main.js` je načítá za běhu.
 - `_redirects`: přesměrování starých WordPress adres, na konci catch-all `/* → /`. Pracovní soubory schované 404.
 - Online přihláška na tábor: Netlify Forms `prihlaska-tabor`, upozornění na detskytaborslunicko@gmail.com.
 

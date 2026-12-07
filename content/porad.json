@@ -1,4 +1,405 @@
 {
-  "nazev": "Farní ohlášky 22. 11. – 6. 12. 2026",
-  "soubor": "/assets/docs/farni-ohlasky-22-11-az-6-12-2026.pdf"
+  "nazev": "Advent a Vánoce 2026",
+  "poznamka": "",
+  "dny": [
+    {
+      "datum": "2026-11-22",
+      "svatek": "34. neděle mezidobí",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "bohoslužba slova"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "11:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-24",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "17:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-25",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Kraslice",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-26",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "16:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-28",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:30",
+          "misto": "Stříbrná",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-11-29",
+      "svatek": "1. neděle adventní",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "11:30",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-03",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "16:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-05",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:30",
+          "misto": "Bublava",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-06",
+      "svatek": "2. neděle adventní",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "bohoslužba slova"
+        },
+        {
+          "cas": "11:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "bohoslužba slova"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-12",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:30",
+          "misto": "Stříbrná",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-13",
+      "svatek": "3. neděle adventní",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "bohoslužba slova"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "11:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-15",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "17:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-16",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Kraslice",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-17",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "16:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-19",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:30",
+          "misto": "Bublava",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-20",
+      "svatek": "4. neděle adventní",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "bohoslužba slova"
+        },
+        {
+          "cas": "11:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "bohoslužba slova"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-24",
+      "svatek": "Vigilie Slavnosti Narození Páně",
+      "bohosluzby": [
+        {
+          "cas": "16:00",
+          "misto": "Oloví",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "20:30",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "22:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-25",
+      "svatek": "Slavnost Narození Páně",
+      "bohosluzby": [
+        {
+          "cas": "00:00",
+          "misto": "Kraslice, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:00",
+          "misto": "Přebuz, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "17:00",
+          "misto": "Sněžná, kostel",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-26",
+      "svatek": "Sv. Štěpána",
+      "bohosluzby": [
+        {
+          "cas": "08:30",
+          "misto": "Stříbrná",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-27",
+      "svatek": "Svátek Svaté rodiny",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "11:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2026-12-31",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "16:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá – poděkování za uplynulý rok"
+        }
+      ]
+    },
+    {
+      "datum": "2027-01-01",
+      "svatek": "Slavnost Matky Boží, Panny Marie",
+      "bohosluzby": [
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "16:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "18:00",
+          "misto": "Kraslice, kostel",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2027-01-02",
+      "svatek": "",
+      "bohosluzby": [
+        {
+          "cas": "08:30",
+          "misto": "Bublava",
+          "udalost": "mše svatá"
+        }
+      ]
+    },
+    {
+      "datum": "2027-01-03",
+      "svatek": "2. neděle po Narození Páně",
+      "bohosluzby": [
+        {
+          "cas": "08:00",
+          "misto": "Rotava, kostel",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "09:30",
+          "misto": "Kraslice, kostel",
+          "udalost": "bohoslužba slova"
+        },
+        {
+          "cas": "11:00",
+          "misto": "Jindřichovice",
+          "udalost": "mše svatá"
+        },
+        {
+          "cas": "14:30",
+          "misto": "Oloví",
+          "udalost": "bohoslužba slova"
+        }
+      ]
+    }
+  ]
 }
