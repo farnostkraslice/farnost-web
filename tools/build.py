@@ -421,7 +421,7 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
     <span class="eyebrow">Tip pro poutníky a turisty</span>
     <h2>Naše kostely pro veřejnost</h2>
     <p>Nejen během bohoslužeb, ale i při akcích, jako je „Noc kostelů“ nebo adventní koncerty. Chcete nahlédnout dovnitř mimo běžný čas? Ozvěte se nám.</p>
-    <div class="btns"><a class="btn" href="kontakty.html">Kontaktujte nás {ARROW}</a></div>
+    <div class="btns" style="justify-content:center"><a class="btn" href="kontakty.html">Kontaktujte nás {ARROW}</a></div>
   </div>
 </div>
   <div class="church-spot" aria-hidden="true"></div>
