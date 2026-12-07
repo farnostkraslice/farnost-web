@@ -244,6 +244,16 @@ KRONIKA = {
             "Sokolovsko – umění, památky, Vladimír Prokop, Lukáš Smola, 2014",
         ],
     },
+    "olovi": {
+        "nazev": "Kostel sv. Michaela archanděla v Oloví",
+        "nadpis": "Oloví – kostel sv. archanděla Michaela",
+        "odstavce": [
+            "Oloví je podobně jako Jáchymov a Horní Blatná nové město, založené jako hornické kvůli těžbě rud, hlavně olova. První kostel je doložen roku 1524. Tento kostel byl v letech 1597 až 1603 přestavován protestanty (horníky ze Saska). Pozdně gotická stavba byla jednolodní, s polygonálním presbytářem a přistavěnou osmibokou věží. Po rekatolizaci byl kostel dovybavován a upravován.",
+            "Na konci 19. století začali měšťané uvažovat o stavbě nového kostela, podobně jako v Kraslicích. Na konci roku 1897 se začalo s bouráním starého kostela a až 23. června 1901 byl položen základní kámen nového kostela. Již 29. září 1902 byl nový kostel hotov a mohl být vysvěcen. Nový kostel je v novogotickém stylu. Projektantem je pražský architekt Rudolf Vomáčka. Stavba byla provedena firmou Emila Lizky ze Sokolova. Při stavbě nového kostela se provizorně sloužily mše svaté ve škole (stará olovská škola).",
+            "Zařízení nového kostela je kompletně neogotické až na pár věcí ze starého kostela. Za zmínku stojí hlavně střepy vitrají s heraldikou z roku 1603, které jsou včleněny do nových jižních oken.",
+        ],
+        "podpis": "M. Bechyně",
+    },
     "bublava": {
         "nazev": "Kostel Nanebevzetí Panny Marie na Bublavě",
         "nadpis": "Bublava – kostel Nanebevzetí Panny Marie",
