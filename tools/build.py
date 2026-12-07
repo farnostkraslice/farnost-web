@@ -274,6 +274,16 @@ KRONIKA = {
         ],
         "podpis": "M. Bechyně",
     },
+    "prebuz": {
+        "nazev": "Kostel sv. Bartoloměje v Přebuzi",
+        "nadpis": "Přebuz – kostel sv. Bartoloměje",
+        "odstavce": [
+            "Předchůdcem dnešního kostela byl kostel postavený v první polovině 16. století, který byl později, roku 1567, přestavěn na luteránský. Současný pozdně barokní kostel byl postaven roku 1787. Stavitelem nového kostela byl sokolovský stavitel Johann Andreas Leistner, který pracoval pro Nostitze.",
+            "Zajímavostí je, že tento nový kostel nestojí na místě původního kostela. Pozemek na stavbu nového kostela daroval Wenzel Krisch. Jeho syn byl kněz a zemřel mladý. Právě on je pochován v tomto kostele a jeho náhrobek je do dnešních dnů před hlavním oltářem.",
+            "Zařízení kostela je barokní. Oltářní obraz Umučení sv. Bartoloměje namaloval jindřichovický malíř Franz Sattler.",
+        ],
+        "podpis": "M. Bechyně",
+    },
     "olovi": {
         "nazev": "Kostel sv. Michaela archanděla v Oloví",
         "nadpis": "Oloví – kostel sv. archanděla Michaela",
