@@ -306,10 +306,4 @@
     });
   });
 
-  // ---------- mapa: Google Mapy se načtou až po kliknutí ----------
-  document.querySelectorAll('.map-load').forEach(b=>b.addEventListener('click',()=>{
-    const f=document.createElement('iframe');
-    f.src=b.dataset.src;f.title='Mapa – farnost Kraslice';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
-    b.replaceWith(f);
-  }));
 })();

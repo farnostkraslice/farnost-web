@@ -16,7 +16,7 @@ Statický web bez build kroku na hostingu Netlify (projekt `farnost-web` v Netli
 - Světlá varianta barev (ne výrazná žluto-modrá). Záhlaví nahoře průhledné, po scrollu bílé.
 - Úvodní stránka maximálně jednoduchá (původní fotka, název, verš, tlačítko O nás). Menu ve stejném pořadí jako na starém webu.
 - Interaktivní prvek: na konci podstránek se díly kostelíka přikutálí a složí (`.church-spot`), pak zprava přiběhne modrý geometrický farář a vběhne do dveří ve věži. Během stránky se nic nekutálí.
-- Ikony sítí v záhlaví plné, bez koleček. Formuláře malé a minimalistické.
+- Ikony sítí v záhlaví plné, bez koleček. Formuláře malé a minimalistické. Google mapa na Kontaktech se načítá rovnou (majitelka nechce klik navíc).
 - Tábor: 17.–24. 7. 2027, kapacita 50, cena 5 000 Kč (`TABOR_CENA`), splatnost 31. 5. 2027, VS = datum narození dítěte (DDMMRRRR), specifický symbol 1821 (`data-ss`).
 
 ## Doména a DNS

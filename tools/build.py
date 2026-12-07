@@ -472,7 +472,7 @@ kontakty_body = f'''<section class="page-hero" data-line="hero"><div class="wrap
 
 <section data-line="end"><div class="wrap">
   <div class="center reveal"><span class="eyebrow">Najdete nás zde</span><h2>Kpt. Jaroše 321/2, Kraslice</h2></div>
-  <div class="map reveal"><button class="map-load" type="button" data-src="{MAP}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/></svg>Zobrazit mapu<small>Načte se mapa od Googlu</small></button></div>
+  <div class="map reveal"><iframe src="{MAP}" title="Mapa – farnost Kraslice, Kpt. Jaroše 321/2" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   <div class="center" style="margin-top:22px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Kpt.+Jaro%C5%A1e+321%2F2,+358+01+Kraslice" target="_blank" rel="noopener">Otevřít v Google Mapách {ARROW}</a></div>
 </div>
   <div class="church-spot" aria-hidden="true"></div>
@@ -707,7 +707,7 @@ cookies_body = f'''<section class="page-hero" data-line="hero"><div class="wrap"
   <p>Cookies jsou malé soubory, které si web může uložit do vašeho prohlížeče. Používají se například k zapamatování nastavení nebo k měření návštěvnosti.</p>
   <h2>Jaké cookies používáme</h2>
   <p><b>Žádné sledovací.</b> Web farnostkraslice.cz nepoužívá analytické, sledovací ani reklamní cookies, neměří vaše chování a nepředává o vás údaje reklamním sítím. Proto se vás ani neptáme na souhlas.</p>
-  <p>Písma, obrázky i dokumenty načítáme z našeho vlastního webu. Na stránce Kontakty je mapa od společnosti Google – načte se až ve chvíli, kdy na ni kliknete, a Google pak může ukládat své soubory podle svých zásad ochrany soukromí. Web je hostován u služby Netlify, která kvůli bezpečnosti a ochraně před útoky zpracovává technické údaje o přístupu (např. IP adresu).</p>
+  <p>Písma, obrázky i dokumenty načítáme z našeho vlastního webu. Na stránce Kontakty je vložená mapa od společnosti Google. Při zobrazení této stránky se mapa načte z Googlu, který může ukládat své soubory podle svých zásad ochrany soukromí. Web je hostován u služby Netlify, která kvůli bezpečnosti a ochraně před útoky zpracovává technické údaje o přístupu (např. IP adresu).</p>
   <h2>Administrace</h2>
   <p>Sekce <code>/admin</code> slouží jen správcům webu. Po přihlášení si ukládá technické údaje nezbytné pro přihlášení.</p>
   <h2>Jak cookies spravovat</h2>
