@@ -241,6 +241,50 @@
     }).catch(()=>{pList.innerHTML='<p class="empty">Pořad bohoslužeb se nepodařilo načíst. Zkuste stránku obnovit.</p>'});
   }
 
+  // ---------- poutě: stejný princip jako pořad (content/poute.json, mění administrace) – proběhlé se skryjí samy ----------
+  const poList=document.querySelector('[data-poute-list]');
+  if(poList){
+    const poFilter=document.querySelector('[data-poute-filter]'), poNote=document.querySelector('[data-poute-note]');
+    const place=m=>String(m||'').split(',')[0].trim();
+    let poute=[], vyber='';
+    const card=a=>{
+      const d=new Date(a.datum+'T00:00');
+      const mon=d.toLocaleDateString('cs-CZ',{month:'short'}).replace('.','');
+      const wd=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      const popis=(a.popis||'').split(/\n\s*\n/).filter(p=>p.trim()).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+      const img=a.plakat?String(a.plakat).replace(/^(?!\/|https?:)/,'/'):'';
+      return `<article class="akce reveal in${img?' has-plakat':''}">
+        ${img?`<a class="akce-plakat" href="${esc(img)}" target="_blank" rel="noopener" aria-label="Plakát: ${esc(a.nazev)} (otevřít ve velkém)"><img src="${esc(img)}" alt="Plakát – ${esc(a.nazev)}" loading="lazy"></a>`:''}
+        <div class="akce-date"><strong>${d.getDate()}</strong><span>${esc(mon)}</span></div>
+        <p class="when">${esc(wd)}${a.cas?' · '+esc(a.cas):''}</p>
+        <h3>${esc(a.nazev)}</h3>
+        ${a.misto?`<p class="where">${esc(a.misto)}</p>`:''}
+        ${popis?`<div class="desc">${popis}</div>`:''}
+      </article>`};
+    const draw=()=>{
+      let last='', html='';
+      poute.filter(a=>!vyber||place(a.misto)===vyber).forEach(a=>{
+        const m=new Date(a.datum+'T00:00').toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});
+        if(m!==last){html+=`<h3 class="porad-month">${esc(m)}</h3>`;last=m}
+        html+=card(a);
+      });
+      poList.innerHTML=html||`<p class="empty">${vyber?'V tomto místě teď není vypsaná žádná pouť.':'Termíny poutí právě připravujeme. Sledujte nás prosím brzy znovu.'}</p>`;
+      relayout();
+    };
+    loadData('poute').then(d=>{
+      const today=new Date();today.setHours(0,0,0,0);
+      poute=(d.poute||[]).filter(a=>a&&a.nazev&&a.datum&&new Date(a.datum+'T00:00')>=today).sort((x,y)=>(x.datum+(x.cas||'')).localeCompare(y.datum+(y.cas||'')));
+      if(d.nazev)document.querySelector('[data-poute-nazev]').textContent=d.nazev;
+      if(d.poznamka&&poNote){poNote.textContent=d.poznamka;poNote.hidden=false}
+      const mista=[...new Set(poute.map(a=>place(a.misto)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'cs'));
+      if(poFilter&&mista.length>1){
+        poFilter.innerHTML=['',...mista].map(m=>`<button type="button" class="chip" data-m="${esc(m)}" aria-pressed="${m===''}">${m?esc(m):'Všechna místa'}</button>`).join('');
+        poFilter.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;vyber=b.dataset.m;poFilter.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+      }
+      draw();
+    }).catch(()=>{poList.innerHTML='<p class="empty">Poutě se nepodařilo načíst. Zkuste stránku obnovit.</p>'});
+  }
+
   // ---------- dar: QR platba (formát SPD, české banky) ----------
   const qrBox=document.getElementById('qr');
   if(qrBox&&window.qrcode){

@@ -642,3 +642,5 @@ header.scrolled .brand-mark svg{width:62px}
   .svitek .svitek-btn .vale,.svitek.open>.vale{height:64px}.svitek .pal{width:46px;height:64px}.svitek .vale::before{left:34px;right:34px;top:8px;bottom:8px}.svitek.open .perg{margin:-20px 0}
   .svitek-pecet{max-width:calc(100% - 96px);gap:6px}.svitek-pecet span:first-child{width:24px;height:24px;font-size:11px}.svitek-pecet span:last-child{font-size:15.5px;line-height:1.02}}
 @media (prefers-reduced-motion:reduce){.svitek .perg{transition:none!important}}
+/* Poutě: na fotce ať je vidět i kostel vpravo */
+img[src$="poute.jpg"]{object-position:72% center}

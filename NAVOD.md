@@ -6,11 +6,12 @@ Statický web bez databáze. Stránky vyrábí skript `tools/build.py` (společn
 Přihlášení **jen heslem** (bez GitHubu a bez e-mailu), stejně jako u formulářů a jídelních lístků. Upravuje se v ní:
 - **Aktuality** – akce: název, datum, čas, místo, krátký popis, podrobnosti a plakát (nepovinný; nahraje se rovnou z počítače nebo telefonu, velké fotky se samy zmenší). Proběhlé akce se skryjí samy.
 - **Pořad měsíce** – přehled bohoslužeb po dnech: nadpis, nepovinné oznámení a dny s bohoslužbami (čas, místo, událost, liturgický kalendář). Proběhlé dny se skryjí samy, návštěvníci si mohou vyfiltrovat místo. Tlačítko „Smazat proběhlé dny“ udělá pořádek.
+- **Poutě** – stejný princip: nadpis, nepovinné oznámení a jednotlivé poutě (název, datum, čas, místo, popis a program, nepovinný plakát). Proběhlé poutě se skryjí samy, návštěvníci si mohou vyfiltrovat místo. Stránka je `poute.html` (v menu „Poutě“, fotka `assets/img/poute.jpg`).
 Po kliknutí na **Uložit na web** se změny ukážou na webu hned (není potřeba nové nasazení).
 
 **Heslo** si nastavuje majitelka sama: Netlify → projekt farnost-web → Project configuration → Environment variables → proměnná `ADMIN_PASSWORD`. Po změně hesla je potřeba Deploys → Trigger deploy, změnou se všichni odhlásí. Přihlášení vydrží 12 hodin; po 8 špatných pokusech se přihlášení na 15 minut zablokuje.
 
-Technicky: funkce `netlify/functions/api.mjs` (Netlify Functions) ukládá data do Netlify Blobs (úložiště `obsah`, plakáty `soubory`, každá předchozí verze se schová do `historie`). Web čte `/api/data/akce` a `/api/data/porad`; když tam ještě nic uloženo není, použije výchozí `content/akce.json` a `content/porad.json`. Přihlášky na tábor chodí na detskytaborslunicko@gmail.com (Netlify → Forms → Notifications).
+Technicky: funkce `netlify/functions/api.mjs` (Netlify Functions) ukládá data do Netlify Blobs (úložiště `obsah`, plakáty `soubory`, každá předchozí verze se schová do `historie`). Web čte `/api/data/akce`, `/api/data/porad` a `/api/data/poute`; když tam ještě nic uloženo není, použije výchozí `content/akce.json`, `content/porad.json` a `content/poute.json`. Přihlášky na tábor chodí na detskytaborslunicko@gmail.com (Netlify → Forms → Notifications).
 
 ## Spuštění na Netlify (jednorázově)
 Repozitář: https://github.com/farnostkraslice/farnost-web (veřejný, účet `farnostkraslice`). Projekt na Netlify: `farnost-web` v týmu moera-cz. Doména je u WEDOS a už je přepnutá (A → 75.2.60.5, www → CNAME farnost-web.netlify.app).

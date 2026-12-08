@@ -72,7 +72,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   .day-head{grid-template-columns:1fr}
   .mass{grid-template-columns:80px 1fr auto;}
   .mass label:nth-of-type(3){grid-column:1 / 3}
-  .tabs{margin-left:0;width:100%;gap:2px;justify-content:space-between}
+  .tabs{margin-left:0;width:100%;gap:4px 2px;justify-content:flex-start;flex-wrap:wrap}
   .tab{padding:7px 10px;font-size:13px}
 }
 </style>
@@ -96,6 +96,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="akce" aria-selected="true">Aktuality</button>
       <button class="tab" role="tab" data-tab="porad" aria-selected="false">Pořad měsíce</button>
+      <button class="tab" role="tab" data-tab="poute" aria-selected="false">Poutě</button>
       <a class="tab" href="/" target="_blank" rel="noopener">Web ↗</a>
       <button class="tab" id="logout">Odhlásit</button>
     </div>
@@ -118,6 +119,17 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
       <div id="dnyList"></div>
       <div class="row-actions"><button class="btn danger small" id="delPast" type="button">Smazat proběhlé dny</button></div>
     </section>
+
+    <section id="tab-poute" class="hidden">
+      <div class="intro"><div><h2>Poutě</h2><p>Každá pouť zvlášť. Proběhlé poutě se na webu skryjí samy, web je seřadí podle data.</p></div>
+        <button class="btn" id="addPout" type="button">+ Přidat pouť</button></div>
+      <div class="card"><div class="grid">
+        <label class="f c6">Nadpis<input id="poNazev" placeholder="např. Poutě 2027"></label>
+        <label class="f c6">Oznámení (nepovinné, zobrazí se nad přehledem)<textarea id="poPozn" style="min-height:70px" placeholder="např. Na pouť do Chlumu sv. Maří jede autobus od kostela v 7:00."></textarea></label>
+      </div></div>
+      <div id="pouteList"></div>
+      <div class="row-actions"><button class="btn danger small" id="delPastPoute" type="button">Smazat proběhlé poutě</button></div>
+    </section>
   </main>
 
   <div class="save"><div class="in"><p class="msg" id="saveMsg">Změny se na webu objeví až po uložení.</p><button class="btn" id="saveBtn" type="button">Uložit na web</button></div></div>
@@ -129,7 +141,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = new Date().toISOString().slice(0, 10);
   const D = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
-  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, tab = 'akce', dirty = false;
+  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, tab = 'akce', dirty = false;
 
   const api = async (path, opts = {}) => {
     const r = await fetch(path, { credentials: 'same-origin', ...opts });
@@ -150,10 +162,11 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   function showLogin(t = '') { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#loginMsg').textContent = t; $('#heslo').focus(); }
   async function start() {
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-    const [a, p] = await Promise.all([load('akce'), load('porad')]);
+    const [a, p, po] = await Promise.all([load('akce'), load('porad'), load('poute')]);
     akce = (a.akce || []).map((x) => ({ ...x }));
     porad = { nazev: p.nazev || '', poznamka: p.poznamka || '', dny: (p.dny || []).map((d) => ({ ...d, bohosluzby: (d.bohosluzby || []).map((b) => ({ ...b })) })) };
-    renderAkce(); renderPorad(); dirty = false; setMsg('Změny se na webu objeví až po uložení.');
+    poute = { nazev: po.nazev || '', poznamka: po.poznamka || '', poute: (po.poute || []).map((x) => ({ ...x })) };
+    renderAkce(); renderPorad(); renderPoute(); dirty = false; setMsg('Změny se na webu objeví až po uložení.');
   }
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault(); $('#loginMsg').textContent = '';
@@ -167,7 +180,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   document.querySelectorAll('.tab[data-tab]').forEach((b) => b.addEventListener('click', () => {
     tab = b.dataset.tab;
     document.querySelectorAll('.tab[data-tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
-    $('#tab-akce').classList.toggle('hidden', tab !== 'akce'); $('#tab-porad').classList.toggle('hidden', tab !== 'porad');
+    $('#tab-akce').classList.toggle('hidden', tab !== 'akce'); $('#tab-porad').classList.toggle('hidden', tab !== 'porad'); $('#tab-poute').classList.toggle('hidden', tab !== 'poute');
   }));
 
   /* ---------- aktuality ---------- */
@@ -273,16 +286,65 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   $('#addDen').addEventListener('click', () => { porad.dny.push({ datum: '', svatek: '', bohosluzby: [{ cas: '', misto: '', udalost: 'mše svatá' }] }); touch(); renderPorad(); const c = $('#dnyList [data-d="' + (porad.dny.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
   $('#delPast').addEventListener('click', () => { const n = porad.dny.filter((d) => d.datum && d.datum < today).length; if (!n) return alert('Žádné proběhlé dny tu nejsou.'); if (confirm(`Smazat ${n} proběhlých dnů?`)) { porad.dny = porad.dny.filter((d) => !(d.datum && d.datum < today)); touch(); renderPorad(); } });
 
+  /* ---------- poutě ---------- */
+  function renderPoute() {
+    $('#poNazev').value = poute.nazev; $('#poPozn').value = poute.poznamka;
+    const P = poute.poute, L = $('#pouteList');
+    const order = P.map((a, i) => i).sort((x, y) => String(P[x].datum || '9').localeCompare(String(P[y].datum || '9')));
+    if (!P.length) { L.innerHTML = '<p class="empty">Zatím žádné poutě. Přidejte první tlačítkem „+ Přidat pouť“.</p>'; return; }
+    L.innerHTML = order.map((i) => { const a = P[i]; const past = a.datum && a.datum < today; return `
+      <div class="card${past ? ' past' : ''}" data-p="${i}">
+        <span class="tag${past ? ' past' : ''}">${a.datum ? (past ? 'Proběhlo · ' : '') + D(a.datum) : 'Nová pouť'}</span>
+        <div class="grid">
+          <label class="f c4">Název pouti *<input data-k="nazev" value="${esc(a.nazev)}" placeholder="např. Pouť ke sv. Martinovi"></label>
+          <label class="f c2">Datum *<input type="date" data-k="datum" value="${esc(a.datum)}"></label>
+          <label class="f c2">Čas<input data-k="cas" value="${esc(a.cas)}" placeholder="10:00"></label>
+          <label class="f c4">Místo<input data-k="misto" value="${esc(a.misto)}" placeholder="Jindřichovice, kostel sv. Martina"></label>
+          <label class="f c6">Popis a program (nepovinné; odstavce oddělte prázdným řádkem)<textarea data-k="popis">${esc(a.popis)}</textarea></label>
+          <div class="c6 plakat">
+            ${a.plakat ? `<a href="${esc(a.plakat)}" target="_blank" rel="noopener"><img src="${esc(a.plakat)}" alt="Plakát"></a>` : '<div class="none">bez plakátu</div>'}
+            <label class="btn ghost small">${a.plakat ? 'Vyměnit plakát' : 'Nahrát plakát'}<input type="file" accept="image/jpeg,image/png,image/webp" data-up hidden></label>
+            ${a.plakat ? '<button class="btn ghost small" type="button" data-noimg>Odebrat plakát</button>' : ''}
+            <span class="msg" data-upmsg></span>
+          </div>
+        </div>
+        <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat pouť</button></div>
+      </div>`; }).join('');
+  }
+  $('#poNazev').addEventListener('input', (e) => { poute.nazev = e.target.value; touch(); });
+  $('#poPozn').addEventListener('input', (e) => { poute.poznamka = e.target.value; touch(); });
+  $('#pouteList').addEventListener('input', (e) => { const c = e.target.closest('[data-p]'); if (!c || !e.target.dataset.k) return; poute.poute[+c.dataset.p][e.target.dataset.k] = e.target.value; touch(); });
+  $('#pouteList').addEventListener('change', async (e) => {
+    const c = e.target.closest('[data-p]'); if (!c) return;
+    if (e.target.dataset.k === 'datum') { renderPoute(); return; }
+    if (!e.target.matches('[data-up]') || !e.target.files[0]) return;
+    const m = c.querySelector('[data-upmsg]'); m.className = 'msg'; m.textContent = 'Nahrávám…';
+    try {
+      const fd = new FormData(); fd.append('soubor', await zmensit(e.target.files[0]));
+      const d = await api('/api/admin/upload', { method: 'POST', body: fd });
+      poute.poute[+c.dataset.p].plakat = d.url; touch(); renderPoute();
+    } catch (err) { m.className = 'msg err'; m.textContent = err.message; }
+  });
+  $('#pouteList').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-p]'); if (!c) return; const i = +c.dataset.p, P = poute.poute;
+    if (e.target.matches('[data-del]') && confirm(`Smazat pouť „${P[i].nazev || 'bez názvu'}“? (Na webu zmizí až po uložení.)`)) { P.splice(i, 1); touch(); renderPoute(); }
+    if (e.target.matches('[data-noimg]')) { delete P[i].plakat; touch(); renderPoute(); }
+  });
+  $('#addPout').addEventListener('click', () => { poute.poute.push({ nazev: '', datum: '', cas: '', misto: '', popis: '' }); touch(); renderPoute(); const c = $('#pouteList [data-p="' + (poute.poute.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
+  $('#delPastPoute').addEventListener('click', () => { const n = poute.poute.filter((a) => a.datum && a.datum < today).length; if (!n) return alert('Žádné proběhlé poutě tu nejsou.'); if (confirm(`Smazat ${n} proběhlých poutí?`)) { poute.poute = poute.poute.filter((a) => !(a.datum && a.datum < today)); touch(); renderPoute(); } });
+
   /* ---------- uložení ---------- */
   $('#saveBtn').addEventListener('click', async () => {
     const chybiA = akce.filter((a) => !a.nazev?.trim() || !a.datum).length;
     const chybiD = porad.dny.filter((d) => !d.datum).length;
     if (chybiA) return setMsg(`U ${chybiA} akce chybí název nebo datum. Doplňte je, nebo akci smažte.`, 'err');
     if (chybiD) return setMsg(`U ${chybiD} dne v pořadu chybí datum.`, 'err');
+    const chybiP = poute.poute.filter((a) => !a.nazev?.trim() || !a.datum).length;
+    if (chybiP) return setMsg(`U ${chybiP} pouti chybí název nebo datum. Doplňte je, nebo pouť smažte.`, 'err');
     const b = $('#saveBtn'); b.disabled = true; setMsg('Ukládám…');
     try {
       const put = (k, data) => api('/api/admin/data/' + k, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      await put('akce', { akce }); await put('porad', porad);
+      await put('akce', { akce }); await put('porad', porad); await put('poute', poute);
       dirty = false; setMsg('Uloženo ✓ Změny jsou na webu.', 'ok');
     } catch (err) { if (err.message !== '401') setMsg(err.message, 'err'); }
     b.disabled = false;

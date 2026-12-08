@@ -1,16 +1,16 @@
 // Farnost Kraslice – data webu a administrace (Netlify Functions v2 + Netlify Blobs).
-// Veřejné: GET  /api/data/akce | /api/data/porad   – aktuální obsah (404 = web použije content/*.json)
+// Veřejné: GET  /api/data/akce | porad | poute     – aktuální obsah (404 = web použije content/*.json)
 //          GET  /api/soubor/<klic>                 – nahraný plakát
 // Admin:   POST /api/admin/login {heslo}           – heslo (proměnná ADMIN_PASSWORD) -> cookie
 //          POST /api/admin/logout, GET /api/admin/check
-//          PUT  /api/admin/data/akce | porad       – uložit obsah (předchozí verze se uchovávají)
+//          PUT  /api/admin/data/akce | porad | poute– uložit obsah (předchozí verze se uchovávají)
 //          POST /api/admin/upload                  – nahrát obrázek (multipart, pole "soubor")
 import { getStore } from "@netlify/blobs";
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 export const config = { path: "/api/*" };
 
-const KLICE = ["akce", "porad"];
+const KLICE = ["akce", "porad", "poute"];
 const MAX_JSON = 300 * 1024;
 const MAX_IMG = 6 * 1024 * 1024;
 const IMG_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -88,13 +88,23 @@ function cistiPorad(d) {
   return { nazev: t(d?.nazev, 200) || "Pořad bohoslužeb", poznamka: t(d?.poznamka, 2000), dny };
 }
 
+function cistiPoute(d) {
+  const poute = (Array.isArray(d?.poute) ? d.poute : []).slice(0, 200).map((a) => ({
+    nazev: t(a.nazev, 200), datum: datum(a.datum), cas: t(a.cas, 60), misto: t(a.misto, 200),
+    popis: t(a.popis, 8000), plakat: obrazek(a.plakat),
+  })).filter((a) => a.nazev && a.datum);
+  poute.forEach((a) => { if (!a.plakat) delete a.plakat; });
+  return { nazev: t(d?.nazev, 200) || "Poutě", poznamka: t(d?.poznamka, 2000), poute };
+}
+const CISTI = { akce: cistiAkce, porad: cistiPorad, poute: cistiPoute };
+
 export default async (req) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "");
   const m = req.method;
 
   // veřejná data
-  let r = path.match(/^\/api\/data\/(akce|porad)$/);
+  let r = path.match(/^\/api\/data\/(akce|porad|poute)$/);
   if (r && m === "GET") {
     const d = await obsah().get(r[1], { type: "json" });
     return d ? json(d) : json({ error: "Zatím nic uloženo." }, 404);
@@ -128,13 +138,13 @@ export default async (req) => {
   if (!verify(cookieOf(req))) return json({ error: "Nejste přihlášená." }, 401);
   if (path === "/api/admin/check") return json({ ok: true });
 
-  r = path.match(/^\/api\/admin\/data\/(akce|porad)$/);
+  r = path.match(/^\/api\/admin\/data\/(akce|porad|poute)$/);
   if (r && m === "PUT") {
     const raw = await req.text();
     if (raw.length > MAX_JSON) return json({ error: "Obsah je moc velký." }, 413);
     let d;
     try { d = JSON.parse(raw); } catch { return json({ error: "Data se nepodařilo přečíst." }, 400); }
-    const cisto = r[1] === "akce" ? cistiAkce(d) : cistiPorad(d);
+    const cisto = CISTI[r[1]](d);
     const store = obsah();
     const pred = await store.get(r[1], { type: "json" });
     if (pred) await historie().setJSON(`${r[1]}/${new Date().toISOString()}`, pred); // pojistka: předchozí verze

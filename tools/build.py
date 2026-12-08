@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 import json as _json
 _porad = _json.loads((ROOT / "content/porad.json").read_text(encoding="utf-8"))
 PORAD_NAZEV = _porad.get("nazev", "Pořad bohoslužeb")
+# Poutě: stejný princip (/admin → Poutě), výchozí data content/poute.json
+POUTE_NAZEV = _json.loads((ROOT / "content/poute.json").read_text(encoding="utf-8")).get("nazev", "Poutě")
 
 FB = "https://www.facebook.com/profile.php?id=61595670185263"
 IG = "https://www.instagram.com/farnostkraslice"
@@ -45,7 +47,7 @@ SOC = f'<div class="soc"><a href="{FB}" target="_blank" rel="noopener" aria-labe
 # Menu ve stejném pořadí jako na původním webu
 NAV = [("historie", "historie.html", "Historie"), ("kontakty", "kontakty.html", "Kontakty"),
        ("tabor", "detsky-tabor.html", "Dětský tábor"), ("aktuality", "aktuality.html", "Aktuality"),
-       ("porad", "porad-mesice.html", "Pořad měsíce")]
+       ("porad", "porad-mesice.html", "Pořad měsíce"), ("poute", "poute.html", "Poutě")]
 
 def header():
     items = "".join(f'<li><a href="{h}" data-page="{k}">{t}</a></li>' for k, h, t in NAV)
@@ -660,6 +662,29 @@ porad_body = f'''<section class="page-hero photo-hero" data-line="hero"><div cla
 </section>'''
 
 # =====================================================================
+# POUTĚ
+# =====================================================================
+poute_body = f'''<section class="page-hero photo-hero" data-line="hero"><div class="wrap page-hero-grid">
+  <div>
+    <span class="eyebrow">Poutě</span>
+    <h1>Vydejte se s námi na pouť</h1>
+    <p class="lead">Poutě patří k nejkrásnějším tradicím naší farnosti. Najdete zde termíny poutních slavností v kostelech na Kraslicku i společných poutí na poutní místa.</p>
+    <p>Přijďte s námi putovat, modlit se a slavit. Každý je vítán.</p>
+  </div>
+  <div class="page-hero-img"><img src="assets/img/poute.jpg" alt="Poutníci na cestě ke kostelu na kopci"></div>
+</div></section>
+
+<section class="bg-mist" data-line="end"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow">Termíny poutí</span><h2 data-poute-nazev>{POUTE_NAZEV}</h2></div></div>
+  <p class="porad-note" data-poute-note hidden></p>
+  <div class="porad-filter" data-poute-filter role="group" aria-label="Vybrat místo"></div>
+  <div class="akce-list full" data-poute-list><p class="empty">Načítám poutě…</p></div>
+  <p class="center muted" style="margin:22px auto 0">Pravidelné bohoslužby najdete v <a href="porad-mesice.html">Pořadu měsíce</a>, další akce v <a href="aktuality.html">Aktualitách</a>.</p>
+</div>
+  <div class="church-spot" aria-hidden="true"></div>
+</section>'''
+
+# =====================================================================
 # PRÁVNÍ STRÁNKY
 # =====================================================================
 SPRAVCE = 'Římskokatolická farnost Kraslice, Kpt. Jaroše 321/2, 358 01 Kraslice, IČ 45374872'
@@ -732,6 +757,7 @@ page("kontakty.html", "kontakty", "Kontakty – Římskokatolická farnost Krasl
 page("detsky-tabor.html", "tabor", "Dětský tábor – Římskokatolická farnost Kraslice", "Dětský tábor Sluníčko v Rotavě 17.–24. 7. 2027, kapacita 50 míst: cena, platba, přihlášky a dokumenty ke stažení.", tabor_body)
 page("aktuality.html", "aktuality", "Aktuality – Římskokatolická farnost Kraslice", "Nadcházející akce a události farnosti Kraslice.", aktuality_body)
 page("porad-mesice.html", "porad", "Pořad měsíce – Římskokatolická farnost Kraslice", "Aktuální pořad bohoslužeb a farní ohlášky.", porad_body)
+page("poute.html", "poute", "Poutě – Římskokatolická farnost Kraslice", "Poutě a poutní slavnosti farnosti Kraslice: termíny, místa a program.", poute_body)
 page("ochrana-osobnich-udaju.html", "", "Ochrana osobních údajů – Římskokatolická farnost Kraslice", "Jak farnost Kraslice zpracovává osobní údaje, zejména z přihlášky na dětský tábor.", osobni_body)
 page("cookies.html", "", "Zásady cookies – Římskokatolická farnost Kraslice", "Web farnosti Kraslice nepoužívá sledovací cookies.", cookies_body)
 page("404.html", "", "Stránka nenalezena – farnost Kraslice", D, notfound_body, line=False)
