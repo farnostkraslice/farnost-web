@@ -1,0 +1,19 @@
+{
+  "name": "Římskokatolická farnost Kraslice",
+  "short_name": "Farnost Kraslice",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#E3EFFA",
+  "background_color": "#FFFFFF",
+  "display": "browser"
+}

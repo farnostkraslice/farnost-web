@@ -73,9 +73,20 @@ def footer():
   <div class="foot-bottom"><span>© 2026 Římskokatolická farnost Kraslice. Všechna práva vyhrazena.</span><span class="foot-legal"><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a><a href="cookies.html">Zásady cookies</a></span></div>
 </div></footer>'''
 
+SITE = "https://farnostkraslice.cz"
+# údaje pro Google: název webu a logo farnosti (jen na úvodní stránce)
+LDJSON = "\n" + '<script type="application/ld+json">' + _json.dumps([
+    {"@context": "https://schema.org", "@type": "WebSite", "name": "Římskokatolická farnost Kraslice", "alternateName": "Farnost Kraslice", "url": SITE + "/"},
+    {"@context": "https://schema.org", "@type": "Organization", "name": "Římskokatolická farnost Kraslice", "url": SITE + "/",
+     "logo": SITE + "/assets/icon-512.png", "address": {"@type": "PostalAddress", "streetAddress": "Kpt. Jaroše 321/2", "postalCode": "358 01", "addressLocality": "Kraslice", "addressCountry": "CZ"}},
+], ensure_ascii=False) + "</script>"
+SITEMAP = []
+
 def page(slug, key, title, desc, body, line=True):
     line_svg = ('<div id="shapes" aria-hidden="true"></div>' if line else '')
     qr = '<script src="assets/js/qrcode.min.js"></script>' if 'id="qr' in body else ''
+    if slug != "404.html" and key != "" or slug in ("ochrana-osobnich-udaju.html", "cookies.html"):
+        SITEMAP.append("" if slug == "index.html" else slug)
     html = f'''<!doctype html>
 <html lang="cs">
 <head>
@@ -86,9 +97,18 @@ def page(slug, key, title, desc, body, line=True):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta name="theme-color" content="#E3EFFA">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="{SITE}/{"" if slug == "index.html" else slug}">
+<meta property="og:url" content="{SITE}/{"" if slug == "index.html" else slug}">
+<meta property="og:site_name" content="Římskokatolická farnost Kraslice">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="{SITE}/assets/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">{LDJSON if slug == "index.html" else ""}
 <link rel="preload" href="assets/fonts/Adorage.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -764,6 +784,14 @@ page("404.html", "", "Stránka nenalezena – farnost Kraslice", D, notfound_bod
 # 404: návštěvníka ze staré/neznámé adresy hned pošle na úvod (pojistka k pravidlu /* v _redirects)
 _p = ROOT / "404.html"
 _p.write_text(_p.read_text(encoding="utf-8").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="refresh" content="0; url=/">\n<meta name="robots" content="noindex">', 1), encoding="utf-8")
+
+# mapa webu pro vyhledávače + robots.txt + manifest
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in SITEMAP) + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(ROOT / "site.webmanifest").write_text(_json.dumps({"name": "Římskokatolická farnost Kraslice", "short_name": "Farnost Kraslice",
+    "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+    "theme_color": "#E3EFFA", "background_color": "#FFFFFF", "display": "browser"}, ensure_ascii=False, indent=2), encoding="utf-8")
 
 # favicon
 (ROOT / "assets/favicon.svg").write_text(
