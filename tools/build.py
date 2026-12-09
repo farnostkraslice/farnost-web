@@ -360,6 +360,18 @@ KRONIKA = {
         "podpis": "M. Bechyně",
         "prameny": ["Vlastní archiv"],
     },
+    "rotava": {
+        "nazev": "Kostel sv. Petra a Pavla v Rotavě",
+        "nadpis": "Rotava – kostel sv. Petra a sv. Pavla",
+        "odstavce": [
+            "Počátkem 20. století se začal formovat spolek pro stavbu rotavského kostela. Rotava patřila do farního obvodu jindřichovické fary a do Jindřichovic museli Rotavští docházet do kostela sv. Martina. Koncem 19. a začátkem 20. století se obec Rotava začala dynamicky rozvíjet, samozřejmě díky železárnám, které zvětšovaly své provozy.",
+            "To, že Rotavští mohli začít realizovat stavbu, bylo dáno povolením pražského arcibiskupství 10. listopadu 1913. Základní kámen rotavského, zatím filiálního kostela byl položen roku 1914. Začátek první světové války stavbu zpomalil a kostel byl dokončen až v roce 1925, také díky velkému daru arcibiskupa Františka Kordače, který biřmoval v Jindřichovicích a byl mu ukázán nedokončený kostel v Rotavě. Kostel byl vysvěcen 20. září 1925.",
+            "Jak je uvedeno výše, kostel byl filiální, a to k jindřichovickému kostelu sv. Martina. Je postaven v moderním novorománském slohu. Architektem byl Anton Möller z Varnsdorfu. Zařízení kostela je neorománské, již z roku 1926, z dílny Konráda Martinera ze Sv. Ulrichu. Oltář Panny Marie Lurdské byl dovezen později a je novogotický.",
+            "Pro zajímavost: od farnosti Jindřichovice se Rotava osamostatnila zřízením expozitury Rotava 8. března 1937.",
+        ],
+        "podpis": "M. Bechyně",
+        "prameny": ["Vlastní archiv"],
+    },
 }
 
 def svitek(cid):
@@ -432,10 +444,6 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
     <p class="lead">Klikněte na svitek a rozbalí se.</p>
   </div>
   {svitky}
-</div></section>
-
-<section class="bg-mist" data-line="right"><div class="wrap">
-  {rows}
 </div></section>
 
 <section data-line="end"><div class="wrap center">
