@@ -644,3 +644,7 @@ header.scrolled .brand-mark svg{width:62px}
 @media (prefers-reduced-motion:reduce){.svitek .perg{transition:none!important}}
 /* Poutě: na fotce ať je vidět i kostel vpravo */
 img[src$="poute.jpg"]{object-position:72% center}
+/* adresa místa (odkaz do map) */
+.akce .where .adr,.pm-place .adr{color:inherit;text-decoration:none;border-bottom:1px solid rgba(24,35,71,.25)}
+.akce .where .adr:hover,.pm-place .adr:hover{border-color:var(--navy);color:var(--navy)}
+.pm-place .adr{display:block;width:fit-content;font-size:13px;color:var(--muted);margin-top:1px}

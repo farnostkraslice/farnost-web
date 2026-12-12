@@ -1,0 +1,68 @@
+{
+  "mista": [
+    {
+      "nazev": "Kraslice, kostel Božího Těla",
+      "adresa": "Hradební 1821, 358 01 Kraslice"
+    },
+    {
+      "nazev": "Kraslice, fara",
+      "adresa": "Kpt. Jaroše 321/2, 358 01 Kraslice"
+    },
+    {
+      "nazev": "Kraslice, Dům kultury",
+      "adresa": "náměstí T. G. Masaryka 1782, 358 01 Kraslice"
+    },
+    {
+      "nazev": "Rotava, kostel sv. Petra a Pavla",
+      "adresa": "Rotava"
+    },
+    {
+      "nazev": "Jindřichovice, kostel sv. Martina",
+      "adresa": "Jindřichovice"
+    },
+    {
+      "nazev": "Jindřichovice, kaple u Bechyňů (bývalá fara)",
+      "adresa": "Jindřichovice"
+    },
+    {
+      "nazev": "Oloví, kostel sv. Michaela archanděla",
+      "adresa": "Oloví"
+    },
+    {
+      "nazev": "Oloví, kaple sv. Josefa",
+      "adresa": "Oloví"
+    },
+    {
+      "nazev": "Oloví, kaple Grotte",
+      "adresa": "Oloví"
+    },
+    {
+      "nazev": "Bublava, kostel Nanebevzetí Panny Marie",
+      "adresa": "Bublava"
+    },
+    {
+      "nazev": "Stříbrná, kostel Nejsvětějšího Srdce Ježíšova",
+      "adresa": "Stříbrná"
+    },
+    {
+      "nazev": "Sněžná, kostel sv. Jakuba",
+      "adresa": "Sněžná"
+    },
+    {
+      "nazev": "Kostelní, kostel sv. Jiljí",
+      "adresa": "Kostelní"
+    },
+    {
+      "nazev": "Krásná Lípa, kostel sv. Josefa",
+      "adresa": "Krásná Lípa"
+    },
+    {
+      "nazev": "Přebuz, kostel sv. Bartoloměje",
+      "adresa": "Přebuz"
+    },
+    {
+      "nazev": "Šindelová, kostel sv. Jiljí",
+      "adresa": "Šindelová"
+    }
+  ]
+}

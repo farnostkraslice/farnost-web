@@ -58,7 +58,11 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
 .plakat .none{width:84px;aspect-ratio:3/4;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:6px}
 /* pořad */
 .day-head{display:grid;grid-template-columns:170px 1fr auto;gap:12px;align-items:end}
-.mass{display:grid;grid-template-columns:100px 1fr 1fr auto;gap:10px;align-items:end;margin-top:10px}
+.mass{display:grid;grid-template-columns:90px 1.3fr 1.3fr 1fr auto;gap:10px;align-items:end;margin-top:10px}
+.mapa{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--navy);text-transform:none;letter-spacing:0}
+.mapa.off{visibility:hidden}
+.pl{display:grid;grid-template-columns:1.2fr 1.6fr auto;gap:10px;align-items:end;margin-top:10px}
+.hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
 .mass .btn{margin-bottom:2px}
 .x{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:6px 8px;border-radius:8px}
 .x:hover{background:#f3f3f3;color:var(--red)}
@@ -71,7 +75,8 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   .grid{grid-template-columns:1fr 1fr}.c2,.c3{grid-column:span 1}.c4,.c6{grid-column:span 2}
   .day-head{grid-template-columns:1fr}
   .mass{grid-template-columns:80px 1fr auto;}
-  .mass label:nth-of-type(3){grid-column:1 / 3}
+  .mass label:nth-of-type(3),.mass label:nth-of-type(4){grid-column:1 / 3}
+  .pl{grid-template-columns:1fr auto}.pl label:nth-of-type(2){grid-column:1 / 2}
   .tabs{margin-left:0;width:100%;gap:4px 2px;justify-content:flex-start;flex-wrap:wrap}
   .tab{padding:7px 10px;font-size:13px}
 }
@@ -97,6 +102,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
       <button class="tab" role="tab" data-tab="akce" aria-selected="true">Aktuality</button>
       <button class="tab" role="tab" data-tab="porad" aria-selected="false">Pořad měsíce</button>
       <button class="tab" role="tab" data-tab="poute" aria-selected="false">Poutě</button>
+      <button class="tab" role="tab" data-tab="mista" aria-selected="false">Místa</button>
       <a class="tab" href="/" target="_blank" rel="noopener">Web ↗</a>
       <button class="tab" id="logout">Odhlásit</button>
     </div>
@@ -130,7 +136,14 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
       <div id="pouteList"></div>
       <div class="row-actions"><button class="btn danger small" id="delPastPoute" type="button">Smazat proběhlé poutě</button></div>
     </section>
+
+    <section id="tab-mista" class="hidden">
+      <div class="intro"><div><h2>Místa</h2><p>Kostely a další místa, která se nabízejí při psaní místa u aktualit, ohlášek i poutí. Po výběru místa se adresa vyplní sama.</p></div>
+        <button class="btn" id="addMisto" type="button">+ Přidat místo</button></div>
+      <div class="card" id="mistaList"></div>
+    </section>
   </main>
+  <datalist id="mistaDL"></datalist>
 
   <div class="save"><div class="in"><p class="msg" id="saveMsg">Změny se na webu objeví až po uložení.</p><button class="btn" id="saveBtn" type="button">Uložit na web</button></div></div>
 </div>
@@ -141,7 +154,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = new Date().toISOString().slice(0, 10);
   const D = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
-  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, tab = 'akce', dirty = false;
+  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, mista = [], tab = 'akce', dirty = false;
 
   const api = async (path, opts = {}) => {
     const r = await fetch(path, { credentials: 'same-origin', ...opts });
@@ -162,11 +175,12 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   function showLogin(t = '') { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#loginMsg').textContent = t; $('#heslo').focus(); }
   async function start() {
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-    const [a, p, po] = await Promise.all([load('akce'), load('porad'), load('poute')]);
+    const [a, p, po, mi] = await Promise.all([load('akce'), load('porad'), load('poute'), load('mista')]);
+    mista = (mi.mista || []).map((x) => ({ ...x }));
     akce = (a.akce || []).map((x) => ({ ...x }));
     porad = { nazev: p.nazev || '', poznamka: p.poznamka || '', dny: (p.dny || []).map((d) => ({ ...d, bohosluzby: (d.bohosluzby || []).map((b) => ({ ...b })) })) };
     poute = { nazev: po.nazev || '', poznamka: po.poznamka || '', poute: (po.poute || []).map((x) => ({ ...x })) };
-    renderAkce(); renderPorad(); renderPoute(); dirty = false; setMsg('Změny se na webu objeví až po uložení.');
+    renderMista(); renderAkce(); renderPorad(); renderPoute(); dirty = false; setMsg('Změny se na webu objeví až po uložení.');
   }
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault(); $('#loginMsg').textContent = '';
@@ -180,8 +194,42 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   document.querySelectorAll('.tab[data-tab]').forEach((b) => b.addEventListener('click', () => {
     tab = b.dataset.tab;
     document.querySelectorAll('.tab[data-tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
-    $('#tab-akce').classList.toggle('hidden', tab !== 'akce'); $('#tab-porad').classList.toggle('hidden', tab !== 'porad'); $('#tab-poute').classList.toggle('hidden', tab !== 'poute');
+    $('#tab-akce').classList.toggle('hidden', tab !== 'akce'); $('#tab-porad').classList.toggle('hidden', tab !== 'porad'); $('#tab-poute').classList.toggle('hidden', tab !== 'poute'); $('#tab-mista').classList.toggle('hidden', tab !== 'mista');
   }));
+
+  /* ---------- místa (nabídka při psaní místa + adresa) ---------- */
+  const mapaUrl = (o) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([o.misto, o.adresa].filter(Boolean).join(', '));
+  const mapa = (o) => `<a class="mapa${o.misto || o.adresa ? '' : ' off'}" data-mapa href="${esc(mapaUrl(o))}" target="_blank" rel="noopener">Ukázat na mapě ↗</a>`;
+  const najdi = (n) => mista.find((m) => m.nazev.trim().toLocaleLowerCase('cs') === String(n || '').trim().toLocaleLowerCase('cs'));
+  // po výběru uloženého místa doplní adresu (a ručně přepsanou adresu u jiného místa nepřepíše)
+  function prevezmi(o, el, box, key, attr) {
+    if (el.dataset[attr] !== 'misto' && el.dataset[attr] !== 'adresa') return;
+    if (el.dataset[attr] === 'misto') {
+      const m = najdi(o.misto);
+      if (m) { o.misto = m.nazev; if (el.value !== m.nazev) el.value = m.nazev; o[key] = m.adresa || ''; const a = box.querySelector(`[data-${attr}="${key}"]`); if (a) a.value = o[key]; }
+    }
+    const l = box.querySelector('[data-mapa]'); if (l) { l.href = mapaUrl(o); l.classList.toggle('off', !(o.misto || o.adresa)); }
+  }
+  function nabidka() { $('#mistaDL').innerHTML = mista.map((m) => `<option value="${esc(m.nazev)}">${esc(m.adresa || '')}</option>`).join(''); }
+  function renderMista() {
+    nabidka();
+    const L = $('#mistaList');
+    if (!mista.length) { L.innerHTML = '<p class="empty">Zatím žádná místa. Přidejte první tlačítkem „+ Přidat místo“.</p>'; return; }
+    L.innerHTML = mista.map((m, i) => `<div class="pl" data-m="${i}">
+      <label class="f">Název místa<input data-mk="nazev" value="${esc(m.nazev)}" placeholder="Obec, kostel …"></label>
+      <label class="f">Adresa<input data-mk="adresa" value="${esc(m.adresa)}" placeholder="ulice a č. p., PSČ obec"></label>
+      <button class="x" type="button" title="Smazat místo" data-delm>✕</button>
+    </div>`).join('');
+  }
+  $('#mistaList').addEventListener('input', (e) => { const c = e.target.closest('[data-m]'); if (!c || !e.target.dataset.mk) return; mista[+c.dataset.m][e.target.dataset.mk] = e.target.value; nabidka(); touch(); });
+  $('#mistaList').addEventListener('click', (e) => { const c = e.target.closest('[data-m]'); if (!c || !e.target.matches('[data-delm]')) return; const i = +c.dataset.m; if (confirm(`Smazat místo „${mista[i].nazev || 'bez názvu'}“ z nabídky? (U akcí a ohlášek zůstane.)`)) { mista.splice(i, 1); touch(); renderMista(); } });
+  $('#addMisto').addEventListener('click', () => { mista.unshift({ nazev: '', adresa: '' }); touch(); renderMista(); $('#mistaList input').focus(); });
+  // nové místo s adresou (napsané ručně u akce, ohlášky nebo pouti) se při uložení samo přidá do nabídky
+  function doplnMista() {
+    const vse = [...akce, ...poute.poute, ...porad.dny.flatMap((d) => d.bohosluzby)];
+    vse.forEach((o) => { if (o.misto?.trim() && o.adresa?.trim() && !najdi(o.misto)) mista.push({ nazev: o.misto.trim(), adresa: o.adresa.trim() }); });
+    mista = mista.filter((m) => m.nazev?.trim());
+  }
 
   /* ---------- aktuality ---------- */
   function renderAkce() {
@@ -195,7 +243,8 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           <label class="f c4">Název akce *<input data-k="nazev" value="${esc(a.nazev)}"></label>
           <label class="f c2">Datum *<input type="date" data-k="datum" value="${esc(a.datum)}"></label>
           <label class="f c2">Čas<input data-k="cas" value="${esc(a.cas)}" placeholder="18:00–21:00"></label>
-          <label class="f c4">Místo<input data-k="misto" value="${esc(a.misto)}" placeholder="Kostel Božího Těla, Kraslice"></label>
+          <label class="f c4">Místo <span class="hint">– začněte psát, nabídne se</span><input data-k="misto" list="mistaDL" autocomplete="off" value="${esc(a.misto)}" placeholder="Kraslice, kostel Božího Těla"></label>
+          <label class="f c6">Adresa <span class="hint">– doplní se sama po výběru místa</span><input data-k="adresa" value="${esc(a.adresa)}" placeholder="Hradební 1821, 358 01 Kraslice">${mapa(a)}</label>
           <label class="f c6">Krátký popis (jedna věta pod názvem)<input data-k="perex" value="${esc(a.perex)}"></label>
           <label class="f c6">Podrobnosti (po kliknutí na „Více informací“; odstavce oddělte prázdným řádkem)<textarea data-k="popis">${esc(a.popis)}</textarea></label>
           <div class="c6 plakat">
@@ -208,7 +257,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
         <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat akci</button></div>
       </div>`; }).join('');
   }
-  $('#akceList').addEventListener('input', (e) => { const c = e.target.closest('[data-i]'); if (!c || !e.target.dataset.k) return; akce[+c.dataset.i][e.target.dataset.k] = e.target.value; touch(); });
+  $('#akceList').addEventListener('input', (e) => { const c = e.target.closest('[data-i]'); if (!c || !e.target.dataset.k) return; const o = akce[+c.dataset.i]; o[e.target.dataset.k] = e.target.value; prevezmi(o, e.target, c, 'adresa', 'k'); touch(); });
   $('#akceList').addEventListener('change', async (e) => {
     const c = e.target.closest('[data-i]'); if (!c) return;
     if (e.target.dataset.k === 'datum') { renderAkce(); return; }
@@ -261,7 +310,8 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
         </div>
         ${d.bohosluzby.map((b, j) => `<div class="mass" data-b="${j}">
           <label class="f">Čas<input data-bk="cas" value="${esc(b.cas)}" placeholder="09:30"></label>
-          <label class="f">Místo<input data-bk="misto" value="${esc(b.misto)}" placeholder="Kraslice, kostel"></label>
+          <label class="f">Místo<input data-bk="misto" list="mistaDL" autocomplete="off" value="${esc(b.misto)}" placeholder="Kraslice, kostel Božího Těla"></label>
+          <label class="f">Adresa<input data-bk="adresa" value="${esc(b.adresa)}" placeholder="doplní se sama"></label>
           <label class="f">Událost<input data-bk="udalost" value="${esc(b.udalost)}" placeholder="mše svatá"></label>
           <button class="x" type="button" title="Smazat bohoslužbu" data-delb>✕</button>
         </div>`).join('')}
@@ -273,13 +323,13 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   $('#dnyList').addEventListener('input', (e) => {
     const c = e.target.closest('[data-d]'); if (!c) return; const d = porad.dny[+c.dataset.d];
     if (e.target.dataset.k) d[e.target.dataset.k] = e.target.value;
-    if (e.target.dataset.bk) d.bohosluzby[+e.target.closest('[data-b]').dataset.b][e.target.dataset.bk] = e.target.value;
+    if (e.target.dataset.bk) { const row = e.target.closest('[data-b]'), o = d.bohosluzby[+row.dataset.b]; o[e.target.dataset.bk] = e.target.value; prevezmi(o, e.target, row, 'adresa', 'bk'); }
     touch();
   });
   $('#dnyList').addEventListener('change', (e) => { if (e.target.dataset.k === 'datum') renderPorad(); });
   $('#dnyList').addEventListener('click', (e) => {
     const c = e.target.closest('[data-d]'); if (!c) return; const i = +c.dataset.d, d = porad.dny[i];
-    if (e.target.matches('[data-addb]')) { d.bohosluzby.push({ cas: '', misto: '', udalost: 'mše svatá' }); touch(); renderPorad(); }
+    if (e.target.matches('[data-addb]')) { d.bohosluzby.push({ cas: '', misto: '', adresa: '', udalost: 'mše svatá' }); touch(); renderPorad(); }
     if (e.target.matches('[data-delb]')) { d.bohosluzby.splice(+e.target.closest('[data-b]').dataset.b, 1); touch(); renderPorad(); }
     if (e.target.matches('[data-deld]') && confirm(`Smazat celý den ${d.datum ? D(d.datum) : ''}?`)) { porad.dny.splice(i, 1); touch(); renderPorad(); }
   });
@@ -299,7 +349,8 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           <label class="f c4">Název pouti *<input data-k="nazev" value="${esc(a.nazev)}" placeholder="např. Pouť ke sv. Martinovi"></label>
           <label class="f c2">Datum *<input type="date" data-k="datum" value="${esc(a.datum)}"></label>
           <label class="f c2">Čas<input data-k="cas" value="${esc(a.cas)}" placeholder="10:00"></label>
-          <label class="f c4">Místo<input data-k="misto" value="${esc(a.misto)}" placeholder="Jindřichovice, kostel sv. Martina"></label>
+          <label class="f c4">Místo <span class="hint">– začněte psát, nabídne se</span><input data-k="misto" list="mistaDL" autocomplete="off" value="${esc(a.misto)}" placeholder="Jindřichovice, kostel sv. Martina"></label>
+          <label class="f c6">Adresa <span class="hint">– doplní se sama po výběru místa</span><input data-k="adresa" value="${esc(a.adresa)}" placeholder="Jindřichovice">${mapa(a)}</label>
           <label class="f c6">Popis a program (nepovinné; odstavce oddělte prázdným řádkem)<textarea data-k="popis">${esc(a.popis)}</textarea></label>
           <div class="c6 plakat">
             ${a.plakat ? `<a href="${esc(a.plakat)}" target="_blank" rel="noopener"><img src="${esc(a.plakat)}" alt="Plakát"></a>` : '<div class="none">bez plakátu</div>'}
@@ -313,7 +364,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   }
   $('#poNazev').addEventListener('input', (e) => { poute.nazev = e.target.value; touch(); });
   $('#poPozn').addEventListener('input', (e) => { poute.poznamka = e.target.value; touch(); });
-  $('#pouteList').addEventListener('input', (e) => { const c = e.target.closest('[data-p]'); if (!c || !e.target.dataset.k) return; poute.poute[+c.dataset.p][e.target.dataset.k] = e.target.value; touch(); });
+  $('#pouteList').addEventListener('input', (e) => { const c = e.target.closest('[data-p]'); if (!c || !e.target.dataset.k) return; const o = poute.poute[+c.dataset.p]; o[e.target.dataset.k] = e.target.value; prevezmi(o, e.target, c, 'adresa', 'k'); touch(); });
   $('#pouteList').addEventListener('change', async (e) => {
     const c = e.target.closest('[data-p]'); if (!c) return;
     if (e.target.dataset.k === 'datum') { renderPoute(); return; }
@@ -344,7 +395,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     const b = $('#saveBtn'); b.disabled = true; setMsg('Ukládám…');
     try {
       const put = (k, data) => api('/api/admin/data/' + k, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      await put('akce', { akce }); await put('porad', porad); await put('poute', poute);
+      doplnMista(); await put('akce', { akce }); await put('porad', porad); await put('poute', poute); await put('mista', { mista }); renderMista();
       dirty = false; setMsg('Uloženo ✓ Změny jsou na webu.', 'ok');
     } catch (err) { if (err.message !== '401') setMsg(err.message, 'err'); }
     b.disabled = false;

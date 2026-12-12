@@ -172,6 +172,10 @@
 
   // ---------- akce (content/akce.json) – proběhlé se skryjí samy ----------
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // místo + adresa (adresa je odkaz do Google map; když je adresa jen název obce, neopakuje se)
+  const mapaUrl=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([a.misto,a.adresa].filter(Boolean).join(', '));
+  const adresaNavic=a=>a.adresa&&String(a.adresa).trim().toLocaleLowerCase('cs')!==String(a.misto||'').split(',')[0].trim().toLocaleLowerCase('cs')?a.adresa:'';
+  const kde=a=>(a.misto||a.adresa)?`<p class="where">${esc(a.misto||'')}${adresaNavic(a)?`${a.misto?' · ':''}<a class="adr" href="${esc(mapaUrl(a))}" target="_blank" rel="noopener">${esc(a.adresa)}</a>`:` <a class="adr" href="${esc(mapaUrl(a))}" target="_blank" rel="noopener" aria-label="Ukázat na mapě">mapa ↗</a>`}</p>`:'';
   const lists=document.querySelectorAll('[data-akce]');
   if(lists.length){
     loadData('akce').then(data=>{
@@ -188,7 +192,7 @@
           <div class="akce-date"><strong>${d.getDate()}</strong><span>${esc(mon)}</span></div>
           <p class="when">${esc(wd)}${a.cas?' · '+esc(a.cas):''}</p>
           <h3>${esc(a.nazev)}</h3>
-          ${a.misto?`<p class="where">${esc(a.misto)}</p>`:''}
+          ${kde(a)}
           ${a.perex?`<div class="desc"><p>${esc(a.perex)}</p></div>`:''}
           ${popis?`<details><summary>Více informací</summary><div class="desc">${popis}</div></details>`:''}
         </article>`};
@@ -221,7 +225,7 @@
           <div class="pday-date"><strong>${dt.getDate()}</strong><span>${esc(dt.toLocaleDateString('cs-CZ',{month:'short'}).replace('.',''))}</span></div>
           <div class="pday-body">
             <p class="pday-head"><b>${esc(wd)}</b>${isToday?'<span class="badge">dnes</span>':''}${d.svatek?`<span class="svatek">${esc(d.svatek)}</span>`:''}</p>
-            <ul class="pmass">${bs.map(b=>`<li><time>${esc(b.cas)}</time><span class="pm-place">${esc(b.misto)}</span><span class="pm-type">${esc(b.udalost||'mše svatá')}</span></li>`).join('')}</ul>
+            <ul class="pmass">${bs.map(b=>`<li><time>${esc(b.cas)}</time><span class="pm-place">${esc(b.misto)}${adresaNavic(b)?`<a class="adr" href="${esc(mapaUrl(b))}" target="_blank" rel="noopener">${esc(b.adresa)}</a>`:''}</span><span class="pm-type">${esc(b.udalost||'mše svatá')}</span></li>`).join('')}</ul>
           </div></article>`;
       });
       pList.innerHTML=html||`<p class="empty">${vyber?'V tomto místě teď není v pořadu žádná bohoslužba.':'Nový pořad bohoslužeb připravujeme. Sledujte nás prosím brzy znovu.'}</p>`;
@@ -258,7 +262,7 @@
         <div class="akce-date"><strong>${d.getDate()}</strong><span>${esc(mon)}</span></div>
         <p class="when">${esc(wd)}${a.cas?' · '+esc(a.cas):''}</p>
         <h3>${esc(a.nazev)}</h3>
-        ${a.misto?`<p class="where">${esc(a.misto)}</p>`:''}
+        ${kde(a)}
         ${popis?`<div class="desc">${popis}</div>`:''}
       </article>`};
     const draw=()=>{

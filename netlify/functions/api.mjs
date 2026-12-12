@@ -10,7 +10,7 @@ import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto
 
 export const config = { path: "/api/*" };
 
-const KLICE = ["akce", "porad", "poute"];
+const KLICE = ["akce", "porad", "poute", "mista"];
 const MAX_JSON = 300 * 1024;
 const MAX_IMG = 6 * 1024 * 1024;
 const IMG_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -72,17 +72,17 @@ const obrazek = (v) => { const s = t(v, 300); return /^\/(uploads|api\/soubor)\/
 
 function cistiAkce(d) {
   const akce = (Array.isArray(d?.akce) ? d.akce : []).slice(0, 200).map((a) => ({
-    nazev: t(a.nazev, 200), datum: datum(a.datum), cas: t(a.cas, 60), misto: t(a.misto, 200),
+    nazev: t(a.nazev, 200), datum: datum(a.datum), cas: t(a.cas, 60), misto: t(a.misto, 200), adresa: t(a.adresa, 200),
     perex: t(a.perex, 500), popis: t(a.popis, 8000), plakat: obrazek(a.plakat),
   })).filter((a) => a.nazev && a.datum);
-  akce.forEach((a) => { if (!a.plakat) delete a.plakat; });
+  akce.forEach((a) => { if (!a.plakat) delete a.plakat; if (!a.adresa) delete a.adresa; });
   return { akce };
 }
 function cistiPorad(d) {
   const dny = (Array.isArray(d?.dny) ? d.dny : []).slice(0, 400).map((x) => ({
     datum: datum(x.datum), svatek: t(x.svatek, 200),
     bohosluzby: (Array.isArray(x.bohosluzby) ? x.bohosluzby : []).slice(0, 30)
-      .map((b) => ({ cas: t(b.cas, 20), misto: t(b.misto, 120), udalost: t(b.udalost, 200) || "mše svatá" }))
+      .map((b) => { const o = { cas: t(b.cas, 20), misto: t(b.misto, 120), udalost: t(b.udalost, 200) || "mše svatá", adresa: t(b.adresa, 200) }; if (!o.adresa) delete o.adresa; return o; })
       .filter((b) => b.cas || b.misto),
   })).filter((x) => x.datum && x.bohosluzby.length);
   return { nazev: t(d?.nazev, 200) || "Pořad bohoslužeb", poznamka: t(d?.poznamka, 2000), dny };
@@ -90,13 +90,18 @@ function cistiPorad(d) {
 
 function cistiPoute(d) {
   const poute = (Array.isArray(d?.poute) ? d.poute : []).slice(0, 200).map((a) => ({
-    nazev: t(a.nazev, 200), datum: datum(a.datum), cas: t(a.cas, 60), misto: t(a.misto, 200),
+    nazev: t(a.nazev, 200), datum: datum(a.datum), cas: t(a.cas, 60), misto: t(a.misto, 200), adresa: t(a.adresa, 200),
     popis: t(a.popis, 8000), plakat: obrazek(a.plakat),
   })).filter((a) => a.nazev && a.datum);
-  poute.forEach((a) => { if (!a.plakat) delete a.plakat; });
+  poute.forEach((a) => { if (!a.plakat) delete a.plakat; if (!a.adresa) delete a.adresa; });
   return { nazev: t(d?.nazev, 200) || "Poutě", poznamka: t(d?.poznamka, 2000), poute };
 }
-const CISTI = { akce: cistiAkce, porad: cistiPorad, poute: cistiPoute };
+function cistiMista(d) {
+  const mista = (Array.isArray(d?.mista) ? d.mista : []).slice(0, 300)
+    .map((m) => ({ nazev: t(m.nazev, 120), adresa: t(m.adresa, 200) })).filter((m) => m.nazev);
+  return { mista };
+}
+const CISTI = { akce: cistiAkce, porad: cistiPorad, poute: cistiPoute, mista: cistiMista };
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -104,7 +109,7 @@ export default async (req) => {
   const m = req.method;
 
   // veřejná data
-  let r = path.match(/^\/api\/data\/(akce|porad|poute)$/);
+  let r = path.match(/^\/api\/data\/(akce|porad|poute|mista)$/);
   if (r && m === "GET") {
     const d = await obsah().get(r[1], { type: "json" });
     return d ? json(d) : json({ error: "Zatím nic uloženo." }, 404);
@@ -138,7 +143,7 @@ export default async (req) => {
   if (!verify(cookieOf(req))) return json({ error: "Nejste přihlášená." }, 401);
   if (path === "/api/admin/check") return json({ ok: true });
 
-  r = path.match(/^\/api\/admin\/data\/(akce|porad|poute)$/);
+  r = path.match(/^\/api\/admin\/data\/(akce|porad|poute|mista)$/);
   if (r && m === "PUT") {
     const raw = await req.text();
     if (raw.length > MAX_JSON) return json({ error: "Obsah je moc velký." }, 413);
