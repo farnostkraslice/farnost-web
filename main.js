@@ -204,6 +204,21 @@
         list.innerHTML=items.length?items.map(card).join(''):'<p class="empty">Momentálně nemáme vypsané žádné akce. Sledujte nás na Facebooku a Instagramu.</p>';
         list.querySelectorAll('details').forEach(x=>x.addEventListener('toggle',relayout));
       });
+      // online přihláška k akci (např. turnaj): formulář ze stránky se přesune do karty akce a rozbalí se tlačítkem
+      document.querySelectorAll('[data-prihlaska-akce]').forEach(blk=>{
+        const art=[...document.querySelectorAll('[data-akce] .akce')].find(x=>x.querySelector('h3')?.textContent.trim()===blk.dataset.prihlaskaAkce);
+        if(!art){blk.hidden=false;return}
+        const btn=document.createElement('button');
+        btn.type='button';btn.className='btn sun akce-prihl-btn';btn.setAttribute('aria-expanded','false');
+        btn.innerHTML=esc(blk.dataset.tlacitko||'Přihlásit se')+' <span aria-hidden="true">→</span>';
+        blk.querySelectorAll('.reveal').forEach(x=>x.classList.add('in'));
+        blk.style.marginTop='';
+        art.append(btn,blk);
+        const otevri=(scroll)=>{blk.hidden=false;btn.setAttribute('aria-expanded','true');relayout();if(scroll)setTimeout(()=>blk.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+        btn.addEventListener('click',()=>{if(blk.hidden)otevri(true);else{blk.hidden=true;btn.setAttribute('aria-expanded','false');relayout()}});
+        const zHash=()=>{if(location.hash==='#'+blk.id)otevri(true)};
+        zHash();window.addEventListener('hashchange',zHash);
+      });
       relayout();
     }).catch(()=>{lists.forEach(l=>l.innerHTML='<p class="empty">Akce se nepodařilo načíst. Zkuste stránku obnovit.</p>')});
   }

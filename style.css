@@ -672,3 +672,12 @@ img[src$="poute.jpg"]{object-position:72% center}
 .prihlaska select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(179,211,239,.3)}
 .prihlaska.tried select:invalid{border-color:#C8463D}
 .hrac>span{font-size:14px;font-weight:600}
+
+/* přihláška vložená do karty akce */
+.akce .akce-prihl-btn{grid-column:2;justify-self:start;margin-top:16px}
+.akce [data-prihlaska-akce]{grid-column:1 / -1;margin-top:26px;padding-top:26px;border-top:1px solid #E6ECF3;scroll-margin-top:90px}
+.akce [data-prihlaska-akce] .center{text-align:left;margin-bottom:20px!important}
+.akce [data-prihlaska-akce] h2{font-size:clamp(26px,3vw,34px)}
+.akce [data-prihlaska-akce] .lead{font-size:16px;margin-left:0}
+.akce [data-prihlaska-akce] .prihlaska{max-width:none;box-shadow:none;background:var(--paper);border:1px solid #E6ECF3}
+@media (max-width:760px){.akce .akce-prihl-btn{grid-column:1 / -1}}
