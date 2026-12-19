@@ -681,3 +681,9 @@ img[src$="poute.jpg"]{object-position:72% center}
 .akce [data-prihlaska-akce] .lead{font-size:16px;margin-left:0}
 .akce [data-prihlaska-akce] .prihlaska{max-width:none;box-shadow:none;background:var(--paper);border:1px solid #E6ECF3}
 @media (max-width:760px){.akce .akce-prihl-btn{grid-column:1 / -1}}
+
+.hraci-akce{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.hraci-akce .btn.small{padding:10px 20px;font-size:13px}
+.hraci-akce .muted{font-size:14px}
+.hrac[hidden]{display:none}
+.hraci-akce [hidden]{display:none}

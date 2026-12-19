@@ -1,4 +1,13 @@
 (function(){
+  // přihláška na turnaj: tlačítko „+ Přidat hráče“ ukáže 4. a 5. hráče
+  document.querySelectorAll('[data-pridat-hrace]').forEach(btn=>{
+    const form=btn.closest('form'),pocet=form.querySelector('[data-hraci-pocet]');
+    const obnov=()=>{const vid=form.querySelectorAll('.hrac:not([hidden])').length,zbyva=form.querySelectorAll('.hrac[hidden]').length;
+      pocet.textContent=vid+' z 5 hráčů';btn.hidden=!zbyva};
+    btn.addEventListener('click',()=>{const dalsi=form.querySelector('.hrac[hidden]');if(!dalsi)return;dalsi.hidden=false;dalsi.querySelector('input').focus();obnov()});
+    form.addEventListener('reset',()=>setTimeout(()=>{form.querySelectorAll('.hrac[data-navic]').forEach(h=>h.hidden=true);obnov()}));
+    obnov();
+  });
   // sezónní bloky (např. vánoční přání) se po datu v data-do samy skryjí
   document.querySelectorAll('[data-do]').forEach(el=>{
     if(new Date()>new Date(el.dataset.do+'T23:59:59')) el.remove();

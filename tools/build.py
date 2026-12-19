@@ -697,14 +697,15 @@ aktuality_body = f'''<section class="page-hero photo-hero" data-line="hero"><div
 
     <fieldset>
       <legend><span>2</span>Hráči</legend>
-      <p class="muted" style="font-size:15px;margin:-6px 0 14px">Vyplňte 3 až 5 hráčů. Do hodnocení se počítají výsledky nejlepších tří.</p>
+      <p class="muted" style="font-size:15px;margin:-6px 0 14px">Vyplňte alespoň 3 hráče, tlačítkem můžete přidat až 5. Do hodnocení se počítají výsledky nejlepších tří.</p>
       <div class="hraci">
         <div class="f hrac"><span>1. hráč *</span><div class="hrac-row"><input name="hrac1" placeholder="jméno a příjmení" aria-label="1. hráč – jméno a příjmení" autocomplete="off" required><select name="hrac1_kategorie" aria-label="1. hráč – kategorie" required><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
         <div class="f hrac"><span>2. hráč *</span><div class="hrac-row"><input name="hrac2" placeholder="jméno a příjmení" aria-label="2. hráč – jméno a příjmení" autocomplete="off" required><select name="hrac2_kategorie" aria-label="2. hráč – kategorie" required><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
         <div class="f hrac"><span>3. hráč *</span><div class="hrac-row"><input name="hrac3" placeholder="jméno a příjmení" aria-label="3. hráč – jméno a příjmení" autocomplete="off" required><select name="hrac3_kategorie" aria-label="3. hráč – kategorie" required><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
-        <div class="f hrac"><span>4. hráč</span><div class="hrac-row"><input name="hrac4" placeholder="jméno a příjmení" aria-label="4. hráč – jméno a příjmení" autocomplete="off"><select name="hrac4_kategorie" aria-label="4. hráč – kategorie"><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
-        <div class="f hrac"><span>5. hráč</span><div class="hrac-row"><input name="hrac5" placeholder="jméno a příjmení" aria-label="5. hráč – jméno a příjmení" autocomplete="off"><select name="hrac5_kategorie" aria-label="5. hráč – kategorie"><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+        <div class="f hrac" data-navic hidden><span>4. hráč</span><div class="hrac-row"><input name="hrac4" placeholder="jméno a příjmení" aria-label="4. hráč – jméno a příjmení" autocomplete="off"><select name="hrac4_kategorie" aria-label="4. hráč – kategorie"><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+        <div class="f hrac" data-navic hidden><span>5. hráč</span><div class="hrac-row"><input name="hrac5" placeholder="jméno a příjmení" aria-label="5. hráč – jméno a příjmení" autocomplete="off"><select name="hrac5_kategorie" aria-label="5. hráč – kategorie"><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
       </div>
+      <div class="hraci-akce"><button type="button" class="btn ghost small" data-pridat-hrace>+ Přidat hráče</button><span class="muted" data-hraci-pocet>3 z 5 hráčů</span></div>
     </fieldset>
 
     <fieldset>
