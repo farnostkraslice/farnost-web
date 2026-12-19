@@ -391,6 +391,12 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     if (chybiA) return setMsg(`U ${chybiA} akce chybí název nebo datum. Doplňte je, nebo akci smažte.`, 'err');
     if (chybiD) return setMsg(`U ${chybiD} dne v pořadu chybí datum.`, 'err');
     const chybiP = poute.poute.filter((a) => !a.nazev?.trim() || !a.datum).length;
+    // pojistka: překlep v roce (např. 0002 místo 2027) by akci na webu schoval jako proběhlou
+    const spatnyRok = (d) => d && !/^20\d\d-/.test(d);
+    const spatne = [...akce.filter((a) => spatnyRok(a.datum)).map((a) => `akce „${a.nazev || 'bez názvu'}“`),
+      ...poute.poute.filter((a) => spatnyRok(a.datum)).map((a) => `pouť „${a.nazev || 'bez názvu'}“`),
+      ...porad.dny.filter((d) => spatnyRok(d.datum)).map((d) => `den v pořadu ${D(d.datum)}`)];
+    if (spatne.length) return setMsg(`Zkontrolujte rok u data: ${spatne.join(', ')}. Rok musí být 20xx.`, 'err');
     if (chybiP) return setMsg(`U ${chybiP} pouti chybí název nebo datum. Doplňte je, nebo pouť smažte.`, 'err');
     const b = $('#saveBtn'); b.disabled = true; setMsg('Ukládám…');
     try {
