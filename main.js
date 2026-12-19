@@ -210,6 +210,17 @@
           ${popis?`<details><summary>Více informací</summary><div class="desc">${popis}</div></details>`:''}
         </article>`};
       lists.forEach(list=>{
+        const n=+list.dataset.akce||0;
+        if(n){ // úvod: jen nejbližší akce, krátká karta s termínem
+          const its=items.slice(0,n);
+          list.innerHTML=its.length?its.map(a=>{const d=new Date(a.datum+'T00:00');
+            const mon=d.toLocaleDateString('cs-CZ',{month:'short'}).replace('.','');
+            const wd=d.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+            return `<a class="akce mini reveal in" href="aktuality.html"><div class="akce-date"><strong>${d.getDate()}</strong><span>${esc(mon)}</span></div>
+              <p class="when">${esc(wd)}${a.cas?' · '+esc(a.cas):''}</p><h3>${esc(a.nazev)}</h3>${a.misto?`<p class="where">${esc(a.misto)}</p>`:''}</a>`}).join('')
+            :'<p class="empty">Momentálně nemáme vypsané žádné akce.</p>';
+          return;
+        }
         list.innerHTML=items.length?items.map(card).join(''):'<p class="empty">Momentálně nemáme vypsané žádné akce. Sledujte nás na Facebooku a Instagramu.</p>';
         list.querySelectorAll('details').forEach(x=>x.addEventListener('toggle',relayout));
       });

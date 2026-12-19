@@ -162,7 +162,12 @@ index_body = f'''<section class="hero home" data-line="hero">
   </div>
   <div class="home-photo" aria-hidden="true"></div>
 </section>
-'''
+
+<section class="bg-mist home-akce" data-line="end"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow">Nejbližší akce</span><h2>Co se chystá</h2></div>
+    <a class="more-link" href="aktuality.html">Všechny aktuality {ARROW}</a></div>
+  <div class="akce-list" data-akce="3"><p class="empty">Načítám akce…</p></div>
+</div></section>'''
 
 # Dětský tábor – cena (Kč)
 TABOR_CENA = 5000
