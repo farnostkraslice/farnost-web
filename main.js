@@ -1,4 +1,8 @@
 (function(){
+  // sezónní bloky (např. vánoční přání) se po datu v data-do samy skryjí
+  document.querySelectorAll('[data-do]').forEach(el=>{
+    if(new Date()>new Date(el.dataset.do+'T23:59:59')) el.remove();
+  });
   // ---------- hlavička ----------
   const header=document.querySelector('header');
   const onScrollHeader=()=>header.classList.toggle('scrolled',scrollY>30);
