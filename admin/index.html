@@ -59,6 +59,14 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
 /* pořad */
 .day-head{display:grid;grid-template-columns:170px 1fr auto;gap:12px;align-items:end}
 .mass{display:grid;grid-template-columns:90px 1.3fr 1.3fr 1fr auto;gap:10px;align-items:end;margin-top:10px}
+.sum{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center}
+.sum img,.sum .none{width:56px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--cream);display:grid;place-items:center;font-size:10px;color:var(--muted);text-align:center}
+.sum h3{font-size:21px;margin:2px 0 2px}
+.sum p{font-size:14px;color:var(--muted)}
+.sum .tag{margin-bottom:0}
+.sum .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.card.open{box-shadow:0 0 0 2px var(--navy),0 18px 40px -32px rgba(24,35,71,.4)}
+@media (max-width:700px){.sum{grid-template-columns:48px 1fr}.sum .acts{grid-column:1 / -1;justify-content:flex-start}}
 .mapa{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--navy);text-transform:none;letter-spacing:0}
 .mapa.off{visibility:hidden}
 .pl{display:grid;grid-template-columns:1.2fr 1.6fr auto;gap:10px;align-items:end;margin-top:10px}
@@ -154,7 +162,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = new Date().toISOString().slice(0, 10);
   const D = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
-  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, mista = [], tab = 'akce', dirty = false;
+  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, mista = [], otevrene = new WeakSet(), tab = 'akce', dirty = false;
 
   const api = async (path, opts = {}) => {
     const r = await fetch(path, { credentials: 'same-origin', ...opts });
@@ -231,13 +239,24 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     mista = mista.filter((m) => m.nazev?.trim());
   }
 
+  /* ---------- sbalený přehled akce / pouti (rozbalí se tlačítkem Upravit) ---------- */
+  const souhrn = (a, past, nova, co) => `
+        <div class="sum">
+          ${a.plakat ? `<img src="${esc(a.plakat)}" alt="">` : '<div class="none">bez plakátu</div>'}
+          <div><span class="tag${past ? ' past' : ''}">${a.datum ? (past ? 'Proběhlo · ' : '') + D(a.datum) + (a.cas ? ' · ' + esc(a.cas) : '') : nova}</span>
+            <h3>${esc(a.nazev) || '<i>bez názvu</i>'}</h3>${a.misto ? `<p>${esc(a.misto)}</p>` : ''}</div>
+          <div class="acts"><button class="btn small" type="button" data-open>Upravit</button><button class="btn danger small" type="button" data-del>Smazat ${co}</button></div>
+        </div>`;
+
   /* ---------- aktuality ---------- */
   function renderAkce() {
     const L = $('#akceList');
     const order = akce.map((a, i) => i).sort((x, y) => String(akce[x].datum || '9').localeCompare(String(akce[y].datum || '9')));
     if (!akce.length) { L.innerHTML = '<p class="empty">Zatím žádné akce. Přidejte první tlačítkem „+ Přidat akci“.</p>'; return; }
-    L.innerHTML = order.map((i) => { const a = akce[i]; const past = a.datum && a.datum < today; return `
-      <div class="card${past ? ' past' : ''}" data-i="${i}">
+    L.innerHTML = order.map((i) => { const a = akce[i]; const past = a.datum && a.datum < today;
+      if (!otevrene.has(a)) return `<div class="card${past ? ' past' : ''}" data-i="${i}">${souhrn(a, past, 'Nová akce', 'akci')}</div>`;
+      return `
+      <div class="card open" data-i="${i}">
         <span class="tag${past ? ' past' : ''}">${a.datum ? (past ? 'Proběhlo · ' : '') + D(a.datum) : 'Nová akce'}</span>
         <div class="grid">
           <label class="f c4">Název akce *<input data-k="nazev" value="${esc(a.nazev)}"></label>
@@ -254,7 +273,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
             <span class="msg" data-upmsg></span>
           </div>
         </div>
-        <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat akci</button></div>
+        <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat akci</button><button class="btn small" type="button" data-close>Hotovo, sbalit</button></div>
       </div>`; }).join('');
   }
   $('#akceList').addEventListener('input', (e) => { const c = e.target.closest('[data-i]'); if (!c || !e.target.dataset.k) return; const o = akce[+c.dataset.i]; o[e.target.dataset.k] = e.target.value; prevezmi(o, e.target, c, 'adresa', 'k'); touch(); });
@@ -271,10 +290,12 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   });
   $('#akceList').addEventListener('click', (e) => {
     const c = e.target.closest('[data-i]'); if (!c) return; const i = +c.dataset.i;
+    if (e.target.matches('[data-open]')) { otevrene.add(akce[i]); renderAkce(); $('#akceList [data-i="' + i + '"] input').focus(); return; }
+    if (e.target.matches('[data-close]')) { otevrene.delete(akce[i]); renderAkce(); $('#akceList [data-i="' + i + '"]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (e.target.matches('[data-del]') && confirm(`Smazat akci „${akce[i].nazev || 'bez názvu'}“? (Na webu zmizí až po uložení.)`)) { akce.splice(i, 1); touch(); renderAkce(); }
     if (e.target.matches('[data-noimg]')) { delete akce[i].plakat; touch(); renderAkce(); }
   });
-  $('#addAkce').addEventListener('click', () => { akce.push({ nazev: '', datum: '', cas: '', misto: '', perex: '', popis: '' }); touch(); renderAkce(); const c = $('#akceList [data-i="' + (akce.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
+  $('#addAkce').addEventListener('click', () => { const n = { nazev: '', datum: '', cas: '', misto: '', perex: '', popis: '' }; otevrene.add(n); akce.push(n); touch(); renderAkce(); const c = $('#akceList [data-i="' + (akce.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
 
   // velké fotky z telefonu zmenší na max. 1600 px (rychlejší web)
   function zmensit(file) {
@@ -342,8 +363,10 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     const P = poute.poute, L = $('#pouteList');
     const order = P.map((a, i) => i).sort((x, y) => String(P[x].datum || '9').localeCompare(String(P[y].datum || '9')));
     if (!P.length) { L.innerHTML = '<p class="empty">Zatím žádné poutě. Přidejte první tlačítkem „+ Přidat pouť“.</p>'; return; }
-    L.innerHTML = order.map((i) => { const a = P[i]; const past = a.datum && a.datum < today; return `
-      <div class="card${past ? ' past' : ''}" data-p="${i}">
+    L.innerHTML = order.map((i) => { const a = P[i]; const past = a.datum && a.datum < today;
+      if (!otevrene.has(a)) return `<div class="card${past ? ' past' : ''}" data-p="${i}">${souhrn(a, past, 'Nová pouť', 'pouť')}</div>`;
+      return `
+      <div class="card open" data-p="${i}">
         <span class="tag${past ? ' past' : ''}">${a.datum ? (past ? 'Proběhlo · ' : '') + D(a.datum) : 'Nová pouť'}</span>
         <div class="grid">
           <label class="f c4">Název pouti *<input data-k="nazev" value="${esc(a.nazev)}" placeholder="např. Pouť ke sv. Martinovi"></label>
@@ -359,7 +382,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
             <span class="msg" data-upmsg></span>
           </div>
         </div>
-        <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat pouť</button></div>
+        <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat pouť</button><button class="btn small" type="button" data-close>Hotovo, sbalit</button></div>
       </div>`; }).join('');
   }
   $('#poNazev').addEventListener('input', (e) => { poute.nazev = e.target.value; touch(); });
@@ -378,10 +401,12 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   });
   $('#pouteList').addEventListener('click', (e) => {
     const c = e.target.closest('[data-p]'); if (!c) return; const i = +c.dataset.p, P = poute.poute;
+    if (e.target.matches('[data-open]')) { otevrene.add(P[i]); renderPoute(); $('#pouteList [data-p="' + i + '"] input').focus(); return; }
+    if (e.target.matches('[data-close]')) { otevrene.delete(P[i]); renderPoute(); $('#pouteList [data-p="' + i + '"]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (e.target.matches('[data-del]') && confirm(`Smazat pouť „${P[i].nazev || 'bez názvu'}“? (Na webu zmizí až po uložení.)`)) { P.splice(i, 1); touch(); renderPoute(); }
     if (e.target.matches('[data-noimg]')) { delete P[i].plakat; touch(); renderPoute(); }
   });
-  $('#addPout').addEventListener('click', () => { poute.poute.push({ nazev: '', datum: '', cas: '', misto: '', popis: '' }); touch(); renderPoute(); const c = $('#pouteList [data-p="' + (poute.poute.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
+  $('#addPout').addEventListener('click', () => { const n = { nazev: '', datum: '', cas: '', misto: '', popis: '' }; otevrene.add(n); poute.poute.push(n); touch(); renderPoute(); const c = $('#pouteList [data-p="' + (poute.poute.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
   $('#delPastPoute').addEventListener('click', () => { const n = poute.poute.filter((a) => a.datum && a.datum < today).length; if (!n) return alert('Žádné proběhlé poutě tu nejsou.'); if (confirm(`Smazat ${n} proběhlých poutí?`)) { poute.poute = poute.poute.filter((a) => !(a.datum && a.datum < today)); touch(); renderPoute(); } });
 
   /* ---------- uložení ---------- */
