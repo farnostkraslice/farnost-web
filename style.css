@@ -688,9 +688,21 @@ img[src$="poute.jpg"]{object-position:72% center}
 .hrac[hidden]{display:none}
 .hraci-akce [hidden]{display:none}
 
-/* úvod: 3 nejbližší akce */
-.akce.mini{text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
-.akce.mini:hover{transform:translateY(-3px);box-shadow:0 26px 44px -28px rgba(24,35,71,.4)}
-.akce.mini h3{font-size:clamp(22px,2vw,26px)}
-.akce.mini .where{font-size:15px}
-.home-akce .sec-head{align-items:end}
+/* úvod: 3 nejbližší akce – panel jako u Jenišovky */
+.home-akce{padding:clamp(28px,3.5vw,44px) 0}
+.ha-panel{background:#fff;border-radius:22px;padding:clamp(18px,2.2vw,26px) clamp(18px,2.2vw,28px) clamp(20px,2.4vw,28px);box-shadow:0 14px 34px -28px rgba(24,35,71,.35)}
+.ha-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.ha-kicker{font-size:13px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--slate)}
+.ha-all{font-size:15px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
+.ha-all:hover{text-decoration-color:var(--gold)}
+.ha-list{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,16px)}
+.ha-item{display:flex;align-items:center;gap:18px;background:var(--mist);border-radius:16px;padding:14px 20px;text-decoration:none;color:inherit;min-width:0;transition:background .2s}
+.ha-item:hover{background:#D6E7F6}
+.ha-date{flex:none;width:46px;text-align:center;line-height:1;color:var(--navy)}
+.ha-date strong{display:block;font-family:var(--serif);font-weight:400;font-size:30px}
+.ha-date span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-top:4px}
+.ha-txt{min-width:0}
+.ha-txt h3{font-size:clamp(19px,1.6vw,22px);line-height:1.15;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ha-txt p{font-size:14px;color:var(--slate);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ha-list .empty{grid-column:1 / -1}
+@media (max-width:860px){.ha-list{grid-template-columns:1fr}}
