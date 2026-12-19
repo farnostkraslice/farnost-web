@@ -141,6 +141,18 @@ def end_contact(title="Máte otázku? Ozvěte se nám.", text="S důvěrou se na
 # =====================================================================
 index_body = f'''<section class="hero home" data-line="hero">
   <div class="wrap home-inner">
+    <!-- Vánoční přání + PF – samo se skryje po 6. 1. 2027 (main.js, data-do) -->
+    <div class="xmas-post reveal" data-do="2027-01-06">
+      <svg class="xp-garland" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-5 6 Q 75 40 150 12 T 305 6" fill="none" stroke="#2F5B3C" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-5 6 Q 75 40 150 12 T 305 6" fill="none" stroke="#3E7A50" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="60" cy="31" r="5.5" fill="#C8463D"/><circle cx="118" cy="22" r="5.5" fill="#F8DF5A"/><circle cx="196" cy="17" r="5.5" fill="#C8463D"/><circle cx="252" cy="14" r="5.5" fill="#F8DF5A"/>
+      </svg>
+      <svg class="xp-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L57 43 L98 50 L57 57 L50 98 L43 57 L2 50 L43 43 Z" fill="#F8DF5A"/></svg>
+      <b>Požehnané a šťastné Vánoce</b>
+      <span>a do nového roku hodně pokoje a&nbsp;Božího požehnání</span>
+      <em>PF 2027</em>
+    </div>
     <h1 class="wordmark reveal d1"><span>Římskokatolická</span><small>farnost Kraslice</small></h1>
     <blockquote class="reveal d2">
       <p class="verse">„Já jsem světlo světa; kdo mě následuje, nebude chodit ve tmě, ale bude mít <em>světlo života.</em>“</p>
@@ -150,24 +162,7 @@ index_body = f'''<section class="hero home" data-line="hero">
   </div>
   <div class="home-photo" aria-hidden="true"></div>
 </section>
-<!-- Vánoční přání + PF – samo se skryje po 6. 1. 2027 (main.js, data-do) -->
-<section class="xmas" data-do="2027-01-06">
-  <svg class="xmas-garland" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 18 Q 150 92 300 30 T 600 30 T 900 30 T 1200 18" fill="none" stroke="#2F5B3C" stroke-width="14" stroke-linecap="round"/>
-    <path d="M0 18 Q 150 92 300 30 T 600 30 T 900 30 T 1200 18" fill="none" stroke="#3E7A50" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
-    <g stroke="#E3C23A" stroke-width="2"><line x1="150" y1="58" x2="150" y2="84"/><line x1="450" y1="55" x2="450" y2="92"/><line x1="750" y1="55" x2="750" y2="80"/><line x1="1050" y1="55" x2="1050" y2="90"/></g>
-    <circle cx="150" cy="94" r="11" fill="#C8463D"/><circle cx="450" cy="102" r="11" fill="#F8DF5A"/><circle cx="750" cy="90" r="11" fill="#C8463D"/><circle cx="1050" cy="100" r="11" fill="#F8DF5A"/>
-  </svg>
-  <div class="wrap xmas-inner reveal">
-    <svg class="xmas-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L57 43 L98 50 L57 57 L50 98 L43 57 L2 50 L43 43 Z" fill="#F8DF5A"/><path d="M50 22 L54 46 L78 50 L54 54 L50 78 L46 54 L22 50 L46 46 Z" fill="#FFF6C9" transform="rotate(45 50 50)"/></svg>
-    <p class="xmas-kicker">Vánoce 2026 · PF 2027</p>
-    <h2>Požehnané a šťastné <em>Vánoce</em></h2>
-    <p class="xmas-verse">„Sláva na výsostech Bohu a na zemi pokoj lidem dobré vůle.“ <span>— Lk 2,14</span></p>
-    <p class="xmas-text">Ať radost z narození Krista naplní vaše domovy a nový rok 2027 je plný pokoje, zdraví a Božího požehnání.</p>
-    <p class="xmas-sign">Římskokatolická farnost Kraslice</p>
-    <div class="xmas-pf" aria-hidden="true">PF <b>2027</b></div>
-  </div>
-</section>'''
+'''
 
 # Dětský tábor – cena (Kč)
 TABOR_CENA = 5000
@@ -671,6 +666,7 @@ aktuality_body = f'''<section class="page-hero photo-hero" data-line="hero"><div
     <h1>Aktuality naší farnosti</h1>
     <p class="lead">Zde najdete nejnovější informace o dění v naší farnosti, pozvánky na bohoslužby, společná setkání, kulturní a duchovní akce i další důležité události.</p>
     <p>Sledujte, co se u nás chystá, a buďte součástí života našeho farního společenství. Těšíme se na společná setkání!</p>
+    <div class="btns" data-do="2026-12-26"><a class="btn sun" href="#prihlaska-turnaj">Přihlásit družstvo na turnaj {ARROW}</a></div>
   </div>
   <div class="page-hero-img"><img src="assets/img/aktuality.jpg" alt="Kostel při západu slunce"></div>
 </div></section>
@@ -679,6 +675,58 @@ aktuality_body = f'''<section class="page-hero photo-hero" data-line="hero"><div
   <div class="sec-head reveal"><div><span class="eyebrow">Nadcházející události</span><h2>Co se chystá</h2></div>
     <div class="btns" style="margin:0"><a class="btn ghost" href="{FB}" target="_blank" rel="noopener">Facebook</a><a class="btn ghost" href="{IG}" target="_blank" rel="noopener">Instagram</a></div></div>
   <div class="akce-list full" data-akce><p class="empty">Načítám akce…</p></div>
+
+  <!-- Přihláška na turnaj – sama se skryje po dni turnaje (main.js, data-do) -->
+  <div id="prihlaska-turnaj" data-do="2026-12-26" style="margin-top:clamp(50px,7vw,90px)">
+  <div class="center reveal" style="margin-bottom:clamp(30px,4vw,50px)">
+    <span class="eyebrow">Online přihláška</span>
+    <h2>Přihláška družstva na turnaj ve stolním tenise</h2>
+    <p class="lead">Sobota 26. 12. 2026 · 14:00–17:00 · tělocvična, Obecní úřad a škola Jindřichovice. Družstvo má 3–5 hráčů. Pole označená hvězdičkou jsou povinná.</p>
+  </div>
+  <form class="prihlaska reveal" name="prihlaska-turnaj" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/aktuality.html?odeslano=1#prihlaska-turnaj" novalidate>
+    <input type="hidden" name="form-name" value="prihlaska-turnaj">
+    <p hidden><label>Nevyplňujte: <input name="bot-field"></label></p>
+    <input type="hidden" name="subject" value="Přihláška na turnaj ve stolním tenise">
+
+    <fieldset>
+      <legend><span>1</span>Družstvo</legend>
+      <div class="f-grid">
+        <label class="f wide">Název družstva *<input name="druzstvo" required autocomplete="off" placeholder="např. Pinkáči z Kraslic"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>2</span>Hráči</legend>
+      <p class="muted" style="font-size:15px;margin:-6px 0 14px">Vyplňte 3 až 5 hráčů. Do hodnocení se počítají výsledky nejlepších tří.</p>
+      <div class="hraci">
+        <div class="f hrac"><span>1. hráč *</span><div class="hrac-row"><input name="hrac1" placeholder="jméno a příjmení" aria-label="1. hráč – jméno a příjmení" autocomplete="off" required><select name="hrac1_kategorie" aria-label="1. hráč – kategorie" required><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+        <div class="f hrac"><span>2. hráč *</span><div class="hrac-row"><input name="hrac2" placeholder="jméno a příjmení" aria-label="2. hráč – jméno a příjmení" autocomplete="off" required><select name="hrac2_kategorie" aria-label="2. hráč – kategorie" required><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+        <div class="f hrac"><span>3. hráč *</span><div class="hrac-row"><input name="hrac3" placeholder="jméno a příjmení" aria-label="3. hráč – jméno a příjmení" autocomplete="off" required><select name="hrac3_kategorie" aria-label="3. hráč – kategorie" required><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+        <div class="f hrac"><span>4. hráč</span><div class="hrac-row"><input name="hrac4" placeholder="jméno a příjmení" aria-label="4. hráč – jméno a příjmení" autocomplete="off"><select name="hrac4_kategorie" aria-label="4. hráč – kategorie"><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+        <div class="f hrac"><span>5. hráč</span><div class="hrac-row"><input name="hrac5" placeholder="jméno a příjmení" aria-label="5. hráč – jméno a příjmení" autocomplete="off"><select name="hrac5_kategorie" aria-label="5. hráč – kategorie"><option value="">kategorie…</option><option>Dítě do 14 let</option><option>Žena 15–99 let</option><option>Muž 15–99 let</option></select></div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>3</span>Kontakt na kapitána družstva</legend>
+      <div class="f-grid">
+        <label class="f wide">Jméno a příjmení *<input name="kapitan" required autocomplete="name"></label>
+        <label class="f">Telefon *<input name="telefon" type="tel" required autocomplete="tel"></label>
+        <label class="f">E-mail *<input name="email" type="email" required autocomplete="email"></label>
+        <label class="f wide">Poznámka<textarea name="poznamka" rows="2"></textarea></label>
+      </div>
+      <label class="check" style="margin-top:16px"><input type="checkbox" name="osobni_udaje" value="Ano" required><span>Beru na vědomí, že farnost použije uvedené údaje jen pro organizaci turnaje. Více v dokumentu <a href="ochrana-osobnich-udaju.html" target="_blank" rel="noopener">Ochrana osobních údajů</a>. *</span></label>
+    </fieldset>
+
+    <div class="f-submit">
+      <button class="btn" type="submit">Přihlásit družstvo {ARROW}</button>
+      <p class="form-note">Po odeslání přijde přihláška pořadatelům na <a href="mailto:farnost.kraslice@bip.cz">farnost.kraslice@bip.cz</a>.</p>
+      <p class="form-ok" role="status" hidden>Děkujeme, přihláška družstva byla odeslána! Těšíme se na vás 26. 12. v Jindřichovicích.</p>
+      <p class="form-err" role="alert" hidden>Přihlášku se nepodařilo odeslat. Zkuste to prosím znovu, nebo ji pošlete e-mailem na <a href="mailto:farnost.kraslice@bip.cz">farnost.kraslice@bip.cz</a>.</p>
+      <p class="form-invalid" role="alert" hidden>Vyplňte prosím všechna povinná pole označená hvězdičkou.</p>
+    </div>
+  </form>
+  </div>
 </div>
   <div class="church-spot" aria-hidden="true"></div>
 </section>'''

@@ -649,24 +649,24 @@ img[src$="poute.jpg"]{object-position:72% center}
 .akce .where .adr:hover,.pm-place .adr:hover{border-color:var(--navy);color:var(--navy)}
 .pm-place .adr{display:block;width:fit-content;font-size:13px;color:var(--muted);margin-top:1px}
 
-/* ---------- Vánoční přání + PF (úvod) ---------- */
-.xmas{position:relative;overflow:hidden;color:#F3EBD3;text-align:center;padding:clamp(110px,12vw,150px) 0 clamp(80px,9vw,110px);
-  background:radial-gradient(ellipse at 50% 0%,#2A3770 0%,#182347 46%,#0E1630 100%)}
-.xmas::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
-  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 64%,#fff,transparent),radial-gradient(2px 2px at 44% 30%,#FFF6C9,transparent),radial-gradient(1px 1px at 63% 74%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26%,#fff,transparent),radial-gradient(1px 1px at 88% 60%,#FFF6C9,transparent),radial-gradient(1.5px 1.5px at 6% 80%,#fff,transparent),radial-gradient(1px 1px at 52% 88%,#fff,transparent),radial-gradient(2px 2px at 94% 86%,#fff,transparent),radial-gradient(1px 1px at 36% 12%,#fff,transparent);
-  background-size:520px 420px}
-.xmas-garland{position:absolute;top:0;left:0;width:100%;height:clamp(60px,8vw,110px)}
-.xmas-inner{position:relative;max-width:760px}
-.xmas-star{width:clamp(64px,8vw,92px);filter:drop-shadow(0 0 24px rgba(248,223,90,.7));animation:xmasGlow 4s ease-in-out infinite}
-@keyframes xmasGlow{50%{filter:drop-shadow(0 0 40px rgba(248,223,90,.95));transform:scale(1.05)}}
-.xmas-kicker{margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--sun)}
-.xmas h2{color:#fff;font-size:clamp(40px,6vw,72px);margin-top:12px}
-.xmas h2 em{font-style:normal;color:var(--sun)}
-.xmas-verse{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.4;margin:22px auto 0;color:#F3EBD3}
-.xmas-verse span{display:block;font-family:var(--sans);font-size:14px;letter-spacing:.1em;margin-top:6px;opacity:.75}
-.xmas-text{max-width:600px;margin:22px auto 0;opacity:.9}
-.xmas-sign{margin-top:22px;font-family:var(--serif);font-size:22px;color:var(--sun)}
-.xmas-pf{display:inline-flex;align-items:center;gap:14px;margin-top:26px;font-family:var(--serif);font-size:clamp(44px,6vw,64px);line-height:1;color:var(--sun)}
-.xmas-pf::before,.xmas-pf::after{content:"";width:46px;height:1.5px;background:rgba(248,223,90,.6)}
-.xmas-pf b{font-weight:400;color:#fff}
-@media (prefers-reduced-motion:reduce){.xmas-star{animation:none}}
+/* ---------- Vánoční přání + PF (malá kartička nahoře na úvodu) ---------- */
+.xmas-post{position:relative;width:250px;margin-bottom:clamp(20px,3vw,32px);padding:44px 20px 18px;border-radius:18px;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#2A3770,#182347 60%,#0E1630);color:#F3EBD3;box-shadow:0 18px 36px -20px rgba(24,35,71,.7);transform:rotate(-1.5deg)}
+.xmas-post::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background-image:radial-gradient(1px 1px at 15% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 48%,#FFF6C9,transparent),radial-gradient(1px 1px at 25% 85%,#fff,transparent),radial-gradient(1px 1px at 75% 80%,#fff,transparent),radial-gradient(1px 1px at 60% 30%,#fff,transparent)}
+.xp-garland{position:absolute;top:0;left:0;width:100%;height:40px}
+.xp-star{width:34px;filter:drop-shadow(0 0 10px rgba(248,223,90,.85));animation:xmasGlow 4s ease-in-out infinite}
+@keyframes xmasGlow{50%{filter:drop-shadow(0 0 16px rgba(248,223,90,1));transform:scale(1.08)}}
+.xmas-post b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15;color:#fff;margin-top:8px}
+.xmas-post span{display:block;font-size:12.5px;line-height:1.4;margin-top:6px;opacity:.85}
+.xmas-post em{display:inline-block;font-style:normal;font-family:var(--serif);font-size:22px;color:var(--sun);margin-top:10px;padding-top:8px;border-top:1px solid rgba(248,223,90,.35)}
+@media (prefers-reduced-motion:reduce){.xp-star{animation:none}}
+
+/* přihláška na turnaj – hráči */
+.hraci{display:grid;gap:14px}
+.hrac-row{display:grid;grid-template-columns:1fr 220px;gap:12px}
+@media (max-width:600px){.hrac-row{grid-template-columns:1fr}}
+.prihlaska select{font:inherit;font-size:15px;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23182347' stroke-width='1.6'/%3E%3C/svg%3E") right 12px center no-repeat;border:1px solid #DDE4EC;border-radius:10px;padding:8px 34px 8px 12px;-webkit-appearance:none;appearance:none;width:100%;outline:none}
+.prihlaska select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(179,211,239,.3)}
+.prihlaska.tried select:invalid{border-color:#C8463D}
+.hrac>span{font-size:14px;font-weight:600}
