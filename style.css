@@ -650,16 +650,18 @@ img[src$="poute.jpg"]{object-position:72% center}
 .pm-place .adr{display:block;width:fit-content;font-size:13px;color:var(--muted);margin-top:1px}
 
 /* ---------- Vánoční přání + PF (malá kartička nahoře na úvodu) ---------- */
-.xmas-post{position:relative;width:250px;margin-bottom:clamp(20px,3vw,32px);padding:44px 20px 18px;border-radius:18px;text-align:center;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 0%,#2A3770,#182347 60%,#0E1630);color:#F3EBD3;box-shadow:0 18px 36px -20px rgba(24,35,71,.7);transform:rotate(-1.5deg)}
+.xmas-post{position:relative;display:flex;align-items:center;gap:16px;width:min(100%,460px);margin-bottom:clamp(18px,2.5vw,28px);padding:26px 20px 14px 18px;border-radius:16px;text-align:left;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#2A3770,#182347 60%,#0E1630);color:#F3EBD3;box-shadow:0 16px 30px -20px rgba(24,35,71,.7)}
 .xmas-post::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
   background-image:radial-gradient(1px 1px at 15% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 48%,#FFF6C9,transparent),radial-gradient(1px 1px at 25% 85%,#fff,transparent),radial-gradient(1px 1px at 75% 80%,#fff,transparent),radial-gradient(1px 1px at 60% 30%,#fff,transparent)}
-.xp-garland{position:absolute;top:0;left:0;width:100%;height:40px}
-.xp-star{width:34px;filter:drop-shadow(0 0 10px rgba(248,223,90,.85));animation:xmasGlow 4s ease-in-out infinite}
+.xp-garland{position:absolute;top:0;left:0;width:100%;height:24px}
+.xp-star{width:30px;flex:none;filter:drop-shadow(0 0 10px rgba(248,223,90,.85));animation:xmasGlow 4s ease-in-out infinite}
 @keyframes xmasGlow{50%{filter:drop-shadow(0 0 16px rgba(248,223,90,1));transform:scale(1.08)}}
-.xmas-post b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15;color:#fff;margin-top:8px}
-.xmas-post span{display:block;font-size:12.5px;line-height:1.4;margin-top:6px;opacity:.85}
-.xmas-post em{display:inline-block;font-style:normal;font-family:var(--serif);font-size:22px;color:var(--sun);margin-top:10px;padding-top:8px;border-top:1px solid rgba(248,223,90,.35)}
+.xp-txt{flex:1;min-width:0}
+.xmas-post b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15;color:#fff}
+.xmas-post span{display:block;font-size:12px;line-height:1.35;margin-top:3px;opacity:.85}
+.xmas-post em{flex:none;font-style:normal;font-family:var(--serif);font-size:21px;line-height:1.05;color:var(--sun);padding-left:14px;border-left:1px solid rgba(248,223,90,.35);text-align:center;white-space:nowrap}
+@media (max-width:420px){.xmas-post span{display:none}}
 @media (prefers-reduced-motion:reduce){.xp-star{animation:none}}
 
 /* přihláška na turnaj – hráči */
