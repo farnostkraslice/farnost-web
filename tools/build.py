@@ -476,6 +476,16 @@ HISTORICKE_FOTKY = {
         ("rotava-5.jpg", 1800, 1227, "Presbytář s hlavním oltářem"),
         ("rotava-6.jpg", 1800, 1193, "Kazatelna"),
     ],
+    "stribrna": [
+        ("stribrna-1.jpg", 1800, 1110, "Nový kostel, pohlednice „Silberbach – Neue Katholische Kirche“"),
+        ("stribrna-2.jpg", 1800, 1146, "Kostel s kamennou zdí a sousední budovou"),
+        ("stribrna-3.jpg", 1778, 1370, "Pohled na kostel z boku"),
+        ("stribrna-4.jpg", 1800, 1299, "Kostel pod zalesněným svahem"),
+        ("stribrna-5.jpg", 1800, 1269, "Kostel v průhledu pod břízou"),
+        ("stribrna-6.jpg", 1800, 1291, "Pohled na Stříbrnou s kostelem"),
+        ("stribrna-7.jpg", 1270, 1800, "Kostel v zimě, pohled od silnice"),
+        ("stribrna-8.jpg", 1163, 1800, "Kostel po sněhové nadílce"),
+    ],
 }
 
 def galerie_kostela(cid):
