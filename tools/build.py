@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # ---------- aktuální „Pořad měsíce“ (farní ohlášky) ----------
 # Mění se v administraci (/admin → Pořad měsíce), data jsou v content/porad.json.
 # Web si je načítá za běhu (main.js vykreslí přehled bohoslužeb po dnech, proběhlé dny skryje).
+import html
 import json as _json
 _porad = _json.loads((ROOT / "content/porad.json").read_text(encoding="utf-8"))
 PORAD_NAZEV = _porad.get("nazev", "Pořad bohoslužeb")
@@ -443,6 +444,55 @@ rows = "".join(f'''<article class="church-row" id="{cid}">
 _poradi = ["kraslice"] + [c[0] for c in CHURCHES if c[0] in KRONIKA] + [k for k in KRONIKA if k != "kraslice" and k not in {c[0] for c in CHURCHES}]
 svitky = "\n  ".join(f'<div id="{cid}">{svitek(cid)}</div>' for cid in _poradi)
 
+# Historické fotografie kostelů: galerie pod svitky, rozdělená podle kostelů (pořadí jako svitky).
+# Klíč = id kostela z KRONIKA, položka = (soubor v assets/img/historie/, šířka, výška, popisek nebo "").
+# Vedle každého souboru "x.jpg" (max. 1800 px) patří zmenšenina "x-m.jpg" (výška 640 px).
+# Kostel bez fotek se nezobrazí; když není žádná fotka, nezobrazí se celá galerie.
+HISTORICKE_FOTKY = {
+    "kraslice": [
+        ("kraslice-1.jpg", 1720, 1800, "Starý kostel před zbouráním (zbořen roku 1892)"),
+        ("kraslice-2.jpg", 1800, 1382, "Stavba nového kostela (1893–1896), foto Antonie Schmidt"),
+        ("kraslice-3.jpg", 1800, 1364, "Stavba nového kostela (1893–1896)"),
+        ("kraslice-4.jpg", 1353, 1800, "Dokončování věže nového kostela"),
+        ("kraslice-5.jpg", 1800, 1362, "Nový kostel, pohled od presbytáře"),
+        ("kraslice-6.jpg", 1457, 1800, "Nový kostel, pohled od věže"),
+        ("kraslice-7.jpg", 1500, 1800, "Interiér s pohledem k hlavnímu oltáři"),
+        ("kraslice-8.jpg", 1433, 1800, "Nástěnná malba Krista s dětmi kolem rozety"),
+    ],
+}
+
+def galerie_kostela(cid):
+    kde, _, kostel = KRONIKA[cid]["nadpis"].partition(" – ")
+    fotky = ""
+    for soubor, w, h, popis in HISTORICKE_FOTKY[cid]:
+        alt = html.escape(f"{popis or 'Historická fotografie'} – {kde}, {kostel}", quote=True)
+        cap = f"<figcaption>{html.escape(popis)}</figcaption>" if popis else ""
+        fotky += f'''
+      <figure style="--r:{w / h:.3f}"><a href="assets/img/historie/{soubor}" data-foto data-popis="{html.escape(popis, quote=True)}"><img src="assets/img/historie/{soubor.replace(".jpg", "-m.jpg")}" width="{w}" height="{h}" loading="lazy" alt="{alt}"></a>{cap}</figure>'''
+    return f'''<div class="hf-kostel" id="foto-{cid}">
+    <h3>{kde}</h3><p class="hf-sub">{kostel}</p>
+    <div class="hf-fotky">{fotky}
+    </div>
+  </div>'''
+
+_s_fotkami = [cid for cid in _poradi if HISTORICKE_FOTKY.get(cid)]
+historicke_fotky = "" if not _s_fotkami else f'''
+<section class="hf bg-cream" id="fotografie" data-line="right"><div class="wrap">
+  <div class="center">
+    <span class="eyebrow">Fotogalerie</span>
+    <h2>Kostely na historických fotografiích</h2>
+    <p class="lead">Klikněte na fotografii a zvětší se.</p>
+  </div>
+  {"".join(galerie_kostela(c) for c in _s_fotkami)}
+</div></section>
+<dialog class="hf-okno" aria-label="Zvětšená fotografie">
+  <button type="button" class="hf-x" aria-label="Zavřít">×</button>
+  <button type="button" class="hf-sipka l" aria-label="Předchozí fotografie">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="hf-sipka r" aria-label="Další fotografie">›</button>
+</dialog>
+'''
+
 BULB = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 44c0-6-8-10-8-20a16 16 0 0 1 32 0c0 10-8 14-8 20z"/><path d="M25 50h14M27 56h10"/><line x1="32" y1="2" x2="32" y2="-4"/><path d="M10 10l-4-4M54 10l4-4M4 26H-2M60 26h6"/></svg>'
 
 historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div class="wrap page-hero-grid">
@@ -464,7 +514,7 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
   </div>
   {svitky}
 </div></section>
-
+{historicke_fotky}
 <section data-line="end"><div class="wrap center">
   <div class="reveal">
     <span class="eyebrow">Tip pro poutníky a turisty</span>

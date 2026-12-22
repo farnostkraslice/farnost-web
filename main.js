@@ -184,6 +184,22 @@
     sv.querySelector('.svitek-zavrit').addEventListener('click',()=>{set(false);sv.scrollIntoView({behavior:'smooth',block:'center'})});
   });
 
+  // ---------- Historie: zvětšení historické fotografie, šipkami další fotky téhož kostela ----------
+  const okno=document.querySelector('.hf-okno');
+  if(okno&&okno.showModal){
+    let rada=[],i=0;
+    const ukaz=n=>{i=(n+rada.length)%rada.length;const a=rada[i],im=okno.querySelector('img');
+      im.src=a.href;im.alt=a.querySelector('img').alt;okno.querySelector('figcaption').textContent=a.dataset.popis;
+      okno.querySelectorAll('.hf-sipka').forEach(b=>b.hidden=rada.length<2)};
+    document.querySelectorAll('[data-foto]').forEach(a=>a.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+      e.preventDefault();rada=[...a.closest('.hf-fotky').querySelectorAll('[data-foto]')];ukaz(rada.indexOf(a));okno.showModal()}));
+    okno.querySelector('.hf-sipka.l').addEventListener('click',()=>ukaz(i-1));
+    okno.querySelector('.hf-sipka.r').addEventListener('click',()=>ukaz(i+1));
+    okno.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ukaz(i-1);if(e.key==='ArrowRight')ukaz(i+1)});
+    okno.addEventListener('click',e=>{if(!e.target.closest('img,.hf-sipka'))okno.close()});
+  }
+
   // ---------- data z administrace: nejdřív uložená verze (/api/data/…), jinak výchozí soubor v content/ ----------
   const loadData=k=>fetch('/api/data/'+k,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('/content/'+k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)));
 
