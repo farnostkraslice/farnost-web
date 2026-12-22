@@ -486,6 +486,20 @@ HISTORICKE_FOTKY = {
         ("stribrna-7.jpg", 1270, 1800, "Kostel v zimě, pohled od silnice"),
         ("stribrna-8.jpg", 1163, 1800, "Kostel po sněhové nadílce"),
     ],
+    "snezna": [
+        ("snezna-1.jpg", 1800, 1253, "Kostel na staré kresbě „Kirche zu Schönau bei Graslitz“"),
+        ("snezna-2.jpg", 1800, 1283, "Kostel mezi stromy"),
+        ("snezna-3.jpg", 1287, 1800, "Interiér s původním barokním oltářem a kazetovým stropem"),
+        ("snezna-4.jpg", 1800, 1020, "Kostel na barevné fotografii"),
+    ],
+    "kostelni": [
+        ("kostelni-1.jpg", 1800, 1283, "Kostel se hřbitovem"),
+        ("kostelni-2.jpg", 1800, 1292, "Pohled na kostel od polní cesty"),
+        ("kostelni-3.jpg", 1800, 1269, "Pohled na Kostelní s kostelem"),
+        ("kostelni-4.jpg", 1215, 1800, "Věž kostela, 1992"),
+        ("kostelni-5.jpg", 1220, 1800, "Kostel od hřbitova, 1992"),
+        ("kostelni-6.jpg", 1800, 1216, "Interiér s hlavním oltářem, 1992"),
+    ],
 }
 
 def galerie_kostela(cid):
