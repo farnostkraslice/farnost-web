@@ -744,3 +744,5 @@ img[src$="poute.jpg"]{object-position:72% center}
 /* Historie: menší mezery mezi jednotlivými bloky */
 [data-page="historie"] main>section:not(.photo-hero){padding-top:clamp(40px,4.4vw,60px);padding-bottom:clamp(40px,4.4vw,60px)}
 [data-page="historie"] .hf-kostel{margin-top:clamp(32px,3.4vw,46px)}
+/* Svitky: místo kolem názvu, aby se neuřezávaly háčky a čárky posledního písmene */
+.svitek-pecet span:last-child{padding:.3em .5em .3em .15em;margin:-.3em -.5em -.3em -.15em}

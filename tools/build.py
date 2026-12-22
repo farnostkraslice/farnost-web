@@ -514,6 +514,19 @@ HISTORICKE_FOTKY = {
         ("krasna-lipa-6.jpg", 1800, 1740, "Kazatelna a boční oltář"),
         ("krasna-lipa-7.jpg", 1800, 1217, "Hlavní oltář na barevné fotografii"),
     ],
+    "olovi": [
+        ("olovi-1.jpg", 1800, 1117, "Pohled na Oloví s kostelem, pohlednice „Kgl. freie Bergstadt Bleistadt“"),
+        ("olovi-2.jpg", 1800, 1184, "Kostel v údolí pod zalesněným kopcem"),
+        ("olovi-3.jpg", 1800, 1270, "Pamětní list ke svatomichalské pouti, 27. 9. 1992"),
+        ("olovi-4.jpg", 1800, 1247, "Pamětní list ke svatomichalskému setkání, 25. 9. 1993"),
+    ],
+    "bublava": [
+        ("bublava-1.jpg", 1346, 1800, "Kostel od louky"),
+        ("bublava-2.jpg", 1684, 1178, "Interiér s vánoční výzdobou a betlémem"),
+        ("bublava-3.jpg", 1800, 1276, "Interiér s hlavním oltářem Nanebevzetí Panny Marie"),
+        ("bublava-4.jpg", 1800, 1199, "Mše svatá v zaplněném kostele"),
+        ("bublava-5.jpg", 1800, 1187, "Kostel od presbytáře"),
+    ],
 }
 
 def galerie_kostela(cid):
