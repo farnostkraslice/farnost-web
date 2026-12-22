@@ -468,6 +468,14 @@ HISTORICKE_FOTKY = {
         ("jindrichovice-7.jpg", 1354, 1620, "Kostel na barevné fotografii"),
         ("jindrichovice-8.jpg", 1312, 1800, "Interiér s hlavním oltářem a kazatelnou"),
     ],
+    "rotava": [
+        ("rotava-1.jpg", 1800, 1162, "Pohled na Rotavu s kostelem, pohlednice „Gruß aus Rothau“"),
+        ("rotava-2.jpg", 1344, 1656, "Průčelí kostela v zimě"),
+        ("rotava-3.jpg", 1772, 1287, "Kostel s věží mezi smrky"),
+        ("rotava-4.jpg", 1718, 1232, "Interiér s vánoční výzdobou"),
+        ("rotava-5.jpg", 1800, 1227, "Presbytář s hlavním oltářem"),
+        ("rotava-6.jpg", 1800, 1193, "Kazatelna"),
+    ],
 }
 
 def galerie_kostela(cid):
