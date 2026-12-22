@@ -741,3 +741,6 @@ img[src$="poute.jpg"]{object-position:72% center}
 @media (prefers-reduced-motion:reduce){.hf-fotky a{transition:none}}
 /* úvodní fotka Historie: věž je na fotce vlevo, proto užší výřez zarovnaný doleva, aby ji oblouk nezakryl */
 @media (min-width:961px){.photo-hero .hero-historie{width:47%}.hero-historie img{object-position:left center}}
+/* Historie: menší mezery mezi jednotlivými bloky */
+[data-page="historie"] main>section:not(.photo-hero){padding-top:clamp(40px,4.4vw,60px);padding-bottom:clamp(40px,4.4vw,60px)}
+[data-page="historie"] .hf-kostel{margin-top:clamp(32px,3.4vw,46px)}
