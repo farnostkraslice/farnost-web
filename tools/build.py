@@ -499,6 +499,7 @@ HISTORICKE_FOTKY = {
         ("kostelni-4.jpg", 1215, 1800, "Věž kostela, 1992"),
         ("kostelni-5.jpg", 1220, 1800, "Kostel od hřbitova, 1992"),
         ("kostelni-6.jpg", 1800, 1216, "Interiér s hlavním oltářem, 1992"),
+        ("kostelni-7.jpg", 1431, 1730, "Lesní kaple"),
     ],
     "prebuz": [
         ("prebuz-1.jpg", 1800, 1139, "Pohled na Přebuz s kostelem, pohlednice „Frühbuss“"),
