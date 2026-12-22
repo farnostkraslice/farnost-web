@@ -718,20 +718,14 @@ img[src$="poute.jpg"]{object-position:72% center}
 .hf-fotky a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .hf-fotky img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover}
 .hf-fotky figcaption{font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:9px}
-/* poděkování: polaroid na starých pohlednicích, tmavě modrý pruh */
+/* poděkování: polaroid, tmavě modrý pruh */
 .hf-pas{overflow:hidden;padding:clamp(72px,9vw,120px) 0;background:radial-gradient(ellipse 60% 85% at 32% 50%,#34457f 0%,rgba(52,69,127,0) 72%),var(--navy)}
-.hf-archiv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,84px)}
-.hf-kolaz{position:relative;width:100%;max-width:600px;aspect-ratio:1/.92;justify-self:center}
-.hf-kolaz img{position:absolute;height:auto;box-shadow:0 14px 34px rgba(5,9,26,.5)}
-.hf-kolaz .k1,.hf-kolaz .k2,.hf-kolaz .k3{padding:1.2%;background:#fbf4e2;filter:brightness(.88)}
-.hf-kolaz .k1{width:57%;left:0;top:5%;transform:rotate(-9deg)}
-.hf-kolaz .k2{width:55%;right:0;bottom:6%;transform:rotate(7deg)}
-.hf-kolaz .k3{width:35%;right:3%;top:2%;transform:rotate(10deg)}
-.hf-kolaz .pol{width:54%;left:22%;top:11%;transform:rotate(-2.5deg);box-shadow:0 26px 56px rgba(5,9,26,.65)}
+.hf-archiv{display:flex;align-items:center;justify-content:center;gap:clamp(40px,7vw,96px)}
+.hf-pol{flex:none;width:clamp(280px,32vw,390px);height:auto;transform:rotate(-2.5deg);box-shadow:0 26px 56px rgba(5,9,26,.6)}
 .hf-dik .orn{display:block;color:var(--sun);letter-spacing:.5em;font-size:15px;margin-bottom:22px}
 .hf-dik p{margin:0;font-family:var(--serif);font-size:clamp(23px,2.3vw,31px);line-height:1.42;color:var(--cream)}
 .hf-dik b{display:block;margin-top:.28em;font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.12;color:var(--butter)}
-@media (max-width:800px){.hf-archiv{grid-template-columns:1fr;text-align:center}.hf-kolaz{max-width:460px}.hf-kolaz .pol{width:60%;left:19%;top:8%}.hf-dik .orn{letter-spacing:.4em}}
+@media (max-width:800px){.hf-archiv{flex-direction:column;text-align:center}.hf-dik .orn{letter-spacing:.4em}}
 .hf-okno{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(24,20,14,.94);color:#fff}
 .hf-okno[open]{display:flex;align-items:center;justify-content:center}
 .hf-okno::backdrop{background:none}
