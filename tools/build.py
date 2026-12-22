@@ -506,7 +506,6 @@ historicke_fotky = "" if not _s_fotkami else f'''
   <div class="hf-archiv">
     <img class="hf-pol" src="assets/img/historie/milos-bechyne.jpg" width="1000" height="1218" loading="lazy" alt="Miloš Bechyně nad historickými fotografiemi a pohlednicemi ze svého archivu, 2026">
     <div class="hf-dik">
-      <span class="orn" aria-hidden="true">✦ ✦ ✦</span>
       <p>Veškeré fotografie byly poskytnuty z&nbsp;vlastního archivu <b>Miloše Bechyně</b></p>
     </div>
   </div>

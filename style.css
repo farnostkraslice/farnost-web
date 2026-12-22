@@ -722,10 +722,9 @@ img[src$="poute.jpg"]{object-position:72% center}
 .hf-pas{overflow:hidden;padding:clamp(72px,9vw,120px) 0;background:radial-gradient(ellipse 60% 85% at 32% 50%,#34457f 0%,rgba(52,69,127,0) 72%),var(--navy)}
 .hf-archiv{display:flex;align-items:center;justify-content:center;gap:clamp(40px,7vw,96px)}
 .hf-pol{flex:none;width:clamp(280px,32vw,390px);height:auto;transform:rotate(-2.5deg);box-shadow:0 26px 56px rgba(5,9,26,.6)}
-.hf-dik .orn{display:block;color:var(--sun);letter-spacing:.5em;font-size:15px;margin-bottom:22px}
 .hf-dik p{margin:0;font-family:var(--serif);font-size:clamp(23px,2.3vw,31px);line-height:1.42;color:var(--cream)}
 .hf-dik b{display:block;margin-top:.28em;font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.12;color:var(--butter)}
-@media (max-width:800px){.hf-archiv{flex-direction:column;text-align:center}.hf-dik .orn{letter-spacing:.4em}}
+@media (max-width:800px){.hf-archiv{flex-direction:column;text-align:center}}
 .hf-okno{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(24,20,14,.94);color:#fff}
 .hf-okno[open]{display:flex;align-items:center;justify-content:center}
 .hf-okno::backdrop{background:none}
