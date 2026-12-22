@@ -500,6 +500,20 @@ HISTORICKE_FOTKY = {
         ("kostelni-5.jpg", 1220, 1800, "Kostel od hřbitova, 1992"),
         ("kostelni-6.jpg", 1800, 1216, "Interiér s hlavním oltářem, 1992"),
     ],
+    "prebuz": [
+        ("prebuz-1.jpg", 1800, 1139, "Pohled na Přebuz s kostelem, pohlednice „Frühbuss“"),
+        ("prebuz-2.jpg", 1223, 1800, "Pohled do kostela otevřenými dveřmi"),
+        ("prebuz-3.jpg", 1137, 1800, "Oltářní obraz Umučení sv. Bartoloměje, pod ním Pieta"),
+    ],
+    "krasna-lipa": [
+        ("krasna-lipa-1.jpg", 1144, 1800, "Pohled na Krásnou Lípu s kostelem, pohlednice „Markt Schönlind“"),
+        ("krasna-lipa-2.jpg", 1375, 1800, "Kostel od presbytáře"),
+        ("krasna-lipa-3.jpg", 1800, 1142, "Interiér kostela, pohlednice „Inneres d. Kirche in Markt Schönlind“"),
+        ("krasna-lipa-4.jpg", 1800, 1445, "Hlavní oltář a kazatelna"),
+        ("krasna-lipa-5.jpg", 1800, 1785, "Presbytář s hlavním oltářem"),
+        ("krasna-lipa-6.jpg", 1800, 1740, "Kazatelna a boční oltář"),
+        ("krasna-lipa-7.jpg", 1800, 1217, "Hlavní oltář na barevné fotografii"),
+    ],
 }
 
 def galerie_kostela(cid):
