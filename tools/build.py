@@ -458,6 +458,16 @@ HISTORICKE_FOTKY = {
         ("kraslice-7.jpg", 1500, 1800, "Interiér s pohledem k hlavnímu oltáři"),
         ("kraslice-8.jpg", 1433, 1800, "Nástěnná malba Krista s dětmi kolem rozety"),
     ],
+    "jindrichovice": [
+        ("jindrichovice-1.jpg", 1800, 1131, "Kostel od rybníka, kolorovaná pohlednice „Heinrichsgrün i. Erzgeb.“"),
+        ("jindrichovice-2.jpg", 1800, 1139, "Pohled na Jindřichovice s kostelem, pohlednice „Gruß aus Heinrichsgrün“"),
+        ("jindrichovice-3.jpg", 1800, 1258, "Kostel mezi stromy a domy"),
+        ("jindrichovice-4.jpg", 1800, 1303, "Kostel od presbytáře"),
+        ("jindrichovice-5.jpg", 1800, 1313, "Kostel se šindelovou střechou"),
+        ("jindrichovice-6.jpg", 1276, 1800, "Pohled na kostel ze hřbitova"),
+        ("jindrichovice-7.jpg", 1354, 1620, "Kostel na barevné fotografii"),
+        ("jindrichovice-8.jpg", 1312, 1800, "Interiér s hlavním oltářem a kazatelnou"),
+    ],
 }
 
 def galerie_kostela(cid):
