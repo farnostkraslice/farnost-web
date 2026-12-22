@@ -454,7 +454,6 @@ HISTORICKE_FOTKY = {
         ("kraslice-2.jpg", 1800, 1382, "Stavba nového kostela (1893–1896), foto Antonie Schmidt"),
         ("kraslice-3.jpg", 1800, 1364, "Stavba nového kostela (1893–1896)"),
         ("kraslice-4.jpg", 1353, 1800, "Dokončování věže nového kostela"),
-        ("kraslice-5.jpg", 1800, 1362, "Nový kostel, pohled od presbytáře"),
         ("kraslice-6.jpg", 1457, 1800, "Nový kostel, pohled od věže"),
         ("kraslice-7.jpg", 1500, 1800, "Interiér s pohledem k hlavnímu oltáři"),
         ("kraslice-8.jpg", 1433, 1800, "Nástěnná malba Krista s dětmi kolem rozety"),
@@ -503,7 +502,7 @@ historie_body = f'''<section class="page-hero photo-hero" data-line="hero"><div 
     <p>Pojďte s námi sfouknout prach ze starých farních kronik a objevit historii, která vás překvapí!</p>
     <div class="btns"><a class="btn" href="aktuality.html">Aktuality {ARROW}</a><a class="btn ghost" href="kontakty.html">Adresa</a></div>
   </div>
-  <div class="page-hero-img"><img src="assets/img/historie-kraslice-stara2.jpg" alt="Děkanský kostel Nejsvětějšího Těla v Kraslicích"></div>
+  <div class="page-hero-img hero-historie"><img src="assets/img/historie-kraslice-hero.jpg" alt="Historická fotografie kostela Božího Těla v Kraslicích"></div>
 </div></section>
 
 <section class="kronika" data-line="left"><div class="wrap">{SVITEK_FILTR}

@@ -732,3 +732,5 @@ img[src$="poute.jpg"]{object-position:72% center}
 @media (max-width:600px){.hf-fotky{--h:210px}
   .hf-okno img{max-width:calc(100vw - 20px);max-height:calc(100vh - 210px)}.hf-sipka{top:auto;bottom:24px}.hf-sipka.l{left:calc(50% - 60px)}.hf-sipka.r{right:calc(50% - 60px)}}
 @media (prefers-reduced-motion:reduce){.hf-fotky a{transition:none}}
+/* úvodní fotka Historie: věž je na fotce vlevo, proto užší výřez zarovnaný doleva, aby ji oblouk nezakryl */
+@media (min-width:961px){.photo-hero .hero-historie{width:47%}.hero-historie img{object-position:left center}}
