@@ -170,6 +170,10 @@
   addEventListener('load',buildShapes);
   if(document.fonts)document.fonts.ready.then(buildShapes);
   document.querySelectorAll('img').forEach(i=>i.addEventListener('load',relayout));
+  // obsah může změnit výšku i později (načtení plakátu, rozbalení textu, přihláška) – kostelík se vždy přepočítá
+  const obsah=document.querySelector('main');
+  if(obsah&&window.ResizeObserver){let vyska=0;
+    new ResizeObserver(()=>{const v=obsah.offsetHeight;if(Math.abs(v-vyska)>1){vyska=v;relayout()}}).observe(obsah)}
   buildShapes();onScrollHeader();
 
   // ---------- Historie: svitky kroniky se po kliknutí rozbalí ----------
