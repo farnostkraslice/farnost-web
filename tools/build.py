@@ -501,6 +501,8 @@ historicke_fotky = "" if not _s_fotkami else f'''
     <p class="lead">Klikněte na fotografii a zvětší se.</p>
   </div>
   {"".join(galerie_kostela(c) for c in _s_fotkami)}
+</div></section>
+<section class="hf-pas bg-navy" data-line="left"><div class="wrap">
   <div class="hf-archiv">
     <img src="assets/img/historie/milos-bechyne.jpg" width="1000" height="1218" loading="lazy" alt="Miloš Bechyně nad historickými fotografiemi a pohlednicemi ze svého archivu, 2026">
     <p>Veškeré fotografie byly poskytnuty z&nbsp;vlastního archivu Miloše Bechyně.</p>
