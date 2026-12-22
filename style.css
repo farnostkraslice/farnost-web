@@ -718,6 +718,10 @@ img[src$="poute.jpg"]{object-position:72% center}
 .hf-fotky a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .hf-fotky img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover}
 .hf-fotky figcaption{font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:9px}
+.hf-archiv{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,64px);margin-top:clamp(56px,7vw,90px);padding-top:clamp(48px,6vw,72px);border-top:1px solid rgba(24,35,71,.12)}
+.hf-archiv img{flex:none;width:min(320px,78vw);height:auto;transform:rotate(-2.5deg);box-shadow:0 14px 34px rgba(70,45,15,.24)}
+.hf-archiv p{max-width:380px;margin:0;font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);line-height:1.4;color:var(--navy)}
+@media (max-width:700px){.hf-archiv{flex-direction:column;text-align:center}}
 .hf-okno{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(24,20,14,.94);color:#fff}
 .hf-okno[open]{display:flex;align-items:center;justify-content:center}
 .hf-okno::backdrop{background:none}
