@@ -74,6 +74,12 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
 .mass .btn{margin-bottom:2px}
 .x{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:6px 8px;border-radius:8px}
 .x:hover{background:#f3f3f3;color:var(--red)}
+/* archiv proběhlých */
+.archiv{margin-top:34px;border-top:1px solid rgba(24,35,71,.14);padding-top:6px}
+.archiv>summary{cursor:pointer;padding:14px 4px;font-weight:700;font-size:16px;color:var(--navy)}
+.archiv>summary:hover{text-decoration:underline}
+.archiv>summary span{display:inline-block;min-width:26px;padding:2px 8px;margin-left:6px;border-radius:999px;background:#fff;font-size:13px;text-align:center}
+.archiv-pozn{font-size:14px;color:var(--muted);margin:0 4px 14px}
 /* ukládací lišta */
 .save{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid rgba(24,35,71,.1);box-shadow:0 -12px 30px -24px rgba(24,35,71,.5)}
 .save .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
@@ -118,13 +124,13 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
 
   <main>
     <section id="tab-akce">
-      <div class="intro"><div><h2>Aktuality</h2><p>Akce, které proběhly, se na webu skryjí samy. Pořadí nehraje roli, web je seřadí podle data.</p></div>
+      <div class="intro"><div><h2>Aktuality</h2><p>Akce, které proběhly, se na webu skryjí samy a tady se přesunou dolů do archivu.</p></div>
         <button class="btn" id="addAkce" type="button">+ Přidat akci</button></div>
       <div id="akceList"></div>
     </section>
 
     <section id="tab-porad" class="hidden">
-      <div class="intro"><div><h2>Pořad měsíce</h2><p>Každý den s bohoslužbou zvlášť. Proběhlé dny se na webu skryjí samy.</p></div>
+      <div class="intro"><div><h2>Pořad měsíce</h2><p>Každý den s bohoslužbou zvlášť. Proběhlé dny se na webu skryjí samy a tady se přesunou dolů do archivu.</p></div>
         <button class="btn" id="addDen" type="button">+ Přidat den</button></div>
       <div class="card"><div class="grid">
         <label class="f c6">Nadpis<input id="pNazev" placeholder="např. Advent a Vánoce 2026"></label>
@@ -135,7 +141,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     </section>
 
     <section id="tab-poute" class="hidden">
-      <div class="intro"><div><h2>Poutě</h2><p>Každá pouť zvlášť. Proběhlé poutě se na webu skryjí samy, web je seřadí podle data.</p></div>
+      <div class="intro"><div><h2>Poutě</h2><p>Každá pouť zvlášť. Proběhlé poutě se na webu skryjí samy a tady se přesunou dolů do archivu.</p></div>
         <button class="btn" id="addPout" type="button">+ Přidat pouť</button></div>
       <div class="card"><div class="grid">
         <label class="f c6">Nadpis<input id="poNazev" placeholder="např. Poutě 2027"></label>
@@ -160,7 +166,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString('sv-SE'); // místní datum RRRR-MM-DD
   const D = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
   let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, mista = [], otevrene = new WeakSet(), tab = 'akce', dirty = false;
 
@@ -248,12 +254,22 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           <div class="acts"><button class="btn small" type="button" data-open>Upravit</button><button class="btn danger small" type="button" data-del>Smazat ${co}</button></div>
         </div>`;
 
+  /* ---------- nadcházející nahoře, proběhlé samy dolů do archivu (od nejnovější) ---------- */
+  const archiv = {};
+  function vypis(L, polozky, karta, k, popis, prazdno) {
+    const datum = (i) => String(polozky[i].datum || '9'), past = (i) => !!polozky[i].datum && polozky[i].datum < today;
+    const vse = polozky.map((_, i) => i).sort((x, y) => datum(x).localeCompare(datum(y)));
+    const dalsi = vse.filter((i) => !past(i)), stare = vse.filter(past).reverse();
+    if (stare.some((i) => otevrene.has(polozky[i]))) archiv[k] = true;
+    L.innerHTML = (dalsi.length ? dalsi.map(karta).join('') : `<p class="empty">${prazdno}</p>`)
+      + (stare.length ? `<details class="archiv" data-archiv="${k}"${archiv[k] ? ' open' : ''}><summary>${popis} <span>${stare.length}</span></summary><p class="archiv-pozn">Na webu už nejsou vidět. Zůstávají tu, dokud je nesmažete.</p>${stare.map(karta).join('')}</details>` : '');
+  }
+  document.addEventListener('click', (e) => { const x = e.target.closest('.archiv>summary'); if (x) archiv[x.parentNode.dataset.archiv] = !x.parentNode.open; });
+
   /* ---------- aktuality ---------- */
   function renderAkce() {
     const L = $('#akceList');
-    const order = akce.map((a, i) => i).sort((x, y) => String(akce[x].datum || '9').localeCompare(String(akce[y].datum || '9')));
-    if (!akce.length) { L.innerHTML = '<p class="empty">Zatím žádné akce. Přidejte první tlačítkem „+ Přidat akci“.</p>'; return; }
-    L.innerHTML = order.map((i) => { const a = akce[i]; const past = a.datum && a.datum < today;
+    vypis(L, akce, (i) => { const a = akce[i]; const past = a.datum && a.datum < today;
       if (!otevrene.has(a)) return `<div class="card${past ? ' past' : ''}" data-i="${i}">${souhrn(a, past, 'Nová akce', 'akci')}</div>`;
       return `
       <div class="card open" data-i="${i}">
@@ -274,7 +290,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           </div>
         </div>
         <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat akci</button><button class="btn small" type="button" data-close>Hotovo, sbalit</button></div>
-      </div>`; }).join('');
+      </div>`; }, 'akce', 'Archiv proběhlých akcí', 'Žádné nadcházející akce. Přidejte další tlačítkem „+ Přidat akci“.');
   }
   $('#akceList').addEventListener('input', (e) => { const c = e.target.closest('[data-i]'); if (!c || !e.target.dataset.k) return; const o = akce[+c.dataset.i]; o[e.target.dataset.k] = e.target.value; prevezmi(o, e.target, c, 'adresa', 'k'); touch(); });
   $('#akceList').addEventListener('change', async (e) => {
@@ -318,9 +334,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   function renderPorad() {
     $('#pNazev').value = porad.nazev; $('#pPozn').value = porad.poznamka;
     const L = $('#dnyList');
-    const order = porad.dny.map((d, i) => i).sort((x, y) => String(porad.dny[x].datum || '9').localeCompare(String(porad.dny[y].datum || '9')));
-    if (!porad.dny.length) { L.innerHTML = '<p class="empty">Zatím žádné dny. Přidejte první tlačítkem „+ Přidat den“.</p>'; return; }
-    L.innerHTML = order.map((i) => { const d = porad.dny[i]; const past = d.datum && d.datum < today;
+    vypis(L, porad.dny, (i) => { const d = porad.dny[i]; const past = d.datum && d.datum < today;
       const wd = d.datum ? new Date(d.datum + 'T00:00').toLocaleDateString('cs-CZ', { weekday: 'long' }) : '';
       return `<div class="card${past ? ' past' : ''}" data-d="${i}">
         <span class="tag${past ? ' past' : ''}">${d.datum ? (past ? 'Proběhlo · ' : '') + wd + ' ' + D(d.datum) : 'Nový den'}</span>
@@ -337,7 +351,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           <button class="x" type="button" title="Smazat bohoslužbu" data-delb>✕</button>
         </div>`).join('')}
         <div class="row-actions" style="justify-content:flex-start"><button class="btn ghost small" type="button" data-addb>+ Přidat bohoslužbu</button></div>
-      </div>`; }).join('');
+      </div>`; }, 'porad', 'Archiv proběhlých dnů', 'Žádné nadcházející dny. Přidejte další tlačítkem „+ Přidat den“.');
   }
   $('#pNazev').addEventListener('input', (e) => { porad.nazev = e.target.value; touch(); });
   $('#pPozn').addEventListener('input', (e) => { porad.poznamka = e.target.value; touch(); });
@@ -361,9 +375,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   function renderPoute() {
     $('#poNazev').value = poute.nazev; $('#poPozn').value = poute.poznamka;
     const P = poute.poute, L = $('#pouteList');
-    const order = P.map((a, i) => i).sort((x, y) => String(P[x].datum || '9').localeCompare(String(P[y].datum || '9')));
-    if (!P.length) { L.innerHTML = '<p class="empty">Zatím žádné poutě. Přidejte první tlačítkem „+ Přidat pouť“.</p>'; return; }
-    L.innerHTML = order.map((i) => { const a = P[i]; const past = a.datum && a.datum < today;
+    vypis(L, P, (i) => { const a = P[i]; const past = a.datum && a.datum < today;
       if (!otevrene.has(a)) return `<div class="card${past ? ' past' : ''}" data-p="${i}">${souhrn(a, past, 'Nová pouť', 'pouť')}</div>`;
       return `
       <div class="card open" data-p="${i}">
@@ -383,7 +395,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           </div>
         </div>
         <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat pouť</button><button class="btn small" type="button" data-close>Hotovo, sbalit</button></div>
-      </div>`; }).join('');
+      </div>`; }, 'poute', 'Archiv proběhlých poutí', 'Žádné nadcházející poutě. Přidejte další tlačítkem „+ Přidat pouť“.');
   }
   $('#poNazev').addEventListener('input', (e) => { poute.nazev = e.target.value; touch(); });
   $('#poPozn').addEventListener('input', (e) => { poute.poznamka = e.target.value; touch(); });
