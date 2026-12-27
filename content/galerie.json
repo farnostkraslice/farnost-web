@@ -1,0 +1,152 @@
+{
+ "galerie": [
+  {
+   "nazev": "Pingpongový turnaj",
+   "datum": "2026-12-26",
+   "misto": "Jindřichovice",
+   "popis": "Turnaj družstev o putovní Pohár sv. Martina.",
+   "fotky": [
+    {
+     "url": "/assets/img/galerie/pingpong-2026-1.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-1-m.jpg",
+     "w": 1800,
+     "h": 1350,
+     "popis": "Společná fotografie na závěr turnaje"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-2.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-2-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": "S putovním pohárem sv. Martina"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-3.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-3-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": "Putovní pohár sv. Martina ve stolním tenise"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-4.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-4-m.jpg",
+     "w": 1800,
+     "h": 1350,
+     "popis": "Medaile pro vítěze"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-5.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-5-m.jpg",
+     "w": 1600,
+     "h": 1200,
+     "popis": "Diváci u stolu"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-6.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-6-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-7.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-7-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-8.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-8-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-9.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-9-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": "Předávání medailí"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-10.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-10-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-11.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-11-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-12.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-12-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-13.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-13-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-14.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-14-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-15.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-15-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": "Předávání medailí"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-16.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-16-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-17.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-17-m.jpg",
+     "w": 1350,
+     "h": 1800,
+     "popis": ""
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-18.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-18-m.jpg",
+     "w": 1800,
+     "h": 1350,
+     "popis": "Vánoční cukroví"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-19.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-19-m.jpg",
+     "w": 1800,
+     "h": 1350,
+     "popis": "Vánoční cukroví"
+    },
+    {
+     "url": "/assets/img/galerie/pingpong-2026-20.jpg",
+     "mala": "/assets/img/galerie/pingpong-2026-20-m.jpg",
+     "w": 1800,
+     "h": 1350,
+     "popis": "Občerstvení pro hráče"
+    }
+   ]
+  }
+ ]
+}

@@ -1,17 +1,16 @@
 // Farnost Kraslice – data webu a administrace (Netlify Functions v2 + Netlify Blobs).
-// Veřejné: GET  /api/data/akce | porad | poute     – aktuální obsah (404 = web použije content/*.json)
+// Veřejné: GET  /api/data/akce | porad | poute | mista | galerie – aktuální obsah (404 = web použije content/*.json)
 //          GET  /api/soubor/<klic>                 – nahraný plakát
 // Admin:   POST /api/admin/login {heslo}           – heslo (proměnná ADMIN_PASSWORD) -> cookie
 //          POST /api/admin/logout, GET /api/admin/check
-//          PUT  /api/admin/data/akce | porad | poute– uložit obsah (předchozí verze se uchovávají)
+//          PUT  /api/admin/data/… (stejné klíče) – uložit obsah (předchozí verze se uchovávají)
 //          POST /api/admin/upload                  – nahrát obrázek (multipart, pole "soubor")
 import { getStore } from "@netlify/blobs";
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 export const config = { path: "/api/*" };
 
-const KLICE = ["akce", "porad", "poute", "mista"];
-const MAX_JSON = 300 * 1024;
+const MAX_JSON = 1024 * 1024;
 const MAX_IMG = 6 * 1024 * 1024;
 const IMG_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 const SESSION_HOURS = 12;
@@ -101,7 +100,18 @@ function cistiMista(d) {
     .map((m) => ({ nazev: t(m.nazev, 120), adresa: t(m.adresa, 200) })).filter((m) => m.nazev);
   return { mista };
 }
-const CISTI = { akce: cistiAkce, porad: cistiPorad, poute: cistiPoute, mista: cistiMista };
+// fotka z galerie: nahraná v administraci (/api/soubor/…) nebo součást webu (/assets/img/galerie/…)
+const fotka = (v) => { const s = t(v, 300); return /^\/(assets\/img\/galerie|api\/soubor)\/[\w.\-]+$/.test(s) ? s : ""; };
+const rozmer = (v) => Math.min(20000, Math.max(0, Math.round(Number(v)) || 0));
+function cistiGalerie(d) {
+  const galerie = (Array.isArray(d?.galerie) ? d.galerie : []).slice(0, 300).map((a) => ({
+    nazev: t(a.nazev, 200), datum: datum(a.datum), misto: t(a.misto, 200), popis: t(a.popis, 1000),
+    fotky: (Array.isArray(a.fotky) ? a.fotky : []).slice(0, 200)
+      .map((f) => ({ url: fotka(f.url), mala: fotka(f.mala), w: rozmer(f.w), h: rozmer(f.h), popis: t(f.popis, 200) })).filter((f) => f.url),
+  })).filter((a) => a.nazev && a.datum);
+  return { galerie };
+}
+const CISTI = { akce: cistiAkce, porad: cistiPorad, poute: cistiPoute, mista: cistiMista, galerie: cistiGalerie };
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -109,7 +119,7 @@ export default async (req) => {
   const m = req.method;
 
   // veřejná data
-  let r = path.match(/^\/api\/data\/(akce|porad|poute|mista)$/);
+  let r = path.match(/^\/api\/data\/(akce|porad|poute|mista|galerie)$/);
   if (r && m === "GET") {
     const d = await obsah().get(r[1], { type: "json" });
     return d ? json(d) : json({ error: "Zatím nic uloženo." }, 404);
@@ -143,7 +153,7 @@ export default async (req) => {
   if (!verify(cookieOf(req))) return json({ error: "Nejste přihlášená." }, 401);
   if (path === "/api/admin/check") return json({ ok: true });
 
-  r = path.match(/^\/api\/admin\/data\/(akce|porad|poute|mista)$/);
+  r = path.match(/^\/api\/admin\/data\/(akce|porad|poute|mista|galerie)$/);
   if (r && m === "PUT") {
     const raw = await req.text();
     if (raw.length > MAX_JSON) return json({ error: "Obsah je moc velký." }, 413);

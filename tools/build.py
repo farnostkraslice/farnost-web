@@ -978,45 +978,7 @@ cookies_body = f'''<section class="page-hero" data-line="hero"><div class="wrap"
 # =====================================================================
 # GALERIE (záložky Historie a Akce)
 # =====================================================================
-# Akce od nejnovější. Fotky v assets/img/galerie/: "x.jpg" (max. 1800 px) + zmenšenina "x-m.jpg" (výška 640 px).
-# Položka fotky = (soubor, šířka, výška, popisek nebo "").
-GALERIE_AKCE = [
-    ("pingpong-2026", "Pingpongový turnaj", "Fotografie z konané akce · sobota 26. prosince 2026 · Jindřichovice", [
-        ("pingpong-2026-1.jpg", 1800, 1350, "Společná fotografie na závěr turnaje"),
-        ("pingpong-2026-2.jpg", 1350, 1800, "S putovním pohárem sv. Martina"),
-        ("pingpong-2026-3.jpg", 1350, 1800, "Putovní pohár sv. Martina ve stolním tenise"),
-        ("pingpong-2026-4.jpg", 1800, 1350, "Medaile pro vítěze"),
-        ("pingpong-2026-5.jpg", 1600, 1200, "Diváci u stolu"),
-        ("pingpong-2026-6.jpg", 1350, 1800, ""),
-        ("pingpong-2026-7.jpg", 1350, 1800, ""),
-        ("pingpong-2026-8.jpg", 1350, 1800, ""),
-        ("pingpong-2026-9.jpg", 1350, 1800, "Předávání medailí"),
-        ("pingpong-2026-10.jpg", 1350, 1800, ""),
-        ("pingpong-2026-11.jpg", 1350, 1800, ""),
-        ("pingpong-2026-12.jpg", 1350, 1800, ""),
-        ("pingpong-2026-13.jpg", 1350, 1800, ""),
-        ("pingpong-2026-14.jpg", 1350, 1800, ""),
-        ("pingpong-2026-15.jpg", 1350, 1800, "Předávání medailí"),
-        ("pingpong-2026-16.jpg", 1350, 1800, ""),
-        ("pingpong-2026-17.jpg", 1350, 1800, ""),
-        ("pingpong-2026-18.jpg", 1800, 1350, "Vánoční cukroví"),
-        ("pingpong-2026-19.jpg", 1800, 1350, "Vánoční cukroví"),
-        ("pingpong-2026-20.jpg", 1800, 1350, "Občerstvení pro hráče"),
-    ]),
-]
-
-def galerie_akce(aid, nazev, podtitul, seznam):
-    fotky = ""
-    for soubor, w, h, popis in seznam:
-        cap = f"<figcaption>{html.escape(popis)}</figcaption>" if popis else ""
-        fotky += f'''
-      <figure style="--r:{w / h:.3f}"><a href="assets/img/galerie/{soubor}" data-foto data-popis="{html.escape(popis, quote=True)}"><img src="assets/img/galerie/{soubor.replace(".jpg", "-m.jpg")}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(f"{popis or 'Fotografie z akce'} – {nazev}", quote=True)}"></a>{cap}</figure>'''
-    return f'''<div class="hf-kostel" id="akce-{aid}">
-    <h2>{nazev}</h2><p class="hf-sub">{podtitul}</p>
-    <div class="hf-fotky">{fotky}
-    </div>
-  </div>'''
-
+# Akce s fotkami mění administrace (/admin → Galerie), výchozí data content/galerie.json; vykresluje je main.js.
 galerie_body = f'''<section class="page-hero gal-hero" data-line="hero"><div class="wrap center">
   <span class="eyebrow">Galerie</span>
   <h1>Fotogalerie</h1>
@@ -1031,7 +993,8 @@ galerie_body = f'''<section class="page-hero gal-hero" data-line="hero"><div cla
     {"".join(galerie_kostela(c) for c in _s_fotkami)}
   </div>
   <div id="panel-akce" role="tabpanel" aria-labelledby="tab-akce" hidden>
-    {"".join(galerie_akce(*a) for a in GALERIE_AKCE)}
+    <p class="center gal-uvod">Vyberte akci a zobrazí se fotografie z ní.</p>
+    <div class="ga-list" data-galerie-akce><p class="empty">Načítám galerii…</p></div>
   </div>
 </div>
   <div class="church-spot" aria-hidden="true"></div>

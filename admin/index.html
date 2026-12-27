@@ -80,6 +80,14 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
 .archiv>summary:hover{text-decoration:underline}
 .archiv>summary span{display:inline-block;min-width:26px;padding:2px 8px;margin-left:6px;border-radius:999px;background:#fff;font-size:13px;text-align:center}
 .archiv-pozn{font-size:14px;color:var(--muted);margin:0 4px 14px}
+/* galerie */
+.fotky{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
+.fo{background:var(--cream);border-radius:12px;padding:8px}
+.fo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.fo input{width:100%;margin-top:8px;font-size:13px;padding:7px 9px}
+.fo .ov{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:12px;color:var(--muted)}
+.fo .x{font-size:16px;padding:4px 7px}
+.fo .x:disabled{opacity:.25;cursor:default}
 /* ukládací lišta */
 .save{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid rgba(24,35,71,.1);box-shadow:0 -12px 30px -24px rgba(24,35,71,.5)}
 .save .in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
@@ -116,6 +124,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
       <button class="tab" role="tab" data-tab="akce" aria-selected="true">Aktuality</button>
       <button class="tab" role="tab" data-tab="porad" aria-selected="false">Pořad měsíce</button>
       <button class="tab" role="tab" data-tab="poute" aria-selected="false">Poutě</button>
+      <button class="tab" role="tab" data-tab="galerie" aria-selected="false">Galerie</button>
       <button class="tab" role="tab" data-tab="mista" aria-selected="false">Místa</button>
       <a class="tab" href="/" target="_blank" rel="noopener">Web ↗</a>
       <button class="tab" id="logout">Odhlásit</button>
@@ -151,6 +160,12 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
       <div class="row-actions"><button class="btn danger small" id="delPastPoute" type="button">Smazat proběhlé poutě</button></div>
     </section>
 
+    <section id="tab-galerie" class="hidden">
+      <div class="intro"><div><h2>Galerie</h2><p>Akce a fotografie z nich. Na webu jsou na stránce Galerie v záložce Akce, od nejnovější.</p></div>
+        <button class="btn" id="addGal" type="button">+ Přidat akci s fotkami</button></div>
+      <div id="galList"></div>
+    </section>
+
     <section id="tab-mista" class="hidden">
       <div class="intro"><div><h2>Místa</h2><p>Kostely a další místa, která se nabízejí při psaní místa u aktualit, ohlášek i poutí. Po výběru místa se adresa vyplní sama.</p></div>
         <button class="btn" id="addMisto" type="button">+ Přidat místo</button></div>
@@ -168,7 +183,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = new Date().toLocaleDateString('sv-SE'); // místní datum RRRR-MM-DD
   const D = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
-  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, mista = [], otevrene = new WeakSet(), tab = 'akce', dirty = false;
+  let akce = [], porad = { nazev: '', poznamka: '', dny: [] }, poute = { nazev: '', poznamka: '', poute: [] }, mista = [], galerie = [], nahravam = 0, otevrene = new WeakSet(), tab = 'akce', dirty = false;
 
   const api = async (path, opts = {}) => {
     const r = await fetch(path, { credentials: 'same-origin', ...opts });
@@ -189,12 +204,13 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   function showLogin(t = '') { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#loginMsg').textContent = t; $('#heslo').focus(); }
   async function start() {
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-    const [a, p, po, mi] = await Promise.all([load('akce'), load('porad'), load('poute'), load('mista')]);
+    const [a, p, po, mi, ga] = await Promise.all([load('akce'), load('porad'), load('poute'), load('mista'), load('galerie')]);
+    galerie = (ga.galerie || []).map((x) => ({ ...x, fotky: (x.fotky || []).map((f) => ({ ...f })) }));
     mista = (mi.mista || []).map((x) => ({ ...x }));
     akce = (a.akce || []).map((x) => ({ ...x }));
     porad = { nazev: p.nazev || '', poznamka: p.poznamka || '', dny: (p.dny || []).map((d) => ({ ...d, bohosluzby: (d.bohosluzby || []).map((b) => ({ ...b })) })) };
     poute = { nazev: po.nazev || '', poznamka: po.poznamka || '', poute: (po.poute || []).map((x) => ({ ...x })) };
-    renderMista(); renderAkce(); renderPorad(); renderPoute(); dirty = false; setMsg('Změny se na webu objeví až po uložení.');
+    renderMista(); renderAkce(); renderPorad(); renderPoute(); renderGalerie(); dirty = false; setMsg('Změny se na webu objeví až po uložení.');
   }
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault(); $('#loginMsg').textContent = '';
@@ -208,7 +224,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   document.querySelectorAll('.tab[data-tab]').forEach((b) => b.addEventListener('click', () => {
     tab = b.dataset.tab;
     document.querySelectorAll('.tab[data-tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
-    $('#tab-akce').classList.toggle('hidden', tab !== 'akce'); $('#tab-porad').classList.toggle('hidden', tab !== 'porad'); $('#tab-poute').classList.toggle('hidden', tab !== 'poute'); $('#tab-mista').classList.toggle('hidden', tab !== 'mista');
+    $('#tab-akce').classList.toggle('hidden', tab !== 'akce'); $('#tab-porad').classList.toggle('hidden', tab !== 'porad'); $('#tab-poute').classList.toggle('hidden', tab !== 'poute'); $('#tab-mista').classList.toggle('hidden', tab !== 'mista'); $('#tab-galerie').classList.toggle('hidden', tab !== 'galerie');
   }));
 
   /* ---------- místa (nabídka při psaní místa + adresa) ---------- */
@@ -251,7 +267,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
           ${a.plakat ? `<img src="${esc(a.plakat)}" alt="">` : '<div class="none">bez plakátu</div>'}
           <div><span class="tag${past ? ' past' : ''}">${a.datum ? (past ? 'Proběhlo · ' : '') + D(a.datum) + (a.cas ? ' · ' + esc(a.cas) : '') : nova}</span>
             <h3>${esc(a.nazev) || '<i>bez názvu</i>'}</h3>${a.misto ? `<p>${esc(a.misto)}</p>` : ''}</div>
-          <div class="acts"><button class="btn small" type="button" data-open>Upravit</button><button class="btn danger small" type="button" data-del>Smazat ${co}</button></div>
+          <div class="acts">${past ? '<button class="btn ghost small" type="button" data-dogal>Přidat fotky</button>' : ''}<button class="btn small" type="button" data-open>Upravit</button><button class="btn danger small" type="button" data-del>Smazat ${co}</button></div>
         </div>`;
 
   /* ---------- nadcházející nahoře, proběhlé samy dolů do archivu (od nejnovější) ---------- */
@@ -306,6 +322,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   });
   $('#akceList').addEventListener('click', (e) => {
     const c = e.target.closest('[data-i]'); if (!c) return; const i = +c.dataset.i;
+    if (e.target.matches('[data-dogal]')) { doGalerie(akce[i]); return; }
     if (e.target.matches('[data-open]')) { otevrene.add(akce[i]); renderAkce(); $('#akceList [data-i="' + i + '"] input').focus(); return; }
     if (e.target.matches('[data-close]')) { otevrene.delete(akce[i]); renderAkce(); $('#akceList [data-i="' + i + '"]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (e.target.matches('[data-del]') && confirm(`Smazat akci „${akce[i].nazev || 'bez názvu'}“? (Na webu zmizí až po uložení.)`)) { akce.splice(i, 1); touch(); renderAkce(); }
@@ -413,6 +430,7 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   });
   $('#pouteList').addEventListener('click', (e) => {
     const c = e.target.closest('[data-p]'); if (!c) return; const i = +c.dataset.p, P = poute.poute;
+    if (e.target.matches('[data-dogal]')) { doGalerie(P[i]); return; }
     if (e.target.matches('[data-open]')) { otevrene.add(P[i]); renderPoute(); $('#pouteList [data-p="' + i + '"] input').focus(); return; }
     if (e.target.matches('[data-close]')) { otevrene.delete(P[i]); renderPoute(); $('#pouteList [data-p="' + i + '"]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (e.target.matches('[data-del]') && confirm(`Smazat pouť „${P[i].nazev || 'bez názvu'}“? (Na webu zmizí až po uložení.)`)) { P.splice(i, 1); touch(); renderPoute(); }
@@ -421,8 +439,97 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
   $('#addPout').addEventListener('click', () => { const n = { nazev: '', datum: '', cas: '', misto: '', popis: '' }; otevrene.add(n); poute.poute.push(n); touch(); renderPoute(); const c = $('#pouteList [data-p="' + (poute.poute.length - 1) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.querySelector('input').focus(); });
   $('#delPastPoute').addEventListener('click', () => { const n = poute.poute.filter((a) => a.datum && a.datum < today).length; if (!n) return alert('Žádné proběhlé poutě tu nejsou.'); if (confirm(`Smazat ${n} proběhlých poutí?`)) { poute.poute = poute.poute.filter((a) => !(a.datum && a.datum < today)); touch(); renderPoute(); } });
 
+  /* ---------- galerie: akce s fotografiemi ---------- */
+  function renderGalerie() {
+    const L = $('#galList');
+    if (!galerie.length) { L.innerHTML = '<p class="empty">Zatím žádné akce. Přidejte první tlačítkem „+ Přidat akci s fotkami“.</p>'; return; }
+    const order = galerie.map((_, i) => i).sort((x, y) => String(galerie[y].datum || '9').localeCompare(String(galerie[x].datum || '9')));
+    L.innerHTML = order.map((i) => { const a = galerie[i], n = a.fotky.length;
+      if (!otevrene.has(a)) return `<div class="card" data-g="${i}"><div class="sum">
+          ${n ? `<img src="${esc(a.fotky[0].mala || a.fotky[0].url)}" alt="">` : '<div class="none">bez fotek</div>'}
+          <div><span class="tag">${a.datum ? D(a.datum) : 'Bez data'} · fotek: ${n}</span><h3>${esc(a.nazev) || '<i>bez názvu</i>'}</h3>${a.misto ? `<p>${esc(a.misto)}</p>` : ''}</div>
+          <div class="acts"><button class="btn small" type="button" data-open>Upravit a přidat fotky</button><button class="btn danger small" type="button" data-del>Smazat akci</button></div>
+        </div></div>`;
+      return `<div class="card open" data-g="${i}">
+        <span class="tag">${a.datum ? D(a.datum) : 'Nová akce'} · fotek: ${n}</span>
+        <div class="grid">
+          <label class="f c4">Název akce *<input data-k="nazev" value="${esc(a.nazev)}" placeholder="např. Farní ples"></label>
+          <label class="f c2">Datum *<input type="date" data-k="datum" value="${esc(a.datum)}"></label>
+          <label class="f c6">Místo<input data-k="misto" list="mistaDL" autocomplete="off" value="${esc(a.misto)}" placeholder="Kraslice"></label>
+          <label class="f c6">Krátký popis (nepovinné)<input data-k="popis" value="${esc(a.popis)}"></label>
+          <div class="c6">
+            <label class="btn ghost small">+ Nahrát fotky<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-fotky hidden></label>
+            <span class="msg" data-upmsg>Můžete vybrat víc fotek najednou. První fotka je titulní.</span>
+            <div class="fotky">${a.fotky.map((f, j) => `<div class="fo" data-f="${j}"><img src="${esc(f.mala || f.url)}" alt="" loading="lazy">
+              <input data-fp value="${esc(f.popis)}" placeholder="popisek (nepovinné)" aria-label="Popisek fotky ${j + 1}">
+              <div class="ov"><button class="x" type="button" data-vlevo title="Posunout dopředu" aria-label="Posunout dopředu"${j ? '' : ' disabled'}>←</button><span>${j ? j + 1 : 'titulní'}</span><button class="x" type="button" data-vpravo title="Posunout dozadu" aria-label="Posunout dozadu"${j < n - 1 ? '' : ' disabled'}>→</button><button class="x" type="button" data-delf title="Odebrat fotku" aria-label="Odebrat fotku">✕</button></div></div>`).join('')}</div>
+          </div>
+        </div>
+        <div class="row-actions"><button class="btn danger small" type="button" data-del>Smazat akci</button><button class="btn small" type="button" data-close>Hotovo, sbalit</button></div>
+      </div>`; }).join('');
+  }
+  function ukazGal(a) { renderGalerie(); const c = $('#galList [data-g="' + galerie.indexOf(a) + '"]'); c.scrollIntoView({ behavior: 'smooth', block: 'start' }); return c; }
+  function novaGal(n) { otevrene.add(n); galerie.push(n); touch(); ukazGal(n).querySelector('input').focus(); }
+  // z proběhlé akce nebo pouti založí akci v galerii (nebo otevře tu, která už existuje)
+  function doGalerie(a) {
+    $('.tab[data-tab="galerie"]').click();
+    const je = galerie.find((g) => g.datum === a.datum);
+    if (je) { otevrene.add(je); ukazGal(je); return; }
+    novaGal({ nazev: a.nazev || '', datum: a.datum || '', misto: a.misto || '', popis: '', fotky: [] });
+  }
+  $('#addGal').addEventListener('click', () => novaGal({ nazev: '', datum: '', misto: '', popis: '', fotky: [] }));
+  $('#galList').addEventListener('input', (e) => {
+    const c = e.target.closest('[data-g]'); if (!c) return; const a = galerie[+c.dataset.g];
+    if (e.target.dataset.k) { a[e.target.dataset.k] = e.target.value; touch(); }
+    if (e.target.matches('[data-fp]')) { a.fotky[+e.target.closest('[data-f]').dataset.f].popis = e.target.value; touch(); }
+  });
+  // z jedné fotky připraví velkou verzi (delší strana max. 1800 px) a náhled (výška 640 px)
+  function naJpg(img, s) {
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
+    return new Promise((res, rej) => cv.toBlob((b) => (b ? res({ b, w: cv.width, h: cv.height }) : rej(new Error('Fotku se nepodařilo zpracovat.'))), 'image/jpeg', 0.84));
+  }
+  async function nahrajFotku(file) {
+    const u = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const o = new Image(); o.onload = () => res(o); o.onerror = () => rej(new Error('Nejde otevřít, použijte JPG nebo PNG.')); o.src = u; });
+      const velka = await naJpg(img, Math.min(1, 1800 / Math.max(img.width, img.height))), mala = await naJpg(img, Math.min(1, 640 / img.height));
+      const posli = async (x) => { const fd = new FormData(); fd.append('soubor', new File([x.b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })); return (await api('/api/admin/upload', { method: 'POST', body: fd })).url; };
+      const [url, m] = await Promise.all([posli(velka), posli(mala)]);
+      return { url, mala: m, w: velka.w, h: velka.h, popis: '' };
+    } finally { URL.revokeObjectURL(u); }
+  }
+  $('#galList').addEventListener('change', async (e) => {
+    const c = e.target.closest('[data-g]'); if (!c) return;
+    if (!e.target.matches('[data-fotky]') || !e.target.files.length) return;
+    const a = galerie[+c.dataset.g], soubory = [...e.target.files], chyby = []; let hotovo = 0;
+    nahravam++;
+    for (const f of soubory) {
+      const t = `Nahrávám fotku ${hotovo + chyby.length + 1} z ${soubory.length}…`; setMsg(t);
+      const m = $('#galList [data-g="' + galerie.indexOf(a) + '"] [data-upmsg]'); if (m) m.textContent = t;
+      try { a.fotky.push(await nahrajFotku(f)); hotovo++; }
+      catch (err) { if (err.message === '401') { nahravam--; return; } chyby.push(`${f.name}: ${err.message}`); }
+    }
+    nahravam--; if (hotovo) touch(); renderGalerie();
+    if (chyby.length) setMsg(`Nahráno ${hotovo} z ${soubory.length}. Nepovedlo se: ${chyby.join(' ')}`, 'err');
+    else setMsg(`Nahráno, fotek: ${hotovo}. Teď klikněte na „Uložit na web“.`);
+  });
+  $('#galList').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-g]'); if (!c) return; const i = +c.dataset.g, a = galerie[i], F = a.fotky;
+    if (e.target.matches('[data-open]')) { otevrene.add(a); ukazGal(a); return; }
+    if (e.target.matches('[data-close]')) { otevrene.delete(a); ukazGal(a); return; }
+    if (e.target.matches('[data-del]')) { if (confirm(`Smazat z galerie akci „${a.nazev || 'bez názvu'}“ i s fotkami (${F.length})? (Na webu zmizí až po uložení.)`)) { galerie.splice(i, 1); touch(); renderGalerie(); } return; }
+    const fo = e.target.closest('[data-f]'); if (!fo) return; const j = +fo.dataset.f;
+    if (e.target.matches('[data-delf]')) { F.splice(j, 1); touch(); renderGalerie(); }
+    const kam = e.target.matches('[data-vlevo]') ? j - 1 : e.target.matches('[data-vpravo]') ? j + 1 : -1;
+    if (kam >= 0 && kam < F.length) { [F[j], F[kam]] = [F[kam], F[j]]; touch(); renderGalerie(); }
+  });
+
   /* ---------- uložení ---------- */
   $('#saveBtn').addEventListener('click', async () => {
+    if (nahravam) return setMsg('Počkejte prosím, až se fotky nahrají.', 'err');
+    const chybiG = galerie.filter((a) => !a.nazev?.trim() || !a.datum).length;
+    if (chybiG) return setMsg(`V galerii u ${chybiG} akce chybí název nebo datum. Doplňte je, nebo akci smažte.`, 'err');
     const chybiA = akce.filter((a) => !a.nazev?.trim() || !a.datum).length;
     const chybiD = porad.dny.filter((d) => !d.datum).length;
     if (chybiA) return setMsg(`U ${chybiA} akce chybí název nebo datum. Doplňte je, nebo akci smažte.`, 'err');
@@ -432,13 +539,14 @@ main{max-width:980px;margin:0 auto;padding:26px 20px 120px}
     const spatnyRok = (d) => d && !/^20\d\d-/.test(d);
     const spatne = [...akce.filter((a) => spatnyRok(a.datum)).map((a) => `akce „${a.nazev || 'bez názvu'}“`),
       ...poute.poute.filter((a) => spatnyRok(a.datum)).map((a) => `pouť „${a.nazev || 'bez názvu'}“`),
+      ...galerie.filter((a) => spatnyRok(a.datum)).map((a) => `galerie „${a.nazev || 'bez názvu'}“`),
       ...porad.dny.filter((d) => spatnyRok(d.datum)).map((d) => `den v pořadu ${D(d.datum)}`)];
     if (spatne.length) return setMsg(`Zkontrolujte rok u data: ${spatne.join(', ')}. Rok musí být 20xx.`, 'err');
     if (chybiP) return setMsg(`U ${chybiP} pouti chybí název nebo datum. Doplňte je, nebo pouť smažte.`, 'err');
     const b = $('#saveBtn'); b.disabled = true; setMsg('Ukládám…');
     try {
       const put = (k, data) => api('/api/admin/data/' + k, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      doplnMista(); await put('akce', { akce }); await put('porad', porad); await put('poute', poute); await put('mista', { mista }); renderMista();
+      doplnMista(); await put('akce', { akce }); await put('porad', porad); await put('poute', poute); await put('galerie', { galerie }); await put('mista', { mista }); renderMista();
       dirty = false; setMsg('Uloženo ✓ Změny jsou na webu.', 'ok');
     } catch (err) { if (err.message !== '401') setMsg(err.message, 'err'); }
     b.disabled = false;

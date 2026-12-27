@@ -202,9 +202,9 @@
     const ukaz=n=>{i=(n+rada.length)%rada.length;const a=rada[i],im=okno.querySelector('img');
       im.src=a.href;im.alt=a.querySelector('img').alt;okno.querySelector('figcaption').textContent=a.dataset.popis;
       okno.querySelectorAll('.hf-sipka').forEach(b=>b.hidden=rada.length<2)};
-    document.querySelectorAll('[data-foto]').forEach(a=>a.addEventListener('click',e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey)return;
-      e.preventDefault();rada=[...a.closest('.hf-fotky').querySelectorAll('[data-foto]')];ukaz(rada.indexOf(a));okno.showModal()}));
+    document.addEventListener('click',e=>{const a=e.target.closest('[data-foto]');
+      if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+      e.preventDefault();rada=[...a.closest('.hf-fotky').querySelectorAll('[data-foto]')];ukaz(rada.indexOf(a));okno.showModal()});
     okno.querySelector('.hf-sipka.l').addEventListener('click',()=>ukaz(i-1));
     okno.querySelector('.hf-sipka.r').addEventListener('click',()=>ukaz(i+1));
     okno.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ukaz(i-1);if(e.key==='ArrowRight')ukaz(i+1)});
@@ -213,6 +213,28 @@
 
   // ---------- data z administrace: nejdřív uložená verze (/api/data/…), jinak výchozí soubor v content/ ----------
   const loadData=k=>fetch('/api/data/'+k,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch('/content/'+k+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)));
+
+  // ---------- galerie: seznam akcí, fotky se ukážou až po kliknutí na akci (mění administrace) ----------
+  const gaL=document.querySelector('[data-galerie-akce]');
+  if(gaL){
+    const es=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const pocet=n=>n+(n===1?' fotografie':n<5?' fotografie':' fotografií');
+    loadData('galerie').then(d=>{
+      const g=(d.galerie||[]).filter(a=>a&&a.nazev&&a.fotky&&a.fotky.length).sort((x,y)=>String(y.datum).localeCompare(String(x.datum)));
+      if(!g.length){gaL.innerHTML='<p class="empty">Fotografie z akcí připravujeme.</p>';return}
+      gaL.innerHTML=g.map((a,n)=>`<article class="ga"><h2><button type="button" class="ga-btn" aria-expanded="false" aria-controls="ga-${n}" data-ga="${n}">
+        <img src="${es(a.fotky[0].mala||a.fotky[0].url)}" alt="">
+        <span class="ga-txt"><span class="ga-nazev">${es(a.nazev)}</span><span class="ga-meta">${[a.datum&&new Date(a.datum+'T00:00').toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric'}),es(a.misto)].filter(Boolean).join(' · ')}</span><span class="ga-meta">${pocet(a.fotky.length)}</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2><div class="ga-obsah" id="ga-${n}" hidden></div></article>`).join('');
+      gaL.addEventListener('click',e=>{
+        const b=e.target.closest('.ga-btn');if(!b)return;
+        const a=g[+b.dataset.ga],o=document.getElementById('ga-'+b.dataset.ga),on=o.hidden;
+        if(on&&!o.innerHTML)o.innerHTML=(a.popis?`<p class="ga-popis">${es(a.popis)}</p>`:'')+'<div class="hf-fotky">'+a.fotky.map(f=>{const w=f.w||4,h=f.h||3;
+          return `<figure style="--r:${(w/h).toFixed(3)}"><a href="${es(f.url)}" data-foto data-popis="${es(f.popis)}"><img src="${es(f.mala||f.url)}" width="${w}" height="${h}" loading="lazy" alt="${es((f.popis||'Fotografie z akce')+' – '+a.nazev)}"></a>${f.popis?`<figcaption>${es(f.popis)}</figcaption>`:''}</figure>`}).join('')+'</div>';
+        o.hidden=!on;b.setAttribute('aria-expanded',on);
+      });
+    }).catch(()=>{gaL.innerHTML='<p class="empty">Galerii se nepodařilo načíst. Zkuste stránku obnovit.</p>'});
+  }
 
   // ---------- akce (content/akce.json) – proběhlé se skryjí samy ----------
   const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
