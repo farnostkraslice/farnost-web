@@ -185,6 +185,17 @@
   });
 
   // ---------- Historie: zvětšení historické fotografie, šipkami další fotky téhož kostela ----------
+  // ---------- galerie: záložky Historie / Akce (adresa galerie.html#akce otevře rovnou Akce) ----------
+  const galT=[...document.querySelectorAll('[data-galerie]')];
+  if(galT.length){
+    const otevri=k=>galT.forEach(b=>{const on=b.dataset.galerie===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('panel-'+b.dataset.galerie).hidden=!on});
+    const zAdresy=()=>{const k=location.hash.slice(1);if(galT.some(b=>b.dataset.galerie===k))otevri(k)};
+    galT.forEach((b,n)=>{
+      b.addEventListener('click',()=>{otevri(b.dataset.galerie);history.replaceState(null,'','#'+b.dataset.galerie)});
+      b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const d=galT[(n+1)%galT.length];d.focus();d.click()}});
+    });
+    addEventListener('hashchange',zAdresy);zAdresy();
+  }
   const okno=document.querySelector('.hf-okno');
   if(okno&&okno.showModal){
     let rada=[],i=0;

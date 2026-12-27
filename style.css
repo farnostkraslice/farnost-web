@@ -747,3 +747,15 @@ img[src$="poute.jpg"]{object-position:72% center}
 /* Svitky: místo kolem názvu, aby se neuřezávaly háčky a čárky posledního písmene */
 .svitek-pecet span:last-child{padding:.3em .5em .3em .15em;margin:-.3em -.5em -.3em -.15em}
 #fotografie{scroll-margin-top:64px}
+
+/* ===== Galerie: záložky Historie / Akce ===== */
+.gal-hero{padding-bottom:clamp(20px,2.4vw,32px)}
+.gal-hero h1{margin-left:auto;margin-right:auto}
+.gal-tabs{display:inline-flex;gap:6px;margin-top:26px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(24,35,71,.1)}
+.gal-tabs button{border:0;background:none;border-radius:999px;padding:12px 30px;font:600 16px var(--sans);color:var(--navy);cursor:pointer;transition:background .2s,color .2s}
+.gal-tabs button:hover{background:var(--mist)}
+.gal-tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.gal-tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section.gal{padding-top:clamp(16px,2vw,28px)}
+.gal-uvod{max-width:620px;margin:0 auto}
+.gal [role="tabpanel"]>.hf-kostel:first-child{margin-top:0}

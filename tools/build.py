@@ -48,7 +48,8 @@ SOC = f'<div class="soc"><a href="{FB}" target="_blank" rel="noopener" aria-labe
 # Menu ve stejném pořadí jako na původním webu
 NAV = [("historie", "historie.html", "Historie"), ("kontakty", "kontakty.html", "Kontakty"),
        ("tabor", "detsky-tabor.html", "Dětský tábor"), ("aktuality", "aktuality.html", "Aktuality"),
-       ("porad", "porad-mesice.html", "Pořad měsíce"), ("poute", "poute.html", "Poutě")]
+       ("porad", "porad-mesice.html", "Pořad měsíce"), ("poute", "poute.html", "Poutě"),
+       ("galerie", "galerie.html", "Galerie")]
 
 def header():
     items = "".join(f'<li><a href="{h}" data-page="{k}">{t}</a></li>' for k, h, t in NAV)
@@ -544,6 +545,14 @@ def galerie_kostela(cid):
     </div>
   </div>'''
 
+FOTO_OKNO = '''<dialog class="hf-okno" aria-label="Zvětšená fotografie">
+  <button type="button" class="hf-x" aria-label="Zavřít">×</button>
+  <button type="button" class="hf-sipka l" aria-label="Předchozí fotografie">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="hf-sipka r" aria-label="Další fotografie">›</button>
+</dialog>
+'''
+
 _s_fotkami = [cid for cid in _poradi if HISTORICKE_FOTKY.get(cid)]
 historicke_fotky = "" if not _s_fotkami else f'''
 <section class="hf bg-cream" id="fotografie" data-line="right"><div class="wrap">
@@ -562,13 +571,7 @@ historicke_fotky = "" if not _s_fotkami else f'''
     </div>
   </div>
 </div></section>
-<dialog class="hf-okno" aria-label="Zvětšená fotografie">
-  <button type="button" class="hf-x" aria-label="Zavřít">×</button>
-  <button type="button" class="hf-sipka l" aria-label="Předchozí fotografie">‹</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button type="button" class="hf-sipka r" aria-label="Další fotografie">›</button>
-</dialog>
-'''
+{FOTO_OKNO}'''
 
 BULB = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 44c0-6-8-10-8-20a16 16 0 0 1 32 0c0 10-8 14-8 20z"/><path d="M25 50h14M27 56h10"/><line x1="32" y1="2" x2="32" y2="-4"/><path d="M10 10l-4-4M54 10l4-4M4 26H-2M60 26h6"/></svg>'
 
@@ -972,6 +975,69 @@ cookies_body = f'''<section class="page-hero" data-line="hero"><div class="wrap"
   <div class="church-spot" aria-hidden="true"></div>
 </section>'''
 
+# =====================================================================
+# GALERIE (záložky Historie a Akce)
+# =====================================================================
+# Akce od nejnovější. Fotky v assets/img/galerie/: "x.jpg" (max. 1800 px) + zmenšenina "x-m.jpg" (výška 640 px).
+# Položka fotky = (soubor, šířka, výška, popisek nebo "").
+GALERIE_AKCE = [
+    ("pingpong-2026", "Pingpongový turnaj", "Fotografie z konané akce · sobota 26. prosince 2026 · Jindřichovice", [
+        ("pingpong-2026-1.jpg", 1800, 1350, "Společná fotografie na závěr turnaje"),
+        ("pingpong-2026-2.jpg", 1350, 1800, "S putovním pohárem sv. Martina"),
+        ("pingpong-2026-3.jpg", 1350, 1800, "Putovní pohár sv. Martina ve stolním tenise"),
+        ("pingpong-2026-4.jpg", 1800, 1350, "Medaile pro vítěze"),
+        ("pingpong-2026-5.jpg", 1600, 1200, "Diváci u stolu"),
+        ("pingpong-2026-6.jpg", 1350, 1800, ""),
+        ("pingpong-2026-7.jpg", 1350, 1800, ""),
+        ("pingpong-2026-8.jpg", 1350, 1800, ""),
+        ("pingpong-2026-9.jpg", 1350, 1800, "Předávání medailí"),
+        ("pingpong-2026-10.jpg", 1350, 1800, ""),
+        ("pingpong-2026-11.jpg", 1350, 1800, ""),
+        ("pingpong-2026-12.jpg", 1350, 1800, ""),
+        ("pingpong-2026-13.jpg", 1350, 1800, ""),
+        ("pingpong-2026-14.jpg", 1350, 1800, ""),
+        ("pingpong-2026-15.jpg", 1350, 1800, "Předávání medailí"),
+        ("pingpong-2026-16.jpg", 1350, 1800, ""),
+        ("pingpong-2026-17.jpg", 1350, 1800, ""),
+        ("pingpong-2026-18.jpg", 1800, 1350, "Vánoční cukroví"),
+        ("pingpong-2026-19.jpg", 1800, 1350, "Vánoční cukroví"),
+        ("pingpong-2026-20.jpg", 1800, 1350, "Občerstvení pro hráče"),
+    ]),
+]
+
+def galerie_akce(aid, nazev, podtitul, seznam):
+    fotky = ""
+    for soubor, w, h, popis in seznam:
+        cap = f"<figcaption>{html.escape(popis)}</figcaption>" if popis else ""
+        fotky += f'''
+      <figure style="--r:{w / h:.3f}"><a href="assets/img/galerie/{soubor}" data-foto data-popis="{html.escape(popis, quote=True)}"><img src="assets/img/galerie/{soubor.replace(".jpg", "-m.jpg")}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(f"{popis or 'Fotografie z akce'} – {nazev}", quote=True)}"></a>{cap}</figure>'''
+    return f'''<div class="hf-kostel" id="akce-{aid}">
+    <h2>{nazev}</h2><p class="hf-sub">{podtitul}</p>
+    <div class="hf-fotky">{fotky}
+    </div>
+  </div>'''
+
+galerie_body = f'''<section class="page-hero gal-hero" data-line="hero"><div class="wrap center">
+  <span class="eyebrow">Galerie</span>
+  <h1>Fotogalerie</h1>
+  <div class="gal-tabs" role="tablist" aria-label="Fotogalerie">
+    <button type="button" role="tab" id="tab-historie" aria-controls="panel-historie" aria-selected="true" data-galerie="historie">Historie</button>
+    <button type="button" role="tab" id="tab-akce" aria-controls="panel-akce" aria-selected="false" tabindex="-1" data-galerie="akce">Akce</button>
+  </div>
+</div></section>
+<section class="gal" data-line="end"><div class="wrap">
+  <div id="panel-historie" role="tabpanel" aria-labelledby="tab-historie">
+    <p class="center gal-uvod">Kostely na historických fotografiích z&nbsp;archivu Miloše Bechyně. Jejich příběhy najdete na stránce <a href="historie.html">Historie</a>.</p>
+    {"".join(galerie_kostela(c) for c in _s_fotkami)}
+  </div>
+  <div id="panel-akce" role="tabpanel" aria-labelledby="tab-akce" hidden>
+    {"".join(galerie_akce(*a) for a in GALERIE_AKCE)}
+  </div>
+</div>
+  <div class="church-spot" aria-hidden="true"></div>
+</section>
+{FOTO_OKNO}'''
+
 notfound_body = f'''<section class="page-hero" style="min-height:70vh"><div class="wrap center">
   <span class="eyebrow">Stránka se přesunula</span><h1 style="margin:0 auto">Přesměrováváme vás na nový web…</h1>
   <div class="btns" style="justify-content:center"><a class="btn" href="index.html">Zpět na úvod {ARROW}</a></div>
@@ -986,6 +1052,7 @@ page("detsky-tabor.html", "tabor", "Dětský tábor – Římskokatolická farno
 page("aktuality.html", "aktuality", "Aktuality – Římskokatolická farnost Kraslice", "Nadcházející akce a události farnosti Kraslice.", aktuality_body)
 page("porad-mesice.html", "porad", "Pořad měsíce – Římskokatolická farnost Kraslice", "Aktuální pořad bohoslužeb a farní ohlášky.", porad_body)
 page("poute.html", "poute", "Poutě – Římskokatolická farnost Kraslice", "Poutě a poutní slavnosti farnosti Kraslice: termíny, místa a program.", poute_body)
+page("galerie.html", "galerie", "Galerie – Římskokatolická farnost Kraslice", "Fotogalerie farnosti Kraslice: historické fotografie kostelů a fotky z farních akcí.", galerie_body)
 page("ochrana-osobnich-udaju.html", "", "Ochrana osobních údajů – Římskokatolická farnost Kraslice", "Jak farnost Kraslice zpracovává osobní údaje, zejména z přihlášky na dětský tábor.", osobni_body)
 page("cookies.html", "", "Zásady cookies – Římskokatolická farnost Kraslice", "Web farnosti Kraslice nepoužívá sledovací cookies.", cookies_body)
 page("404.html", "", "Stránka nenalezena – farnost Kraslice", D, notfound_body, line=False)
