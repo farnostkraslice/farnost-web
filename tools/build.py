@@ -143,18 +143,6 @@ def end_contact(title="Máte otázku? Ozvěte se nám.", text="S důvěrou se na
 # =====================================================================
 index_body = f'''<section class="hero home" data-line="hero">
   <div class="wrap home-inner">
-    <!-- Vánoční přání + PF – samo se skryje po 6. 1. 2027 (main.js, data-do) -->
-    <div class="xmas-post reveal" data-do="2027-01-06">
-      <svg class="xp-garland" viewBox="0 0 460 30" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-5 4 Q 57 22 115 8 T 230 8 T 345 8 T 465 4" fill="none" stroke="#2F5B3C" stroke-width="7" stroke-linecap="round"/>
-        <path d="M-5 4 Q 57 22 115 8 T 230 8 T 345 8 T 465 4" fill="none" stroke="#3E7A50" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-        <circle cx="57" cy="19" r="4" fill="#C8463D"/><circle cx="172" cy="18" r="4" fill="#F8DF5A"/><circle cx="287" cy="18" r="4" fill="#C8463D"/><circle cx="402" cy="18" r="4" fill="#F8DF5A"/>
-      </svg>
-      <svg class="xp-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L57 43 L98 50 L57 57 L50 98 L43 57 L2 50 L43 43 Z" fill="#F8DF5A"/></svg>
-      <div class="xp-txt"><b>Požehnané a šťastné Vánoce</b>
-      <span>a v novém roce hodně Božího požehnání</span></div>
-      <em>PF 2027</em>
-    </div>
     <h1 class="wordmark reveal d1"><span>Římskokatolická</span><small>farnost Kraslice</small></h1>
     <blockquote class="reveal d2">
       <p class="verse">„Já jsem světlo světa; kdo mě následuje, nebude chodit ve tmě, ale bude mít <em>světlo života.</em>“</p>
